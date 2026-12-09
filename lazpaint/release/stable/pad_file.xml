@@ -110,7 +110,7 @@
 	<Web_Info>
 		<Application_URLs>
 			<Application_Info_URL>https://wiki.freepascal.org/LazPaint</Application_Info_URL>
-			<Application_Order_URL>sourceforge.net/donate/index.php?group_id=404555</Application_Order_URL>
+			<Application_Order_URL>https://lazpaint.github.io/donate/</Application_Order_URL>
 			<Application_Screenshot_URL>https://gitcdn.link/repo/bgrabitmap/lazpaint/master/lazpaint/release/stable/pad_screenshot.png</Application_Screenshot_URL>
 			<Application_Icon_URL>https://gitcdn.link/repo/bgrabitmap/lazpaint/master/lazpaint/release/stable/pad_icon.png</Application_Icon_URL>
 			<Application_XML_File_URL>https://gitcdn.link/repo/bgrabitmap/lazpaint/master/lazpaint/release/stable/pad_file.xml</Application_XML_File_URL>

@@ -395,7 +395,7 @@ end;
 
 procedure TLazPaintInstance.Donate;
 begin
-  OpenURL('http://sourceforge.net/donate/index.php?group_id=404555');
+  OpenURL('https://lazpaint.github.io/donate/');
 end;
 
 procedure TLazPaintInstance.SaveMainWindowPosition;

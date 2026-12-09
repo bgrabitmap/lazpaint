@@ -10,7 +10,7 @@
 
   <url type="homepage">https://wiki.freepascal.org/LazPaint</url>
   <url type="vcs-browser">https://github.com/bgrabitmap/lazpaint</url>
-  <url type="donation">http://sourceforge.net/donate/index.php?group_id=404555</url>
+  <url type="donation">https://lazpaint.github.io/donate/</url>
   <url type="bugtracker">https://github.com/bgrabitmap/lazpaint/issues</url>
   <url type="translate">https://github.com/bgrabitmap/lazpaint/tree/master/lazpaint/release/bin/i18n</url>
 
