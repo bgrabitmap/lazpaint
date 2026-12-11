@@ -772,6 +772,10 @@ msgstr ""
 msgid "Remember save format"
 msgstr ""
 
+#: tfmain.filenewlayeronopen.hint
+msgid "Add a layer when opening an image"
+msgstr ""
+
 #: tfmain.filerunscript.caption
 msgid "Run script..."
 msgstr ""
