@@ -39,7 +39,9 @@ jobs:
     # BGRAControls: make.pas updates the submodules with --remote, which follows the branch
     # set in .gitmodules. Only the working copy of the runner is changed. A pull request
     # to master is still built against the master branches, so a LazPaint release needs
-    # released dependencies.
+    # released dependencies. The checkout clones the submodules shallow, fetching only
+    # their default branch, so the dev branch is added to their fetch refspec. The update
+    # is run here so that a failure stops the build (make.pas does not report it).
     - name: Use the dev branches of the dependencies
       if: (github.base_ref || github.ref_name) != 'master' && (github.base_ref || github.ref_name) != 'main'
       shell: bash
@@ -48,6 +50,12 @@ jobs:
         git config -f .gitmodules submodule.use/bgrabitmap.branch dev-bgrabitmap
         git config -f .gitmodules submodule.use/bgracontrols.branch dev-bgracontrols
         git submodule sync
+        for sub in bgrabitmap bgracontrols; do
+          git -C use/$sub config --add remote.origin.fetch \
+            "+refs/heads/dev-$sub:refs/remotes/origin/dev-$sub"
+        done
+        git submodule update --init --recursive --force --remote --depth=1
+        git submodule status
 
     - name: Install Lazarus on Linux
       if: runner.os == 'Linux'
