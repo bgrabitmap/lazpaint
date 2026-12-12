@@ -2426,6 +2426,9 @@ begin
          ViewZoomFit.Execute;
          UTF8Key := '';
       end else
+      // changing the tool while a mouse button is down would free the tool
+      // in the middle of the interaction (#615)
+      if [ssLeft,ssRight] * FLayout.MouseButtonState = [] then
       begin
         selectedTool := ToolManager.GetCurrentToolType;
         FLayout.Menu.CycleTool(selectedTool, UTF8Key);
