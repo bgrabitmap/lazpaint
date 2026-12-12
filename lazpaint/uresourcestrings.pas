@@ -15,8 +15,6 @@ const
   rsOpenRaster = 'OpenRaster';
   rsPaintNET = 'Paint.NET';
   rsPhotoshop = 'Photoshop';
-  // value of the Quality parameter of ImageResample for nearest neighbor
-  ResampleQualityNearest = 'Nearest';
 
 resourcestring
   rsPrintImagePosition = 'Image position (5 mm)';
@@ -332,6 +330,8 @@ end;
 function CaptionToResampleFilter(AText: string): TResampleFilter;
 begin
   result := rfLinear;
+  if AText = rsNearestNeighbor then
+    result := rfNearest else
   if AText = rsFast then
     result := rfBox else
   if AText = rsLinear then

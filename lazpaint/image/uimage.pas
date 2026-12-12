@@ -231,7 +231,7 @@ type
     procedure RotateCW;
     procedure RotateCCW;
     procedure Rotate180;
-    procedure Resample(AWidth, AHeight: integer; filter: TResampleFilter; ANearest: boolean = false);
+    procedure Resample(AWidth, AHeight: integer; filter: TResampleFilter);
     function ApplySmartZoom3: boolean;
 
     procedure Flatten;
@@ -441,7 +441,7 @@ begin
   SelectionMaskMayChangeCompletely;
 end;
 
-procedure TLazPaintImage.Resample(AWidth, AHeight: integer; filter: TResampleFilter; ANearest: boolean);
+procedure TLazPaintImage.Resample(AWidth, AHeight: integer; filter: TResampleFilter);
 var quality : TResampleMode;
     backup: TImageState;
 begin
@@ -454,10 +454,7 @@ begin
     else
       quality := rmFineResample;
 
-    if ANearest then
-      FCurrentState.ResampleNearest(AWidth,AHeight)
-    else
-      FCurrentState.Resample(AWidth,AHeight,quality,filter);
+    FCurrentState.Resample(AWidth,AHeight,quality,filter);
     LayeredBitmapReplaced;
     AddUndo(FCurrentState.GetUndoAfterAssign(backup));
     SelectionMaskMayChangeCompletely;
