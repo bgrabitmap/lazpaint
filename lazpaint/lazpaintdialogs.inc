@@ -192,19 +192,21 @@ end;
 function TLazPaintInstance.ScriptImageResample(AParams: TVariableSet): TScriptResult;
 var w,h: NativeInt;
     f: TResampleFilter;
+    nearest: boolean;
 begin
   if Assigned(ScriptContext.RecordingFunctionParameters) then AParams := ScriptContext.RecordingFunctionParameters;
   if AParams.IsDefined('Width') and AParams.IsDefined('Height') and AParams.IsDefined('Quality') then
   begin
     w := AParams.Integers['Width'];
     h := AParams.Integers['Height'];
+    nearest := CompareText(AParams.Strings['Quality'],ResampleQualityNearest)=0;
     f := StrToResampleFilter(AParams.Strings['Quality']);
-    if (CompareText(AParams.Strings['Quality'],ResampleFilterStr[f])<>0) or
+    if (not nearest and (CompareText(AParams.Strings['Quality'],ResampleFilterStr[f])<>0)) or
      (w < 1) or (w > MaxImageWidth) or (h < 1) or (h > MaxImageHeight) then
       result := srInvalidParameters
     else
     try
-      Image.Resample(w,h,f);
+      Image.Resample(w,h,f,nearest);
       result := srOk;
     except
       on ex:exception do

@@ -105,6 +105,8 @@ begin
     Add(StringReplace(rsLanczos,'%1','2',[]));
     Add(StringReplace(rsLanczos,'%1','3',[]));
     Add(StringReplace(rsLanczos,'%1','4',[]));
+    // last so that the saved index of the other items stays the same
+    Add(rsNearestNeighbor);
   end;
   with ComboBox_MUnit do begin
     Clear;
@@ -288,6 +290,7 @@ end;
 
 procedure TFResample.Button_OKClick(Sender: TObject);
 var filter: TResampleFilter;
+  nearest: boolean;
 begin
   if ((FMUnit=0) and (SpinEdit_Width.Value = LazPaintInstance.Image.Width) and
         (SpinEdit_Height.Value = LazPaintInstance.Image.Height))
@@ -299,13 +302,17 @@ begin
   else
   begin
     Button_OK.Enabled := false;
+    nearest := ComboBox_Quality.Text = rsNearestNeighbor;
     filter := CaptionToResampleFilter(ComboBox_Quality.Text);
     FParameters.Integers['Width']:=NewWidth;
     FParameters.Integers['Height']:=NewHeight;
     if not FParameters.IsDefined('Quality') then LazPaintInstance.Config.SetDefaultResampleQuality(ComboBox_Quality.ItemIndex);
-    FParameters.Strings['Quality'] := ResampleFilterStr[filter];
+    if nearest then
+      FParameters.Strings['Quality'] := ResampleQualityNearest
+    else
+      FParameters.Strings['Quality'] := ResampleFilterStr[filter];
     LazPaintInstance.Config.SetDefaultResampleKeepAspectRatio(CheckBox_Ratio.Checked);
-    LazPaintInstance.Image.Resample(NewWidth, NewHeight,filter);
+    LazPaintInstance.Image.Resample(NewWidth, NewHeight,filter,nearest);
 
     ModalResult := mrOK;
   end;
