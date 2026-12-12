@@ -826,6 +826,10 @@ msgstr "Recharger"
 msgid "Remember save format"
 msgstr "Se souvenir du format de sauvegarde"
 
+#: tfmain.filenewlayeronopen.hint
+msgid "Add a layer when opening an image"
+msgstr "Ajouter un calque à l'ouverture d'une image"
+
 #: tfmain.filerunscript.caption
 msgid "Run script..."
 msgstr "Exécuter script..."

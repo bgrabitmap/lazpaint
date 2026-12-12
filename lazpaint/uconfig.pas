@@ -64,6 +64,8 @@ type
     procedure SetStartupExportDirectory(AValue: string);
     function DefaultRememberSaveFormat: boolean;
     procedure SetRememberSaveFormat(AValue: boolean);
+    function DefaultNewLayerOnOpen: boolean;
+    procedure SetNewLayerOnOpen(AValue: boolean);
     function DefaultSaveExtensions: string;
     procedure SetSaveExtensions(AValue: string);
 
@@ -1520,6 +1522,16 @@ end;
 procedure TLazPaintConfig.SetRememberSaveFormat(AValue: boolean);
 begin
   iniOptions.WriteBool('Startup', 'RememberSaveFormat', AValue);
+end;
+
+function TLazPaintConfig.DefaultNewLayerOnOpen: boolean;
+begin
+  result := iniOptions.ReadBool('General', 'NewLayerOnOpen', false);
+end;
+
+procedure TLazPaintConfig.SetNewLayerOnOpen(AValue: boolean);
+begin
+  iniOptions.WriteBool('General', 'NewLayerOnOpen', AValue);
 end;
 
 function TLazPaintConfig.DefaultSaveExtensions: string;

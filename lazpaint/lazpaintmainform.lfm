@@ -5349,6 +5349,11 @@ object FMain: TFMain
       Hint = 'Remember save format'
       OnExecute = FileRememberSaveFormatExecute
     end
+    object FileNewLayerOnOpen: TAction
+      Category = 'File'
+      Hint = 'Add a layer when opening an image'
+      OnExecute = FileNewLayerOnOpenExecute
+    end
     object LayerRasterize: TAction
       Category = 'Layer'
       Hint = 'Rasterize layer'

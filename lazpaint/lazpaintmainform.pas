@@ -117,6 +117,7 @@ type
     ViewWorkspaceColor: TAction;
     LayerRasterize: TAction;
     FileRememberSaveFormat: TAction;
+    FileNewLayerOnOpen: TAction;
     SelectionVerticalFlip: TAction;
     SelectionHorizontalFlip: TAction;
     LayerZoom: TAction;
@@ -495,6 +496,7 @@ type
     procedure FilePrintExecute(Sender: TObject);
     procedure FileQuickSaveExecute(Sender: TObject);
     procedure FileRememberSaveFormatExecute(Sender: TObject);
+    procedure FileNewLayerOnOpenExecute(Sender: TObject);
     procedure FileRunScriptExecute(Sender: TObject);
     procedure FileSaveAsInSameFolderExecute(Sender: TObject);
     procedure FileSaveAsInSameFolderUpdate(Sender: TObject);
@@ -1087,6 +1089,7 @@ begin
   if Config.DefaultRememberStartupSourceDirectory then
     FLoadInitialDir := Config.DefaultStartupSourceDirectory;
   FileRememberSaveFormat.Checked:= Config.DefaultRememberSaveFormat;
+  FileNewLayerOnOpen.Checked:= Config.DefaultNewLayerOnOpen;
 
   if Config.DefaultRememberSaveFormat then
   begin
@@ -3693,6 +3696,12 @@ begin
   Config.SetRememberSaveFormat(FileRememberSaveFormat.Checked);
 end;
 
+procedure TFMain.FileNewLayerOnOpenExecute(Sender: TObject);
+begin
+  FileNewLayerOnOpen.Checked := not FileNewLayerOnOpen.Checked;
+  Config.SetNewLayerOnOpen(FileNewLayerOnOpen.Checked);
+end;
+
 procedure TFMain.FileRunScriptExecute(Sender: TObject);
 var
   dlg: TOpenDialog;
@@ -4275,6 +4284,10 @@ var
       Config.AddRecentDirectory(ExtractFilePath(filenameUTF8));
     end;
     Image.CurrentFilenameUTF8 := filenameUTF8;
+    // option to draw annotations on a separate layer: only for single-layer
+    // documents, added before clearing undo so the image stays unmodified
+    if Config.DefaultNewLayerOnOpen and (Image.NbLayers = 1) then
+      Image.AddNewLayer;
     image.ClearUndo;
     if AIsNewFrame then
     begin
