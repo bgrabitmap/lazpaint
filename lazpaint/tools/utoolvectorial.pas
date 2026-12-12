@@ -1951,6 +1951,9 @@ end;
 
 procedure TVectorialTool.ClearShape;
 begin
+  // the shape may be validated or cancelled while the mouse button is still down
+  // (for example by undo/redo), so the quick definition ends with it
+  FQuickDefine := false;
   FreeAndNil(FShape);
   FreeAndNil(FTemporaryStorage);
   Editor.Clear;
@@ -2055,6 +2058,12 @@ var
 begin
   result := FPreviousUpdateBounds;
   RestoreBackupDrawingLayer;
+  if not Assigned(FShape) then
+  begin
+    // nothing more to draw, only the previous rendering is erased
+    FPreviousUpdateBounds := EmptyRect;
+    exit;
+  end;
   matrix := VectorTransform(false);
   FLastDraftUpdate := PreferDraftUpdate;
   newBounds := GetCustomShapeBounds(toolDest.ClipRect,matrix,FLastDraftUpdate);
