@@ -1951,6 +1951,9 @@ end;
 
 procedure TVectorialTool.ClearShape;
 begin
+  // the shape may be validated or cancelled while the mouse button is still down
+  // (for example by undo/redo), so the quick definition ends with it
+  FQuickDefine := false;
   FreeAndNil(FShape);
   FreeAndNil(FTemporaryStorage);
   Editor.Clear;

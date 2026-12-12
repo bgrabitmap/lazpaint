@@ -251,6 +251,7 @@ var
   toolDest: TBGRABitmap;
   r: TRect;
 begin
+  if not Assigned(FShape) then exit;
   toolDest := GetToolDrawingLayer;
   r := UpdateShape(toolDest);
   Action.NotifyChange(toolDest, r);
