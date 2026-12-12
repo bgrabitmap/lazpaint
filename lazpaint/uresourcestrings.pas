@@ -15,6 +15,8 @@ const
   rsOpenRaster = 'OpenRaster';
   rsPaintNET = 'Paint.NET';
   rsPhotoshop = 'Photoshop';
+  // value of the Quality parameter of ImageResample for nearest neighbor
+  ResampleQualityNearest = 'Nearest';
 
 resourcestring
   rsPrintImagePosition = 'Image position (5 mm)';
@@ -190,6 +192,7 @@ resourcestring
   rsLava='Lava';
 
   rsFast='Fast';
+  rsNearestNeighbor='Nearest neighbor';
   rsLinear='Linear';
   rsHalfCosine='Half-cosine';
   rsCosine='Cosine';

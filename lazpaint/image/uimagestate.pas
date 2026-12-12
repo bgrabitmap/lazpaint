@@ -95,6 +95,7 @@ type
     function HorizontalFlip: TCustomImageDifference; overload;
     function VerticalFlip: TCustomImageDifference; overload;
     procedure Resample(AWidth,AHeight: integer; AQuality: TResampleMode; AFilter: TResampleFilter);
+    procedure ResampleNearest(AWidth,AHeight: integer);
 
     // layer
     procedure SetLayerBitmap(layer: integer; ABitmap: TBGRABitmap; AOwned: boolean);
@@ -198,7 +199,7 @@ type
 implementation
 
 uses BGRAStreamLayers, UImageDiff, BGRALzpCommon, UFileSystem, BGRATransform,
-  UResourceStrings, LCVectorOriginal, UGraph;
+  UResourceStrings, LCVectorOriginal, UGraph, BGRAResample;
 
 { TImageState }
 
@@ -1380,6 +1381,55 @@ begin
     SelectionLayer.ResampleFilter := AFilter;
     BGRAReplace(SelectionLayer, SelectionLayer.Resample(AWidth, AHeight,AQuality));
   end;
+end;
+
+procedure TImageState.ResampleNearest(AWidth, AHeight: integer);
+var
+  prevWidth, prevHeight, i, w, h: integer;
+  nearest: array of TBGRABitmap;
+
+  function NearestStretch(ABitmap: TBGRABitmap; ANewWidth, ANewHeight: integer): TBGRABitmap;
+  begin
+    result := ABitmap.NewBitmap(ANewWidth, ANewHeight) as TBGRABitmap;
+    // no transition: each pixel is copied from the nearest source pixel
+    StretchPutImage(ABitmap, ANewWidth, ANewHeight, result, 0, 0, dmSet, 255, true);
+  end;
+
+begin
+  prevWidth := LayeredBitmap.Width;
+  if prevWidth < 1 then prevWidth := AWidth;
+  prevHeight := LayeredBitmap.Height;
+  if prevHeight < 1 then prevHeight := AHeight;
+  nearest := nil;
+  setlength(nearest, LayeredBitmap.NbLayers);
+  try
+    // raster layers, with the same size as computed by TBGRALayeredBitmap.Resample
+    for i := 0 to high(nearest) do
+      if not ((LayeredBitmap.LayerOriginalGuid[i] <> GUID_NULL) and LayeredBitmap.LayerOriginalKnown[i])
+        and (LayeredBitmap.LayerBitmap[i].NbPixels <> 0) then
+      begin
+        w := round(LayeredBitmap.LayerBitmap[i].Width*AWidth/prevWidth);
+        if w < 1 then w := 1;
+        h := round(LayeredBitmap.LayerBitmap[i].Height*AHeight/prevHeight);
+        if h < 1 then h := 1;
+        nearest[i] := NearestStretch(LayeredBitmap.LayerBitmap[i], w, h);
+      end;
+    // layer offsets and vector layers are handled by the layered bitmap
+    LayeredBitmap.Resample(AWidth, AHeight, rmSimpleStretch, rfBox);
+    for i := 0 to high(nearest) do
+      if Assigned(nearest[i]) then
+      begin
+        LayeredBitmap.SetLayerBitmap(i, nearest[i], true);
+        nearest[i] := nil;
+      end;
+  finally
+    for i := 0 to high(nearest) do
+      nearest[i].Free;
+  end;
+  if SelectionMask <> nil then
+    BGRAReplace(FSelectionMask, NearestStretch(FSelectionMask, AWidth, AHeight));
+  if SelectionLayer <> nil then
+    BGRAReplace(SelectionLayer, NearestStretch(SelectionLayer, AWidth, AHeight));
 end;
 
 end.
