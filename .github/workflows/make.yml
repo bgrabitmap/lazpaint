@@ -25,7 +25,9 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-15-intel
+          # No macOS Intel runner: Homebrew no longer provides FPC bottles for it
+          # (Tier 3) and GitHub is retiring these runners. x86_64 code is built on
+          # Linux and Windows, Cocoa on macos-latest (arm64).
           - macos-latest
     steps:
     - name: Checkout
