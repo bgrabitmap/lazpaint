@@ -3170,6 +3170,10 @@ msgstr ""
 msgid "You must first make the layer visible"
 msgstr ""
 
+#: uresourcestrings.rsnearestneighbor
+msgid "Nearest neighbor"
+msgstr ""
+
 #: uresourcestrings.rsnetworkdrive
 msgid "Network"
 msgstr ""

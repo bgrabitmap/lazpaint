@@ -3374,6 +3374,10 @@ msgstr "Vous devez d'abord libérer la sélection"
 msgid "You must first make the layer visible"
 msgstr "Vous devez d'abord rendre le calque visible"
 
+#: uresourcestrings.rsnearestneighbor
+msgid "Nearest neighbor"
+msgstr "Plus proche voisin"
+
 #: uresourcestrings.rsnetworkdrive
 msgid "Network"
 msgstr "Réseau"

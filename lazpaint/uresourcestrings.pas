@@ -190,6 +190,7 @@ resourcestring
   rsLava='Lava';
 
   rsFast='Fast';
+  rsNearestNeighbor='Nearest neighbor';
   rsLinear='Linear';
   rsHalfCosine='Half-cosine';
   rsCosine='Cosine';
@@ -329,6 +330,8 @@ end;
 function CaptionToResampleFilter(AText: string): TResampleFilter;
 begin
   result := rfLinear;
+  if AText = rsNearestNeighbor then
+    result := rfNearest else
   if AText = rsFast then
     result := rfBox else
   if AText = rsLinear then
