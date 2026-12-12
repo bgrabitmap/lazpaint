@@ -45,11 +45,14 @@ type
   begin
     with TRegExpr.Create do
     begin
+      // Skip the packages of nested submodules (e.g. use/bgracontrols/use/bgrabitmap):
+      // they are older copies of the direct dependencies and would replace them
+      // depending on the order in which the files are found.
       Expression :=
         {$IFDEF MSWINDOWS}
-          '(cocoa|x11|_template)'
+          '(cocoa|x11|_template|use[\\/][^\\/]+[\\/]use[\\/])'
         {$ELSE}
-          '(cocoa|gdi|_template)'
+          '(cocoa|gdi|_template|use[\\/][^\\/]+[\\/]use[\\/])'
         {$ENDIF}
       ;
       if not Exec(Path) and RunCommand('lazbuild', ['--add-package-link', Path],
