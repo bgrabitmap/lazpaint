@@ -2058,6 +2058,12 @@ var
 begin
   result := FPreviousUpdateBounds;
   RestoreBackupDrawingLayer;
+  if not Assigned(FShape) then
+  begin
+    // nothing more to draw, only the previous rendering is erased
+    FPreviousUpdateBounds := EmptyRect;
+    exit;
+  end;
   matrix := VectorTransform(false);
   FLastDraftUpdate := PreferDraftUpdate;
   newBounds := GetCustomShapeBounds(toolDest.ClipRect,matrix,FLastDraftUpdate);
