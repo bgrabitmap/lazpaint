@@ -6,7 +6,7 @@ disableKinds = ["taxonomy"]
 
 [params]
   repo = "https://github.com/bgrabitmap/lazpaint/releases/download/"
-  version = "7.3"
+  version = "7.4"
 
 [languages]
   [languages.de]

@@ -1,3 +1,23 @@
+lazpaint (7.4) stable; urgency=low
+
+  * option to create a new layer when opening an image
+  * nearest neighbor resampling
+  * persistent source marker for clone tool
+  * buttons to position the image in print preview
+  * fix panning in print preview and recovery after printer errors
+  * fix filter preview with offset layers
+  * fix crash when switching tool with a shortcut while drawing
+  * fix error on undo/redo while drawing a selection
+  * fix shaded map texture
+  * palette: receive Ctrl/Alt keys
+  * GTK2: input method for the text tool (CJK)
+  * Qt6: fix rendering and window height
+  * show message popups on the monitor of LazPaint
+  * dark theme detection
+  * wording in menus and dialogs
+
+ -- circular <circular@fastmail.com>  Thu, 17 Dec 2026 12:00:00 +0100
+
 lazpaint (7.3) stable; urgency=low
 
   * fixes for high DPI
