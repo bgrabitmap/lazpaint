@@ -96,6 +96,11 @@ begin
   if IsPopupOwnerCandidate(result, APopup) then exit;
   result := Screen.ActiveCustomForm;
   if IsPopupOwnerCandidate(result, APopup) then exit;
+  // main window temporarily hidden (for example while opening a file from the
+  // image browser): its bounds still tell on which monitor it was
+  result := Application.MainForm;
+  if (result <> nil) and (result <> APopup) and result.HandleAllocated and
+    (result.WindowState <> wsMinimized) then exit;
   result := nil;
 end;
 
@@ -155,7 +160,8 @@ begin
     ownerRect := ownerForm.BoundsRect;
     popupMonitor := Screen.MonitorFromRect(ownerRect, mdNearest);
   end else
-    popupMonitor := Screen.PrimaryMonitor;
+    // no window to refer to: use the monitor where the user is
+    popupMonitor := Screen.MonitorFromPoint(Mouse.CursorPos, mdNearest);
   if popupMonitor <> nil then workArea := popupMonitor.WorkareaRect
   else workArea := Screen.WorkAreaRect;
   if ownerForm = nil then ownerRect := workArea;
