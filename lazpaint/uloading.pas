@@ -34,6 +34,11 @@ procedure MessagePopup(AMessage: string; AMillisecond: integer);
 procedure MessagePopupForever(AMessage: string);
 procedure MessagePopupHide;
 
+{ Position of a popup of size AWidth x AHeight centered on AOwnerRect and kept
+  within AWorkArea (screen coordinates) }
+function ComputeMessagePopupPosition(const AOwnerRect, AWorkArea: TRect;
+  AWidth, AHeight: integer): TPoint;
+
 implementation
 
 uses BGRALayers, BGRAReadLzp, LCScaleDPI, LazPaintType, BGRABitmapTypes;
@@ -63,6 +68,40 @@ end;
 procedure MessagePopupHide;
 begin
   if PopupWindow <> nil then FreeAndNil(PopupWindow);
+end;
+
+function ComputeMessagePopupPosition(const AOwnerRect, AWorkArea: TRect;
+  AWidth, AHeight: integer): TPoint;
+begin
+  result.X := (AOwnerRect.Left + AOwnerRect.Right - AWidth) div 2;
+  result.Y := (AOwnerRect.Top + AOwnerRect.Bottom - AHeight) div 2;
+  if result.X + AWidth > AWorkArea.Right then result.X := AWorkArea.Right - AWidth;
+  if result.X < AWorkArea.Left then result.X := AWorkArea.Left;
+  if result.Y + AHeight > AWorkArea.Bottom then result.Y := AWorkArea.Bottom - AHeight;
+  if result.Y < AWorkArea.Top then result.Y := AWorkArea.Top;
+end;
+
+function IsPopupOwnerCandidate(AForm, APopup: TCustomForm): boolean;
+begin
+  result := (AForm <> nil) and (AForm <> APopup) and AForm.Visible and
+    (AForm.WindowState <> wsMinimized);
+end;
+
+// form on which to center the popup: modal dialog if any, otherwise main window
+function GetMessagePopupOwner(APopup: TCustomForm): TCustomForm;
+begin
+  result := Screen.ActiveCustomForm;
+  if IsPopupOwnerCandidate(result, APopup) and (fsModal in result.FormState) then exit;
+  result := Application.MainForm;
+  if IsPopupOwnerCandidate(result, APopup) then exit;
+  result := Screen.ActiveCustomForm;
+  if IsPopupOwnerCandidate(result, APopup) then exit;
+  // main window temporarily hidden (for example while opening a file from the
+  // image browser): its bounds still tell on which monitor it was
+  result := Application.MainForm;
+  if (result <> nil) and (result <> APopup) and result.HandleAllocated and
+    (result.WindowState <> wsMinimized) then exit;
+  result := nil;
 end;
 
 { TFLoading }
@@ -96,6 +135,10 @@ end;
 
 procedure TFLoading.ShowMessage(AMessage: string; AMillisecond: integer);
 var bmp: TBGRABitmap;
+  ownerForm: TCustomForm;
+  ownerRect, workArea: TRect;
+  popupMonitor: TMonitor;
+  popupPos: TPoint;
 begin
   bmp := TBGRABitmap.Create(0,0);
   {$IFDEF LINUX}
@@ -111,8 +154,20 @@ begin
     self.ClientHeight := cy+2*MarginTopBottom;
   end;
   bmp.Free;
-  self.Left := (Screen.Width-self.Width) div 2;
-  self.Top := (Screen.Height-self.Height) div 2;
+  ownerForm := GetMessagePopupOwner(self);
+  if ownerForm <> nil then
+  begin
+    ownerRect := ownerForm.BoundsRect;
+    popupMonitor := Screen.MonitorFromRect(ownerRect, mdNearest);
+  end else
+    // no window to refer to: use the monitor where the user is
+    popupMonitor := Screen.MonitorFromPoint(Mouse.CursorPos, mdNearest);
+  if popupMonitor <> nil then workArea := popupMonitor.WorkareaRect
+  else workArea := Screen.WorkAreaRect;
+  if ownerForm = nil then ownerRect := workArea;
+  popupPos := ComputeMessagePopupPosition(ownerRect, workArea, self.Width, self.Height);
+  self.Left := popupPos.X;
+  self.Top := popupPos.Y;
   if not self.Visible then self.Show else BGRAPanel1.UpdateControl;
   if AMillisecond <> 0 then
     SetTimeOut(AMillisecond);
