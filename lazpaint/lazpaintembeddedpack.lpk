@@ -27,7 +27,7 @@
       </Linking>
     </CompilerOptions>
     <Version Major="7" Minor="3"/>
-    <Files Count="95">
+    <Files Count="96">
       <Item1>
         <Filename Value="lazpaintinstance.pas"/>
         <UnitName Value="LazpaintInstance"/>
@@ -408,6 +408,10 @@
         <Filename Value="utextinput.pas"/>
         <UnitName Value="UTextInput"/>
       </Item95>
+      <Item96>
+        <Filename Value="uimagelink.pas"/>
+        <UnitName Value="UImageLink"/>
+      </Item96>
     </Files>
     <RequiredPkgs Count="6">
       <Item1>

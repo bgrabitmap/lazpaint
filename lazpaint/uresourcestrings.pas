@@ -22,6 +22,13 @@ resourcestring
   rsPrintMoveUp = 'Move up (Shift: 25 mm)';
   rsPrintMoveDown = 'Move down (Shift: 25 mm)';
   rsPrintMoveRight = 'Move right (Shift: 25 mm)';
+  rsImportLayerFromLink = 'Import layer from link or HTML...';
+  rsImageLinkPrompt = 'Paste an image URL or HTML containing an image:';
+  rsNoImageLink = 'No image link found. Use an HTTP(S) URL, a data URL or HTML containing an image.';
+  rsInvalidImageLink = 'Invalid image link. Only HTTP(S) URLs without credentials are allowed.';
+  rsLinkedImageTooLarge = 'The downloaded image is too large.';
+  rsLinkedImageDimensions = 'The image exceeds the maximum dimensions of %d x %d pixels.';
+  rsImportedImage = 'Imported image';
   rsLazPaint = 'LazPaint';
   rsDonate = 'Donate...';
   rsScript = 'Script';

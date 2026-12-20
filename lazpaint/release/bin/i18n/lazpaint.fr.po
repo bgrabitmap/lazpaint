@@ -3803,3 +3803,38 @@ msgctxt "uresourcestrings.rszoomlayerstackout"
 msgid "Zoom layer stack out"
 msgstr "Dézoomer la pile des calques"
 
+
+#: uresourcestrings.rsimportlayerfromlink
+msgctxt "uresourcestrings.rsimportlayerfromlink"
+msgid "Import layer from link or HTML..."
+msgstr "Importer un calque depuis un lien ou du HTML..."
+
+#: uresourcestrings.rsimagelinkprompt
+msgctxt "uresourcestrings.rsimagelinkprompt"
+msgid "Paste an image URL or HTML containing an image:"
+msgstr "Collez un lien vers une image ou du HTML contenant une image :"
+
+#: uresourcestrings.rsnoimagelink
+msgctxt "uresourcestrings.rsnoimagelink"
+msgid "No image link found. Use an HTTP(S) URL, a data URL or HTML containing an image."
+msgstr "Aucun lien vers une image trouvé. Utilisez un lien HTTP(S), une URL data ou du HTML contenant une image."
+
+#: uresourcestrings.rsinvalidimagelink
+msgctxt "uresourcestrings.rsinvalidimagelink"
+msgid "Invalid image link. Only HTTP(S) URLs without credentials are allowed."
+msgstr "Lien vers une image invalide. Seules les URL HTTP(S) sans identifiants sont acceptées."
+
+#: uresourcestrings.rslinkedimagetoolarge
+msgctxt "uresourcestrings.rslinkedimagetoolarge"
+msgid "The downloaded image is too large."
+msgstr "L’image téléchargée est trop volumineuse."
+
+#: uresourcestrings.rslinkedimagedimensions
+msgctxt "uresourcestrings.rslinkedimagedimensions"
+msgid "The image exceeds the maximum dimensions of %d x %d pixels."
+msgstr "L’image dépasse les dimensions maximales de %d x %d pixels."
+
+#: uresourcestrings.rsimportedimage
+msgctxt "uresourcestrings.rsimportedimage"
+msgid "Imported image"
+msgstr "Image importée"

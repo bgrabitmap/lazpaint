@@ -27,6 +27,7 @@ type
     function ScriptGetLayerIndex(AVars: TVariableSet): TScriptResult;
     function ScriptImageMoveLayerIndex(AVars: TVariableSet): TScriptResult;
     function ScriptLayerFromFile(AVars: TVariableSet): TScriptResult;
+    function ScriptLayerFromLink(AVars: TVariableSet): TScriptResult;
     function ScriptImageGetRegistry(AVars: TVariableSet): TScriptResult;
     function ScriptLayerGetId(AVars: TVariableSet): TScriptResult;
     function ScriptLayerGetRegistry(AVars: TVariableSet): TScriptResult;
@@ -96,6 +97,7 @@ type
     function GetPixel(X,Y: Integer): TBGRAPixel;
     function PutImage(X,Y: integer; AImage: TBGRACustomBitmap; AMode: TDrawMode; AOpacity: byte): boolean;
     function LayerFill(AColor: TBGRAPixel; AMode: TDrawMode): boolean;
+    function TryAddLayerFromLink(const ALinkOrHtml: string): ArrayOfLayerId;
     function TryAddLayerFromFile(AFilenameUTF8: string; ALoadedImage: TBGRABitmap = nil): ArrayOfLayerId;
     function AddLayerFromBitmap(ABitmap: TBGRABitmap; AName: string): boolean;
     function AddLayerFromOriginal(AOriginal: TBGRALayerCustomOriginal; AName: string): boolean;
@@ -116,7 +118,7 @@ implementation
 uses Controls, Dialogs, UResourceStrings, UObject3D,
      ULoadImage, UGraph, UClipboard, Types, BGRAGradientOriginal,
      BGRATransform, ULoading, math, LCVectorClipboard, LCVectorOriginal, LCVectorRectShapes,
-     BGRAUTF8, UFileSystem, Forms, UTranslation;
+     BGRAUTF8, UFileSystem, Forms, UTranslation, UImageLink;
 
 { TImageActions }
 
@@ -196,6 +198,7 @@ begin
   Scripting.RegisterScriptFunction('LayerSetVisible',@GenericScriptFunction,ARegister);
   Scripting.RegisterScriptFunction('LayerAddNew',@ScriptLayerAddNew,ARegister);
   Scripting.RegisterScriptFunction('LayerFromFile',@ScriptLayerFromFile,ARegister);
+  Scripting.RegisterScriptFunction('LayerFromLink',@ScriptLayerFromLink,ARegister);
   Scripting.RegisterScriptFunction('LayerSaveAs',@ScriptLayerSaveAs,ARegister);
   Scripting.RegisterScriptFunction('LayerDuplicate',@ScriptLayerDuplicate,ARegister);
   Scripting.RegisterScriptFunction('LayerRasterize',@GenericScriptFunction,ARegister);
@@ -354,6 +357,32 @@ begin
       end;
       exit(srOk);
     end;
+  end;
+end;
+
+function TImageActions.ScriptLayerFromLink(AVars: TVariableSet): TScriptResult;
+var
+  ids: ArrayOfLayerId;
+  i: Integer;
+  guidList: TScriptVariableReference;
+  doFound, somethingDone: Boolean;
+begin
+  if not AVars.IsDefined('Link') then exit(srInvalidParameters);
+  Image.DoBegin;
+  try
+    ids := TryAddLayerFromLink(AVars.Strings['Link']);
+    if length(ids) = 0 then exit(srException) else
+    begin
+      if not AVars.IgnoreResult then
+      begin
+        guidList := AVars.AddGuidList('Result');
+        for i := 0 to high(ids) do
+          AVars.AppendGuid(guidList, Image.LayerGuid[Image.GetLayerIndexById(ids[i])]);
+      end;
+      exit(srOk);
+    end;
+  finally
+    Image.DoEnd(doFound, somethingDone);
   end;
 end;
 
@@ -1153,6 +1182,21 @@ begin
     image.Assign(bmp,True,AUndoable);
   finally
     ToolManager.ToolOpen;
+  end;
+end;
+
+function TImageActions.TryAddLayerFromLink(const ALinkOrHtml: string): ArrayOfLayerId;
+var Bitmap: TBGRABitmap;
+begin
+  Result := nil;
+  if not Image.SelectionLayerIsEmpty then
+    raise Exception.Create(rsMustReleaseSelection);
+  Bitmap := GetBitmapFromLinkOrHtml(ALinkOrHtml, MaxImageWidth, MaxImageHeight);
+  // AddLayerFromBitmap takes ownership and uses the same fit/undo path as file import.
+  if AddLayerFromBitmap(Bitmap, rsImportedImage) then
+  begin
+    SetLength(Result, 1);
+    Result[0] := Image.LayerId[Image.CurrentLayerIndex];
   end;
 end;
 

@@ -52,6 +52,7 @@ type
     property LastErrMsg : string read FLastErrMsg;
     constructor Create;
     class procedure SimpleGet(AUrl: string; AStream: TStream);
+    class procedure SimpleGetLimited(AUrl: string; AStream: TStream; AMaxSize: Int64);
     function SendAndReceive(ARequest  : TStream;
                             AResponse : TStream;
                             Headers   : TStringList) : Boolean; overload;
@@ -62,6 +63,105 @@ type
 
 
 implementation
+
+type
+  TLimitedRequestState = class
+    Stream: TStream;
+    MaxSize: Int64;
+    Done: Boolean;
+    Redirects: Integer;
+    ErrorText: string;
+  end;
+  TLimitedRequestDelegate = objcclass(NSObject)
+    State: TLimitedRequestState;
+    procedure ReceivedResponse(Connection: NSURLConnection; Response: NSURLResponse); message 'connection:didReceiveResponse:';
+    procedure ReceivedData(Connection: NSURLConnection; Data: NSData); message 'connection:didReceiveData:';
+    procedure Failed(Connection: NSURLConnection; Error: NSError); message 'connection:didFailWithError:';
+    procedure Finished(Connection: NSURLConnection); message 'connectionDidFinishLoading:';
+    function Redirect(Connection: NSURLConnection; Request: NSURLRequest; Response: NSURLResponse): NSURLRequest; message 'connection:willSendRequest:redirectResponse:';
+  end;
+
+procedure TLimitedRequestDelegate.ReceivedResponse(Connection: NSURLConnection; Response: NSURLResponse);
+begin
+  if State = nil then Exit;
+  if not Response.isKindOfClass(NSHTTPURLResponse) then
+    State.ErrorText := 'Expected an HTTP image response'
+  else if (NSHTTPURLResponse(Response).statusCode < 200) or
+    (NSHTTPURLResponse(Response).statusCode >= 300) then
+    State.ErrorText := 'HTTP '+IntToStr(NSHTTPURLResponse(Response).statusCode)
+  else if Response.expectedContentLength > State.MaxSize then
+    State.ErrorText := 'The downloaded image is too large';
+  if State.ErrorText <> '' then begin State.Done := True; Connection.cancel; end;
+end;
+procedure TLimitedRequestDelegate.ReceivedData(Connection: NSURLConnection; Data: NSData);
+begin
+  if (State = nil) or State.Done then Exit;
+  try
+    if Int64(Data.length) > State.MaxSize-State.Stream.Position then
+      raise EStreamError.Create('The downloaded image is too large');
+    State.Stream.WriteBuffer(Data.bytes^, Data.length);
+  except on E: Exception do
+    begin State.ErrorText := E.Message; State.Done := True; Connection.cancel; end;
+  end;
+end;
+procedure TLimitedRequestDelegate.Failed(Connection: NSURLConnection; Error: NSError);
+begin
+  if State = nil then Exit;
+  if State.ErrorText = '' then State.ErrorText := NSStringToString(Error.localizedDescription);
+  State.Done := True;
+end;
+procedure TLimitedRequestDelegate.Finished(Connection: NSURLConnection);
+begin if State <> nil then State.Done := True; end;
+function TLimitedRequestDelegate.Redirect(Connection: NSURLConnection; Request: NSURLRequest; Response: NSURLResponse): NSURLRequest;
+var Scheme, OldScheme: string; SafeRequest: NSMutableURLRequest;
+begin
+  Result := nil;
+  if State = nil then Exit;
+  Scheme := LowerCase(NSStringToString(Request.URL.scheme));
+  if Assigned(Response) then
+  begin
+    Inc(State.Redirects);
+    OldScheme := LowerCase(NSStringToString(Response.URL.scheme));
+  end else OldScheme := Scheme;
+  if (State.Redirects > 5) or not ((Scheme='http') or (Scheme='https')) or
+    ((OldScheme='https') and (Scheme<>'https')) or
+    (Request.URL.user <> nil) or (Request.URL.password <> nil) then
+  begin State.ErrorText := 'Invalid image redirect'; State.Done := True; Connection.cancel; Exit; end;
+  SafeRequest := NSMutableURLRequest(Request.mutableCopy);
+  SafeRequest.setHTTPShouldHandleCookies(False);
+  Result := NSURLRequest(SafeRequest.autorelease);
+end;
+class procedure TNSHTTPSendAndReceive.SimpleGetLimited(AUrl: string; AStream: TStream; AMaxSize: Int64);
+var Request: NSMutableURLRequest; Delegate: TLimitedRequestDelegate;
+  Connection: NSURLConnection; State: TLimitedRequestState; Deadline: QWord;
+begin
+  State := TLimitedRequestState.Create;
+  Delegate := TLimitedRequestDelegate.alloc.init;
+  Connection := nil;
+  try
+    State.Stream := AStream; State.MaxSize := AMaxSize; Delegate.State := State;
+    Request := NSMutableURLRequest.requestWithURL_cachePolicy_timeoutInterval(
+      NSURL.URLWithString(NSStringUtf8(AUrl)), NSURLRequestReloadIgnoringLocalCacheData, 30);
+    Request.setHTTPShouldHandleCookies(False);
+    Connection := NSURLConnection.alloc.initWithRequest_delegate_startImmediately(Request, Delegate, False);
+    if Connection = nil then raise Exception.Create('Cannot start image download');
+    Connection.start;
+    Deadline := GetTickCount64+30000;
+    while not State.Done do
+    begin
+      if GetTickCount64 >= Deadline then
+      begin State.ErrorText := 'Image download timed out'; Break; end;
+      NSRunLoop.currentRunLoop.runMode_beforeDate(NSDefaultRunLoopMode, NSDate.dateWithTimeIntervalSinceNow(0.05));
+    end;
+    if State.ErrorText <> '' then raise Exception.Create(State.ErrorText);
+    AStream.Position := 0;
+  finally
+    if Connection <> nil then begin Connection.cancel; Connection.release; end;
+    Delegate.State := nil;
+    Delegate.release;
+    State.Free;
+  end;
+end;
 
 constructor TNSHTTPSendAndReceive.Create;
 begin

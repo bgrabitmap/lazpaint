@@ -92,6 +92,18 @@ def paste_as_new(): #-> id
 def add_from_file(file_name): #-> [id]
   return command.send("LayerFromFile?", FileName=file_name)
 
+def add_from_link(link_or_html: str):
+  """Import an HTTP(S)/data image URL or HTML <img> source as a new layer.
+
+  Returns a list of layer ids, like add_from_file. LazPaint performs the
+  download and decoding; no filesystem or network module is needed here.
+  """
+  return command.send("LayerFromLink?", Link=link_or_html)
+
+def add_from_url(url: str):
+  """Convenience alias for add_from_link."""
+  return add_from_link(url)
+
 def save_as(file_name:str, format:str = None): #-> str
   return command.send("LayerSaveAs?", FileName=file_name, Format=format)
 

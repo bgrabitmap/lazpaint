@@ -3581,3 +3581,38 @@ msgstr ""
 msgid "Zoom layer stack out"
 msgstr ""
 
+
+#: uresourcestrings.rsimportlayerfromlink
+msgctxt "uresourcestrings.rsimportlayerfromlink"
+msgid "Import layer from link or HTML..."
+msgstr ""
+
+#: uresourcestrings.rsimagelinkprompt
+msgctxt "uresourcestrings.rsimagelinkprompt"
+msgid "Paste an image URL or HTML containing an image:"
+msgstr ""
+
+#: uresourcestrings.rsnoimagelink
+msgctxt "uresourcestrings.rsnoimagelink"
+msgid "No image link found. Use an HTTP(S) URL, a data URL or HTML containing an image."
+msgstr ""
+
+#: uresourcestrings.rsinvalidimagelink
+msgctxt "uresourcestrings.rsinvalidimagelink"
+msgid "Invalid image link. Only HTTP(S) URLs without credentials are allowed."
+msgstr ""
+
+#: uresourcestrings.rslinkedimagetoolarge
+msgctxt "uresourcestrings.rslinkedimagetoolarge"
+msgid "The downloaded image is too large."
+msgstr ""
+
+#: uresourcestrings.rslinkedimagedimensions
+msgctxt "uresourcestrings.rslinkedimagedimensions"
+msgid "The image exceeds the maximum dimensions of %d x %d pixels."
+msgstr ""
+
+#: uresourcestrings.rsimportedimage
+msgctxt "uresourcestrings.rsimportedimage"
+msgid "Imported image"
+msgstr ""

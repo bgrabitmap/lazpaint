@@ -19,7 +19,7 @@ uses
   UToolPhong, UTranslation, UVolatileScrollBar, UZoom, laztablet, 
   ugeometricbrush, UFilterFunction, UFormRain, unoisefilter, uposterize, 
   uadjustcurves, UToolBrush, UToolIcon, UToolLayer, UImageType, ULayerAction, 
-  UStateType, LazarusPackageIntf;
+  UStateType, UTextInput, UImageLink, LazarusPackageIntf;
 
 implementation
 

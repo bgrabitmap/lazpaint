@@ -437,7 +437,7 @@
         <PackageName Value="LCL"/>
       </Item5>
     </RequiredPackages>
-    <Units Count="110">
+    <Units Count="111">
       <Unit0>
         <Filename Value="lazpaint.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -1084,6 +1084,10 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="UTextInput"/>
       </Unit109>
+      <Unit110>
+        <Filename Value="uimagelink.pas"/>
+        <IsPartOfProject Value="True"/>
+      </Unit110>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
