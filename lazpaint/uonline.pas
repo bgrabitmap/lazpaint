@@ -2,7 +2,7 @@
 unit UOnline;
 
 {$mode objfpc}{$H+}
-{$if defined(DARWIN) and defined(LCLcocoa)}
+{$if defined(DARWIN) and defined(LCLcocoa) and not defined(LAZPAINT_USE_FPHTTPCLIENT)}
   {$DEFINE USE_NS_URL_REQUEST}
 {$ENDIF}
 
@@ -57,13 +57,14 @@ type
     destructor Destroy; override;
   end;
 
-procedure MyHttpGet(AURL: string; ADestStream: TStream);
+procedure CheckImageHttpURL(const AURL: string);
+procedure MyHttpGet(AURL: string; ADestStream: TStream; AMaxSize: Int64 = 0);
 
 implementation
 
 uses LazFileUtils, Dialogs,
     UTranslation, UFileSystem,
-    base64;
+    base64, URIParser, UResourceStrings;
 
 const OnlineResourcesURL = 'https://raw.githubusercontent.com/bgrabitmap/lazpaint/master/lazpaint/release/stable/';
 
@@ -79,16 +80,82 @@ begin
       exit;
 end;
 
-procedure MyHttpGet(AURL: string; ADestStream: TStream);
+type
+  TLimitedDownloadStream = class(TStream)
+  private
+    FStream: TStream;
+    FMaxSize: Int64;
+    FDeadline: QWord;
+  protected
+    procedure SetSize(const NewSize: Int64); override;
+  public
+    constructor Create(AStream: TStream; AMaxSize: Int64);
+    function Read(var Buffer; Count: LongInt): LongInt; override;
+    function Write(const Buffer; Count: LongInt): LongInt; override;
+    function Seek(const Offset: Int64; Origin: TSeekOrigin): Int64; override;
+  end;
+  {$IFNDEF USE_NS_URL_REQUEST}
+  TImageRedirectCheck = class
+    procedure Redirect(Sender: TObject; const ASrc: string; var ADest: string);
+  end;
+  {$ENDIF}
+
+procedure CheckImageHttpURL(const AURL: string);
+var URI: TURI; I: Integer;
+begin
+  URI := ParseURI(AURL, False);
+  if not (SameText(URI.Protocol, 'https') or SameText(URI.Protocol, 'http'))
+    or (URI.Host = '') or (URI.Username <> '') or (URI.Password <> '') then
+    raise Exception.Create(rsInvalidImageLink);
+  for I := 1 to Length(AURL) do
+    if (Ord(AURL[I]) <= 32) or (AURL[I] = #127) or (AURL[I] = '\') then
+      raise Exception.Create(rsInvalidImageLink);
+end;
+
+{$IFNDEF USE_NS_URL_REQUEST}
+procedure TImageRedirectCheck.Redirect(Sender: TObject; const ASrc: string; var ADest: string);
+var Resolved: string;
+begin
+  if not ResolveRelativeURI(ASrc, ADest, Resolved) then
+    raise Exception.Create(rsInvalidImageLink);
+  ADest := Resolved;
+  CheckImageHttpURL(ADest);
+  if LowerCase(ASrc).StartsWith('https:') and not LowerCase(ADest).StartsWith('https:') then
+    raise Exception.Create(rsInvalidImageLink);
+end;
+{$ENDIF}
+
+constructor TLimitedDownloadStream.Create(AStream: TStream; AMaxSize: Int64);
+begin inherited Create; FStream := AStream; FMaxSize := AMaxSize; FDeadline := GetTickCount64+30000; end;
+function TLimitedDownloadStream.Read(var Buffer; Count: LongInt): LongInt;
+begin Result := FStream.Read(Buffer, Count); end;
+function TLimitedDownloadStream.Write(const Buffer; Count: LongInt): LongInt;
+begin
+  if GetTickCount64 >= FDeadline then raise EStreamError.Create('Image download timed out');
+  if (Count < 0) or (FStream.Position > FMaxSize-Count) then
+    raise EStreamError.Create(rsLinkedImageTooLarge);
+  Result := FStream.Write(Buffer, Count);
+end;
+function TLimitedDownloadStream.Seek(const Offset: Int64; Origin: TSeekOrigin): Int64;
+begin Result := FStream.Seek(Offset, Origin); end;
+procedure TLimitedDownloadStream.SetSize(const NewSize: Int64);
+begin
+  if (NewSize < 0) or (NewSize > FMaxSize) then raise EStreamError.Create(rsLinkedImageTooLarge);
+  FStream.Size := NewSize;
+end;
+
+procedure HttpGetImplementation(AURL: string; ADestStream: TStream; AMaxSize: Int64);
+
 var
   posDelim: SizeInt;
   stream64: TStringStream;
   decoder: TBase64DecodingStream;
 {$IFNDEF USE_NS_URL_REQUEST}
   client: TFPHTTPClient;
+  redirects: TImageRedirectCheck;
 {$ENDIF}
 begin
-  if AURL.StartsWith('data:') then
+  if SameText(Copy(AURL,1,5), 'data:') then
   begin
     posDelim := pos(';', AURL);
     if posDelim > 0 then
@@ -114,20 +181,44 @@ begin
   end else
   {$IFDEF USE_NS_URL_REQUEST}
   begin
-    TNSHTTPSendAndReceive.SimpleGet(AURL, ADestStream);
+    if AMaxSize > 0 then
+      TNSHTTPSendAndReceive.SimpleGetLimited(AURL, ADestStream, AMaxSize)
+    else TNSHTTPSendAndReceive.SimpleGet(AURL, ADestStream);
   end;
   {$ELSE}
   begin
     client := TFPHTTPClient.Create(nil);
+    redirects := TImageRedirectCheck.Create;
     try
       client.KeepConnection:= false;
       client.AllowRedirect:= true;
+      if AMaxSize > 0 then
+      begin
+        client.MaxRedirects := 5;
+        client.ConnectTimeout := 15000;
+        client.IOTimeout := 15000;
+        client.OnRedirect := @redirects.Redirect;
+      end;
       client.Get(AURL, ADestStream);
     finally
       client.Free;
+      redirects.Free;
     end;
   end;
   {$ENDIF}
+end;
+
+procedure MyHttpGet(AURL: string; ADestStream: TStream; AMaxSize: Int64);
+var Limited: TLimitedDownloadStream;
+begin
+  if AMaxSize <= 0 then HttpGetImplementation(AURL, ADestStream, 0)
+  else
+  begin
+    if not SameText(Copy(AURL,1,5), 'data:') then CheckImageHttpURL(AURL);
+    Limited := TLimitedDownloadStream.Create(ADestStream, AMaxSize);
+    try HttpGetImplementation(AURL, Limited, AMaxSize);
+    finally Limited.Free; end;
+  end;
 end;
 
 { THttpGetThread }

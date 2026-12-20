@@ -31,7 +31,7 @@ implementation
 uses Dialogs, BGRABitmapTypes, Clipbrd, Graphics, LCLIntf, LCLType, GraphType
     {$IFDEF PDN_CLIPBOARD_FORMAT}, math, BGRADNetDeserial{$ENDIF}
     {$IFDEF BMP_CLIPBOARD_FORMAT}, FPWriteBMP{$ENDIF}
-    {$IFDEF HTML_CLIPBOARD_FORMAT}, UOnline{$ENDIF};
+    {$IFDEF HTML_CLIPBOARD_FORMAT}, UImageLink, UImage{$ENDIF};
 
 {$IFDEF DEBUG_CLIPBOARD}
 const
@@ -144,220 +144,15 @@ end;
 var
   htmlClipboardFormat: TClipboardFormat;
 
-function WideStringToStr(data: string): string;
-var
-  i: integer;
-  isWidestring: boolean;
-  w: WideString;
-begin
-  isWidestring := (length(data)>0) and ((length(data) and 1) = 0);
-  i := 2;
-  while (i <= length(data)) do
-  begin
-    if data[i] <> #0 then
-    begin
-      isWidestring := false;
-      break;
-    end;
-    inc(i,2);
-  end;
-  if isWidestring then
-  begin
-    w := '';
-    setlength(w, length(data) div 2);
-    move(data[1],w[1],length(data));
-    result := UTF8Encode(w);
-  end
-    else result := data;
-end;
-
-function HtmlEntitiesToText(data: string): string;
-var p,start: integer;
-  entity: string;
-  charcode,errpos: integer;
-begin
-  p := 1;
-  while p <= length(data)-1 do
-  begin
-    if (data[p]='&') and (data[p+1] in ['#','a'..'z','A'..'Z']) then
-    begin
-      start := p;
-      inc(p);
-      while (p < length(data)) and (data[p+1] in['0'..'9','a'..'z','A'..'Z']) do inc(p);
-      entity := copy(data,start,p-start +1);
-      if (p < length(data)) and (data[p+1] = ';') then inc(p);
-      delete(data, start, p-start+1);
-      p := start;
-      case entity of
-      '&nbsp': entity := #160;
-      '&lt': entity := '<';
-      '&gt': entity := '>';
-      '&amp': entity := '&';
-      else
-        begin
-          if copy(entity,1,2)='&#' then
-          begin
-            val(copy(entity,3,length(entity)-2),charcode,errpos);
-            if (errpos = 0) and (charcode <= 127) then
-              entity := char(charcode);
-          end;
-        end;
-      end;
-      insert(entity,data,p);
-      inc(p,length(entity));
-      continue;
-    end;
-    inc(p);
-  end;
-  result := data;
-end;
-
-function GetBitmapFromTag(tokens: TStringList): TBGRABitmap;
-var
-  i: Integer;
-  stream: TMemoryStream;
-  url: string;
-begin
-  result := nil;
-  if tokens.Count > 0 then
-  begin
-    if UpperCase(tokens[0]) = 'IMG' then
-    begin
-      for i := 1 to tokens.count-3 do
-        if (UpperCase(tokens[i])='SRC')
-            and (tokens[i+1]='=') and (tokens[i+2][1] in ['''','"']) then
-      begin
-        url := HtmlEntitiesToText(copy(tokens[i+2],2,length(tokens[i+2])-2));
-        if copy(url,1,8) = 'https://' then
-          delete(url,5,1);
-        stream := TMemoryStream.Create;
-        try
-          MyHttpGet(url,stream);
-          stream.Position:= 0;
-          result := TBGRABitmap.Create(stream);
-        except on ex: exception do begin
-            ShowMessage(ex.Message);
-          end;
-        end;
-        stream.Free;
-        if result <> nil then exit;
-      end;
-    end;
-  end;
-  result := nil;
-end;
-
 function GetBitmapFromHtml(data: string): TBGRABitmap;
-var
-  p: integer;
-  inTag, inComment: boolean;
-  tagTokens: TStringList;
-  inStr1, inStr2, inId, inNum: integer;
 begin
-  result := nil;
-  data := WideStringToStr(data);
-  inTag := false;
-  inComment := false;
-  inStr1 := 0;
-  inStr2 := 0;
-  inId := 0;
-  inNum := 0;
-  tagTokens := TStringList.Create;
-  p := 1;
-  while p <= length(data) do
-  begin
-    if inComment then
-    begin
-      if data[p] = '-' then
-      begin
-        if copy(data,p,3) = '-->' then
-        begin
-          p += 3;
-          inComment:= false;
-          continue;
-        end;
-      end;
-    end else
-    if inStr1<>0 then
-    begin
-      if data[p] = '''' then
-      begin
-        tagTokens.add(copy(data,inStr1,p-inStr1+1));
-        inStr1 := 0;
-      end;
-    end else
-    if inStr2<>0 then
-    begin
-      if data[p] = '"' then
-      begin
-        tagTokens.add(copy(data,inStr2,p-inStr2+1));
-        inStr2 := 0;
-      end;
-    end else
-    begin
-      if inId<>0 then
-      begin
-        if not (data[p] in['A'..'Z','a'..'z',':','.']) then
-        begin
-          tagTokens.add(copy(data,inId,p-inId));
-          inId := 0;
-        end else
-        begin
-          inc(p);
-          continue;
-        end;
-      end;
-      if inNum<>0 then
-      begin
-        if not (data[p] in['0'..'9','.']) then
-        begin
-          tagTokens.add(copy(data,inNum,p-inNum));
-          inNum := 0;
-        end else
-        begin
-          inc(p);
-          continue;
-        end;
-      end;
-      if data[p]='<' then
-      begin
-        if copy(data,p,4) = '<!--' then
-        begin
-          p += 4;
-          inComment := true;
-          continue;
-        end else
-          inTag := true;
-      end else
-      if inTag then
-      begin
-        if data[p] = '''' then
-          inStr1 := p
-        else if data[p] = '"' then
-          inStr2 := p
-        else if data[p] in ['A'..'Z','a'..'z'] then
-          inId := p
-        else if data[p] in ['0'..'9','+','-'] then
-          inNum := p
-        else if data[p] = '>' then
-        begin
-          inTag := false;
-          result := GetBitmapFromTag(tagTokens);
-          tagTokens.clear;
-          if result <> nil then
-          begin
-            tagTokens.Free;
-            exit;
-          end;
-        end else
-          if data[p]>#32 then
-            tagTokens.Add(data[p]);
-      end;
-    end;
-    inc(p);
-  end;
-  tagTokens.Free;
+  Result := nil;
+  if ImageLinkFromHtml(data) = '' then Exit;
+  try
+    Result := GetBitmapFromLinkOrHtml(data, MaxImageWidth, MaxImageHeight);
+  except on E: Exception do ShowMessage(E.Message); end;
 end;
+
 {$ENDIF}
 
 function GetBitmapFromClipboard: TBGRABitmap;

@@ -215,6 +215,7 @@ type
     LayerRotate: TAction;
     LayerMove: TAction;
     LayerFromFile: TAction;
+    LayerFromLink: TAction;
     LayerMergeOver: TAction;
     LayerDuplicate: TAction;
     LayerRemoveCurrent: TAction;
@@ -555,6 +556,7 @@ type
     procedure LayerAddNewUpdate(Sender: TObject);
     procedure LayerDuplicateUpdate(Sender: TObject);
     procedure LayerFromFileExecute(Sender: TObject);
+    procedure LayerFromLinkExecute(Sender: TObject);
     procedure LayerMergeOverUpdate(Sender: TObject);
     procedure LayerMoveExecute(Sender: TObject);
     procedure LayerMoveUpdate(Sender: TObject);
@@ -947,6 +949,14 @@ end;
 procedure TFMain.FormCreate(Sender: TObject);
 begin
   FInitialized := false;
+  LayerFromLink := TAction.Create(Self);
+  LayerFromLink.Name := 'LayerFromLink';
+  LayerFromLink.ActionList := LayerFromFile.ActionList;
+  LayerFromLink.Category := 'Layer';
+  LayerFromLink.Caption := rsImportLayerFromLink;
+  LayerFromLink.Hint := rsImportLayerFromLink;
+  LayerFromLink.ImageIndex := LayerFromFile.ImageIndex;
+  LayerFromLink.OnExecute := @LayerFromLinkExecute;
 
   Zoom := TZoom.Create(Label_CurrentZoom, Edit_Zoom);
   FLayout := TMainFormLayout.Create(self, Zoom);
@@ -2500,6 +2510,42 @@ end;
 procedure TFMain.LayerDuplicateUpdate(Sender: TObject);
 begin
   LayerDuplicate.Enabled := LazPaintInstance.Image.NbLayers < MaxLayersToAdd;
+end;
+
+procedure TFMain.LayerFromLinkExecute(Sender: TObject);
+var Dlg: TForm; Memo: TMemo; Prompt: TLabel; Bottom: TPanel;
+  OKButton, CancelButton: TBitBtn; InputContent: string; Accepted: Boolean;
+  Topmost: TTopMostInfo;
+begin
+  if not Image.SelectionLayerIsEmpty then
+  begin LazPaintInstance.ShowMessage(rsLazPaint, rsMustReleaseSelection); Exit; end;
+  Topmost := LazPaintInstance.HideTopmost;
+  try
+    Dlg := TForm.CreateNew(Self);
+    try
+      Dlg.Caption := RemoveTrail(rsImportLayerFromLink);
+      Dlg.Position := poOwnerFormCenter;
+      Dlg.SetBounds(0, 0, DoScaleX(520, OriginalDPI), DoScaleY(240, OriginalDPI));
+      Prompt := TLabel.Create(Dlg); Prompt.Parent := Dlg;
+      Prompt.Caption := rsImageLinkPrompt; Prompt.Align := alTop;
+      Bottom := TPanel.Create(Dlg); Bottom.Parent := Dlg;
+      Bottom.Align := alBottom; Bottom.Height := DoScaleY(42, OriginalDPI);
+      Bottom.BevelOuter := bvNone;
+      OKButton := TBitBtn.Create(Dlg); OKButton.Parent := Bottom;
+      OKButton.Kind := bkOK; OKButton.Align := alRight;
+      CancelButton := TBitBtn.Create(Dlg); CancelButton.Parent := Bottom;
+      CancelButton.Kind := bkCancel; CancelButton.Align := alRight;
+      Memo := TMemo.Create(Dlg); Memo.Parent := Dlg; Memo.Align := alClient;
+      Memo.ScrollBars := ssBoth; Memo.WordWrap := False;
+      Dlg.ActiveControl := Memo;
+      Accepted := Dlg.ShowModal = mrOK;
+      InputContent := Memo.Text;
+    finally Dlg.Free; end;
+    if Accepted then
+    try
+      ImageAction.TryAddLayerFromLink(InputContent);
+    except on E: Exception do LazPaintInstance.ShowError(rsImportLayerFromLink, E.Message); end;
+  finally LazPaintInstance.ShowTopmost(Topmost); end;
 end;
 
 procedure TFMain.LayerFromFileExecute(Sender: TObject);
