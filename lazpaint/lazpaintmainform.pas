@@ -2,6 +2,7 @@
 unit LazpaintMainForm;
 
 {$mode objfpc}{$H+}
+{$IFDEF LCLCocoa}{$modeswitch objectivec1}{$ENDIF}
 
 interface
 
@@ -878,6 +879,10 @@ type
     property Scripting: TScriptContext read GetScriptContext;
     property Image: TLazPaintImage read GetImage;
 
+  {$IFDEF LCLCocoa}
+  protected
+    procedure CreateWnd; override;
+  {$ENDIF}
   public
     { public declarations }
     Zoom: TZoom;
@@ -919,13 +924,25 @@ uses LCLIntf, BGRAUTF8, ugraph, math, umac, uclipboard, ucursors,
    ufilters, ULoadImage, ULoading, UFileExtensions, UBrushType,
    ugeometricbrush, UPreviewDialog, UQuestion, BGRALayerOriginal,
    BGRATransform, LCVectorPolyShapes, URaw, UFileSystem,
-   UTranslation, UPython, BCTypes, UTextInput;
+   UTranslation, UPython, BCTypes, UTextInput
+   {$IFDEF LCLCocoa}, CocoaAll{$ENDIF};
 
 const PenWidthFactor = 10;
 
 { TFMain }
 
 {$i maintoolbar.inc}
+
+{$IFDEF LCLCocoa}
+procedure TFMain.CreateWnd;
+begin
+  inherited CreateWnd;
+  // TBGRAPixel stores sRGB. Device-dependent window colors can differ between
+  // full and partial repaints, leaving a color trail behind the brush cursor.
+  if NSView(Handle).window <> nil then
+    NSView(Handle).window.setColorSpace(NSColorSpace.sRGBColorSpace);
+end;
+{$ENDIF}
 
 procedure TFMain.FormCreate(Sender: TObject);
 begin
