@@ -1,10 +1,7 @@
 # Layer > Import PixelDojo or PixelRouter image
 # SPDX-License-Identifier: MIT
 # Paste a finished image link. Only that link is fetched. No keys are needed.
-from pathlib import Path
-from tempfile import TemporaryDirectory
-
-from lazpaint import dialog, layer
+from lazpaint import dialog, image, layer
 import json
 from http.client import HTTPSConnection, HTTPException
 from urllib.parse import urlsplit
@@ -57,7 +54,7 @@ def image_url(raw):
 
 
 def fetch_image(raw):
-    """Return (file suffix, bytes). No redirects, ambient cookies or credentials."""
+    """Fetch bytes without redirects, ambient cookies or credentials."""
     parts = image_url(raw)
     conn = HTTPSConnection(parts.netloc, timeout=12)
     failed = "Cannot download image. Check the link or download it manually."
@@ -74,11 +71,11 @@ def fetch_image(raw):
     if len(data) > LIMIT:
         raise ValueError("Image exceeds 32 MiB.")
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
-        return ".png", data
+        return data
     if data.startswith(b"\xff\xd8\xff"):
-        return ".jpg", data
+        return data
     if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
-        return ".webp", data
+        return data
     raise ValueError("Expected a PNG, JPEG or WebP image.")
 
 
@@ -87,12 +84,15 @@ def main():
     if not link:
         return
     try:
-        suffix, data = fetch_image(link)
-        with TemporaryDirectory() as folder:
-            path = Path(folder) / ("result" + suffix)
-            path.write_bytes(data)
-            if not layer.add_from_file(str(path)):
-                dialog.show_message("LazPaint could not load this image as a layer.")
+        data = fetch_image(link)
+        # LazPaint owns this file and deletes it when the script ends.
+        path = image.get_temporary_name()
+        if not path:
+            raise OSError
+        with open(path, "wb") as output:
+            output.write(data)
+        if not layer.add_from_file(path):
+            dialog.show_message("LazPaint could not load this image as a layer.")
     except ValueError as error:
         dialog.show_message(str(error))
     except OSError:
