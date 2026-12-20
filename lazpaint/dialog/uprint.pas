@@ -75,6 +75,8 @@ type
     procedure SpinEdit_DPIChange(Sender: TObject);
     procedure SpinEdit_SizeChange(Sender: TObject);
   private
+    procedure MoveImageClick(Sender: TObject);
+    procedure AddImagePositionButtons;
     function GetDpiX: single;
     function GetDpiY: single;
     function GetRotatedSpinBottom: TSpinEdit;
@@ -115,7 +117,7 @@ type
 
 implementation
 
-uses printers, UResourceStrings, Types, LCScaleDPI, umac, ULoading;
+uses printers, UResourceStrings, Types, Math, LCScaleDPI, umac, ULoading;
 
 var
   marginLeft, marginRight, marginTop, marginBottom: integer;
@@ -438,6 +440,7 @@ var FPrintTransform: TAffineMatrix;
   marTopLeft,marBottomRight,imgTopLeft,imgBottomRight: TPointF;
   bmp: TBitmap;
   area: TRect;
+  printError: string;
 begin
   if (unrotatedTotalMarginInPoints.x >= paperSizeInPoints.x) or
     (unrotatedTotalMarginInPoints.y >= paperSizeInPoints.y) then exit;
@@ -452,38 +455,47 @@ begin
   end;
 
   FLabelCount.Caption:= '...';
-  MessagePopupForever(rsActionInProgress);
-  Self.Enabled:= false;
-  Application.ProcessMessages;
   try
-    FPrintTransform := AffineMatrixScale(Printer.XDPI/72, Printer.YDPI/72);
-    Printer.BeginDoc;
-    marTopLeft := FPrintTransform*unrotatedMarginTopLeftInPoints;
-    marBottomRight := FPrintTransform*(paperSizeInPoints - unrotatedMarginBottomRightInPoints);
-    area := rect(round(marTopLeft.x),round(marTopLeft.y),round(marBottomRight.x),round(marBottomRight.y));
-    Printer.Canvas.ClipRect := area;
-    Printer.Canvas.Clipping := true;
-    imgTopLeft := FPrintTransform*FImagePos;
-    imgBottomRight := FPrintTransform*(FImagePos+FImageSize);
-    bmp := Instance.Image.RenderedImage.MakeBitmapCopy(clWhite);
     try
-      Printer.Canvas.StretchDraw(rect(round(imgTopLeft.x),round(imgTopLeft.y),
-        round(imgBottomRight.x),round(imgBottomRight.y)), bmp);
+      MessagePopupForever(rsActionInProgress);
+      Self.Enabled:= false;
+      Application.ProcessMessages;
+      FPrintTransform := AffineMatrixScale(Printer.XDPI/72, Printer.YDPI/72);
+      Printer.BeginDoc;
+      marTopLeft := FPrintTransform*unrotatedMarginTopLeftInPoints;
+      marBottomRight := FPrintTransform*(paperSizeInPoints - unrotatedMarginBottomRightInPoints);
+      area := rect(round(marTopLeft.x),round(marTopLeft.y),round(marBottomRight.x),round(marBottomRight.y));
+      Printer.Canvas.ClipRect := area;
+      Printer.Canvas.Clipping := true;
+      imgTopLeft := FPrintTransform*FImagePos;
+      imgBottomRight := FPrintTransform*(FImagePos+FImageSize);
+      bmp := Instance.Image.RenderedImage.MakeBitmapCopy(clWhite);
+      try
+        Printer.Canvas.StretchDraw(rect(round(imgTopLeft.x),round(imgTopLeft.y),
+          round(imgBottomRight.x),round(imgBottomRight.y)), bmp);
+      finally
+        bmp.Free;
+      end;
+      Printer.Canvas.Clipping := false;
+      Printer.EndDoc;
+      inc(FPrintCount);
     finally
-      bmp.Free;
+      Self.Enabled := true;
+      MessagePopupHide;
+      FLabelCount.Caption := IntToStr(FPrintCount);
     end;
-    Printer.Canvas.Clipping := false;
-    Printer.EndDoc;
     MessagePopup(rsOkay, 4000);
-    inc(FPrintCount);
   except on ex:exception do
     begin
-      Instance.ShowError(Caption, ex.Message);
-      if Printer.Printing then Printer.Abort;
+      printError := ex.Message;
+      try
+        if Printer.Printing then Printer.Abort;
+      except on abortError: Exception do
+        printError := printError + LineEnding + abortError.Message;
+      end;
+      Instance.ShowError(Caption, printError);
     end;
   end;
-  Self.Enabled := true;
-  FLabelCount.Caption := IntToStr(FPrintCount);
 end;
 
 procedure TFPrint.Button_ZoomFitClick(Sender: TObject);
@@ -583,12 +595,14 @@ begin
   if IntersectRect(area,area,Bitmap.ClipRect) then
   begin
     Bitmap.ClipRect := area;
-    if FImagePos.x + FImageSize.x > paperSizeInPoints.x - unrotatedMarginBottomRightInPoints.x then
-      FImagePos.x := paperSizeInPoints.x - unrotatedMarginBottomRightInPoints.x - FImageSize.x;
-    if FImagePos.y + FImageSize.y > paperSizeInPoints.y - unrotatedMarginBottomRightInPoints.y then
-      FImagePos.y := paperSizeInPoints.y - unrotatedMarginBottomRightInPoints.y - FImageSize.y;
-    if FImagePos.x < unrotatedMarginTopLeftInPoints.x then FImagePos.x := unrotatedMarginTopLeftInPoints.x;
-    if FImagePos.y < unrotatedMarginTopLeftInPoints.y then FImagePos.y := unrotatedMarginTopLeftInPoints.y;
+    // Keep small images inside the margins; let oversized images cover the
+    // printable area while moving between their opposite edges.
+    imgTopLeft := unrotatedMarginTopLeftInPoints;
+    imgBottomRight := paperSizeInPoints - unrotatedMarginBottomRightInPoints - FImageSize;
+    FImagePos.x := EnsureRange(FImagePos.x, Min(imgTopLeft.x, imgBottomRight.x),
+      Max(imgTopLeft.x, imgBottomRight.x));
+    FImagePos.y := EnsureRange(FImagePos.y, Min(imgTopLeft.y, imgBottomRight.y),
+      Max(imgTopLeft.y, imgBottomRight.y));
     imgTopLeft := FPreviewTransform*FImagePos;
     imgBottomRight := FPreviewTransform*(FImagePos+FImageSize);
     imgRect := rect(round(imgTopLeft.x),round(imgTopLeft.y),round(imgBottomRight.x),round(imgBottomRight.y));
@@ -672,9 +686,76 @@ begin
     end;
 end;
 
+procedure TFPrint.MoveImageClick(Sender: TObject);
+var
+  delta: TPointF;
+  step: single;
+begin
+  // Paper-space movement goes through the same redraw/clamping as dragging.
+  step := 5 / 25.4 * 72;
+  if ssShift in GetKeyShiftState then step := step * 5;
+  delta := PointF(0, 0);
+  case TControl(Sender).Tag of
+    0: delta.x := -step;
+    1: delta.y := -step;
+    2: delta.y := step;
+    3: delta.x := step;
+  end;
+  FImagePos += delta;
+  FWantedImagePos := FImagePos;
+  UpdatePrintPreview;
+end;
+
+procedure TFPrint.AddImagePositionButtons;
+var
+  group: TGroupBox;
+  button: TButton;
+  i, buttonHeight, spacing: integer;
+begin
+  group := TGroupBox.Create(Self);
+  group.Name := 'GroupBox_ImagePosition';
+  group.Caption := rsPrintImagePosition;
+  group.SetBounds(GroupBox_ImageSize.Left, Button_Print.Top,
+    GroupBox_ImageSize.Width, DoScaleY(55, OriginalDPI));
+  group.Parent := Panel2;
+  Panel2.SetControlIndex(group, Panel2.GetControlIndex(Button_Print));
+  group.TabOrder := Button_Print.TabOrder;
+  Button_Print.TabOrder := group.TabOrder + 1;
+  group.ChildSizing.Layout := cclLeftToRightThenTopToBottom;
+  group.ChildSizing.ControlsPerLine := 4;
+  group.ChildSizing.EnlargeHorizontal := crsHomogenousChildResize;
+  group.ChildSizing.LeftRightSpacing := DoScaleX(2, OriginalDPI);
+  group.ChildSizing.HorizontalSpacing := DoScaleX(2, OriginalDPI);
+  buttonHeight := DoScaleY(26, OriginalDPI);
+  for i := 0 to 3 do
+  begin
+    button := TButton.Create(Self);
+    button.Name := 'Button_MoveImage' + IntToStr(i);
+    button.Tag := i;
+    button.SetBounds(i * DoScaleX(40, OriginalDPI), 0,
+      DoScaleX(38, OriginalDPI), buttonHeight);
+    case i of
+      0: begin button.Caption := '←'; button.Hint := rsPrintMoveLeft; end;
+      1: begin button.Caption := '↑'; button.Hint := rsPrintMoveUp; end;
+      2: begin button.Caption := '↓'; button.Hint := rsPrintMoveDown; end;
+      3: begin button.Caption := '→'; button.Hint := rsPrintMoveRight; end;
+    end;
+    button.ShowHint := true;
+    button.OnClick := @MoveImageClick;
+    button.Parent := group;
+    button.TabOrder := i;
+  end;
+  spacing := DoScaleY(6, OriginalDPI);
+  Button_Print.Top := group.Top + group.Height + spacing;
+  ClientHeight := Max(ClientHeight, Panel1.Height + Button_Print.Top +
+    Button_Print.Height + DoScaleY(40, OriginalDPI));
+  Constraints.MinHeight := Max(Constraints.MinHeight, Height);
+end;
+
 procedure TFPrint.FormCreate(Sender: TObject);
 begin
   ScaleControl(Self,OriginalDPI);
+  AddImagePositionButtons;
   BGRAVirtualScreen1 := TBGRAVirtualScreen.Create(self);
   BGRAVirtualScreen1.Align := alClient;
   BGRAVirtualScreen1.BitmapAutoScale:= false;

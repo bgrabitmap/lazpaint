@@ -120,7 +120,9 @@ type
     FScriptTempFileNames: TStringList;
     FInCommandLine: boolean;
     FUpdateStackOnTimer: boolean;
+    FRestoredMainClientSize: TPoint;
 
+    procedure CheckRestoredMainClientSize({%H-}Data: PtrInt);
     function GetIcons(ASize: integer): TImageList; override;
     function GetToolBoxWindowPopup: TPopupMenu; override;
     procedure SetToolBoxWindowPopup(AValue: TPopupMenu); override;
@@ -428,9 +430,23 @@ begin
       FMain.Left := r.Left;
       FMain.Top := r.Top;
       FMain.ClientWidth := r.right-r.left;
-      FMain.ClientHeight := r.bottom-r.top
+      FMain.ClientHeight := r.bottom-r.top;
+      // Qt6 counts the main menu in the client area until the form is shown,
+      // so the window would grow by the menu height at each session: check again
+      // once the form is shown.
+      FRestoredMainClientSize := Point(r.right-r.left, r.bottom-r.top);
+      Application.QueueAsyncCall(@CheckRestoredMainClientSize, 0);
     end;
   end;
+end;
+
+procedure TLazPaintInstance.CheckRestoredMainClientSize(Data: PtrInt);
+begin
+  if FDestroying or not Assigned(FMain) or (FMain.WindowState <> wsNormal) then exit;
+  if FMain.ClientWidth <> FRestoredMainClientSize.X then
+    FMain.ClientWidth := FRestoredMainClientSize.X;
+  if FMain.ClientHeight <> FRestoredMainClientSize.Y then
+    FMain.ClientHeight := FRestoredMainClientSize.Y;
 end;
 
 procedure TLazPaintInstance.RegisterScripts(ARegister: Boolean);
@@ -1675,6 +1691,7 @@ destructor TLazPaintInstance.Destroy;
 begin
   FreeAndNil(FImageAction);
   RegisterScripts(False);
+  Application.RemoveAsyncCalls(self);
 
   FDestroying := true;
 

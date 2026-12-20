@@ -233,7 +233,7 @@ msgid "Corrected hue and lightness"
 msgstr ""
 
 #: tfcolorize.label_colorness.caption
-msgid "Colorness"
+msgid "Saturation"
 msgstr ""
 
 #: tfcolorize.label_hue.caption
@@ -604,11 +604,11 @@ msgid "Move down"
 msgstr ""
 
 #: tfmain.editmovetoback.hint
-msgid "Send to back"
+msgid "Send to bottom"
 msgstr ""
 
 #: tfmain.editmovetofront.hint
-msgid "Bring to front"
+msgid "Bring to top"
 msgstr ""
 
 #: tfmain.editmoveup.hint
@@ -770,6 +770,10 @@ msgstr ""
 
 #: tfmain.fileremembersaveformat.hint
 msgid "Remember save format"
+msgstr ""
+
+#: tfmain.filenewlayeronopen.hint
+msgid "Add a layer when opening an image"
 msgstr ""
 
 #: tfmain.filerunscript.caption
@@ -3164,6 +3168,10 @@ msgstr ""
 
 #: uresourcestrings.rsmustshowlayer
 msgid "You must first make the layer visible"
+msgstr ""
+
+#: uresourcestrings.rsnearestneighbor
+msgid "Nearest neighbor"
 msgstr ""
 
 #: uresourcestrings.rsnetworkdrive

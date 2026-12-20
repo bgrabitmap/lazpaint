@@ -17,6 +17,11 @@ const
   rsPhotoshop = 'Photoshop';
 
 resourcestring
+  rsPrintImagePosition = 'Image position (5 mm)';
+  rsPrintMoveLeft = 'Move left (Shift: 25 mm)';
+  rsPrintMoveUp = 'Move up (Shift: 25 mm)';
+  rsPrintMoveDown = 'Move down (Shift: 25 mm)';
+  rsPrintMoveRight = 'Move right (Shift: 25 mm)';
   rsLazPaint = 'LazPaint';
   rsDonate = 'Donate...';
   rsScript = 'Script';
@@ -185,6 +190,7 @@ resourcestring
   rsLava='Lava';
 
   rsFast='Fast';
+  rsNearestNeighbor='Nearest neighbor';
   rsLinear='Linear';
   rsHalfCosine='Half-cosine';
   rsCosine='Cosine';
@@ -324,6 +330,8 @@ end;
 function CaptionToResampleFilter(AText: string): TResampleFilter;
 begin
   result := rfLinear;
+  if AText = rsNearestNeighbor then
+    result := rfNearest else
   if AText = rsFast then
     result := rfBox else
   if AText = rsLinear then

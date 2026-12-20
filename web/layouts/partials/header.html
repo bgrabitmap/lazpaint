@@ -43,7 +43,7 @@
       <div class="header">
         {{ $img := "img/lazpaint_icon.png" | relURL -}}
         <img class="logo" src="{{ $img }}" width="128" height="128" style="float: left" alt="LazPaint logo">
-        <h1>LazPaint</h1>
+        <h1>LazPaint <small class="author">{{ i18n "author_by" }} <a href="https://github.com/circular17">circular17</a></small></h1>
         <p class="lead">{{ i18n "app_description" }}</p>
       </div>
 {{ partial "nav.html" . }}

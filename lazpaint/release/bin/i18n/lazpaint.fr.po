@@ -826,6 +826,10 @@ msgstr "Recharger"
 msgid "Remember save format"
 msgstr "Se souvenir du format de sauvegarde"
 
+#: tfmain.filenewlayeronopen.hint
+msgid "Add a layer when opening an image"
+msgstr "Ajouter un calque à l'ouverture d'une image"
+
 #: tfmain.filerunscript.caption
 msgid "Run script..."
 msgstr "Exécuter script..."
@@ -3369,6 +3373,10 @@ msgstr "Vous devez d'abord libérer la sélection"
 #: uresourcestrings.rsmustshowlayer
 msgid "You must first make the layer visible"
 msgstr "Vous devez d'abord rendre le calque visible"
+
+#: uresourcestrings.rsnearestneighbor
+msgid "Nearest neighbor"
+msgstr "Plus proche voisin"
 
 #: uresourcestrings.rsnetworkdrive
 msgid "Network"
