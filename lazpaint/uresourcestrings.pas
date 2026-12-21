@@ -234,6 +234,8 @@ resourcestring
   rsSpriteSheetToAnimatedGif='Sprite sheet to animated GIF';
   rsStripes='Stripes';
   rsVignette='Vignette';
+  rsTexture='Texture';
+  rsPlainColor='Plain color';
 
   rsFast='Fast';
   rsNearestNeighbor='Nearest neighbor';

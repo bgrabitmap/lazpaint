@@ -3624,6 +3624,10 @@ msgstr "%"
 msgid "Photo"
 msgstr "Photo"
 
+#: uresourcestrings.rsplaincolor
+msgid "Plain color"
+msgstr "Couleur unie"
+
 #: uresourcestrings.rsportait
 msgid "Portrait"
 msgstr "Portrait"
@@ -3865,6 +3869,10 @@ msgstr "Êtes-vous sûr de vouloir exécuter ce script ? Les modules suivants ut
 msgctxt "uresourcestrings.rstextoutline"
 msgid "Text outline"
 msgstr "Contour de texte"
+
+#: uresourcestrings.rstexture
+msgid "Texture"
+msgstr "Texture"
 
 #: uresourcestrings.rstexturemapping
 msgctxt "uresourcestrings.rstexturemapping"

@@ -2,7 +2,7 @@
 # (fr) Rendu > Trame de points
 # (es) Renderizar > Semitono
 # (de) Rendering > Rasterpunkte
-from lazpaint import tools, image, layer, dialog
+from lazpaint import tools, image, layer, dialog, filters
 
 translation = dialog.translate_dict(["Dot spacing"])
 
@@ -10,37 +10,38 @@ spacing = int(dialog.input_value(translation["Dot spacing"] + " (px)", 8))
 if spacing < 2:
   exit()
 
+def num(value):
+  return repr(float(value))
+
 width, height = image.get_size()
-columns = max(1, (width + spacing - 1) // spacing)
-rows = max(1, (height + spacing - 1) // spacing)
+# The Pixelate filter gives the average color of each cell. Its grid is
+# centered on the image: compute where the first cell starts.
+def first_cell(size):
+  remainder = size % spacing
+  return 0 if remainder == 0 else -((spacing - remainder) // 2)
 
-# average color of each cell: merge the layers and reduce the image, then undo
-image.do_begin()
-image.flatten()
-image.resample(columns, rows, image.RESAMPLE_QUALITY_BOX)
-cells = layer.get_image(0, 0, columns, rows)
-image.do_end()
-image.undo()
+def from_cell_center(pos, origin):
+  return "(frac((round(%s)-%s)/%s)*%s-%s)" % (pos, num(origin), num(spacing), num(spacing), num((spacing - 1) / 2))
 
-previous_pen_width = tools.get_pen_width()
+dx = from_cell_center("x*width", first_cell(width))
+dy = from_cell_center("y*height", first_cell(height))
+distance = "sqrt(%s^2+%s^2)" % (dx, dy)
+# disc area proportional to darkness: at full darkness, discs touch diagonally;
+# transparent areas are considered as light
+darkness = "max(0.0,1.0-L)*alpha"
+radius = "%s*sqrt(%s)" % (num(spacing * 0.7071), darkness)
+dot = "max(0.0,min(min(1.0,2*%s),%s-%s+0.5))" % (radius, radius, distance)
+
+pen = tools.get_fore_color()
+back = tools.get_back_color()
+def mix(channel):
+  b = getattr(back, channel) / 255
+  p = getattr(pen, channel) / 255
+  return "%s+%s*%s" % (num(b), num(p - b), dot)
+
 image.do_begin()
-layer.new()
+layer.duplicate()
 layer.set_name(dialog.get_script_name())
-layer.fill(tools.get_back_color())
-tools.choose(tools.PEN)
-for row in range(rows):
-  for column in range(columns):
-    c = cells[row][column]
-    # darkness of the cell, transparent areas being considered as light
-    gray = c.grayscale().red
-    darkness = (255 - gray) * c.alpha / (255 * 255)
-    if darkness <= 0.02:
-      continue
-    # disc area proportional to darkness: at full darkness, discs touch diagonally
-    diameter = spacing * 1.414 * darkness ** 0.5
-    tools.set_pen_width(diameter)
-    x = column * spacing + spacing / 2
-    y = row * spacing + spacing / 2
-    tools.mouse([(x, y), (x, y)])
-tools.set_pen_width(previous_pen_width)
+filters.pixelate(spacing, filters.PIXELATE_QUALITY_LINEAR)
+filters.filter_function(red=mix("red"), green=mix("green"), blue=mix("blue"), alpha="1.0", gamma_correction=False)
 image.do_end()

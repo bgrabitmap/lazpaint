@@ -80,8 +80,11 @@ def set_blend_op(blend_op):
 def set_visible(visible: bool):
   return command.send("LayerSetVisible", Visible=visible)
 
-def new(name: str = None): #-> id
-  layer_id = command.send("LayerAddNew?")
+def new(name: str = None, vectorial: bool = False): #-> id
+  if vectorial:
+    layer_id = command.send("LayerAddNew?", Vectorial=True)
+  else:
+    layer_id = command.send("LayerAddNew?")
   if name is not None:
     set_name(name)
   return layer_id

@@ -3414,6 +3414,10 @@ msgstr ""
 msgid "Photo"
 msgstr ""
 
+#: uresourcestrings.rsplaincolor
+msgid "Plain color"
+msgstr ""
+
 #: uresourcestrings.rsportait
 msgid "Portrait"
 msgstr ""
@@ -3646,6 +3650,10 @@ msgstr ""
 #: uresourcestrings.rstextoutline
 msgctxt "uresourcestrings.rstextoutline"
 msgid "Text outline"
+msgstr ""
+
+#: uresourcestrings.rstexture
+msgid "Texture"
 msgstr ""
 
 #: uresourcestrings.rstexturemapping

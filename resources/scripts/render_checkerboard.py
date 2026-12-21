@@ -2,29 +2,64 @@
 # (fr) Rendu > Damier
 # (es) Renderizar > Tablero de ajedrez
 # (de) Rendering > Schachbrett
-from lazpaint import tools, image, layer, dialog
+from lazpaint import tools, image, layer, dialog, filters, colors
+from tkinter import *
 
-translation = dialog.translate_dict(["Square size"])
+# Squares of the pen color and of the back color. With a texture, the colors
+# multiply it: white keeps the texture as it is.
+def apply(size, texture):
+  pen = tools.get_fore_color()
+  back = tools.get_back_color()
+  first = "frac((int(round(x*width)/%s)+int(round(y*height)/%s))*0.5)<0.25" % (num(size), num(size))
+  def channel(name):
+    return "%s*if(%s,%s,%s)" % (name, first, num(getattr(pen, name) / 255), num(getattr(back, name) / 255))
+  image.do_begin()
+  layer.new(dialog.get_script_name())
+  if texture is None:
+    layer.fill(colors.WHITE)
+  else:
+    filters.run(texture)
+  filters.filter_function(red=channel("red"), green=channel("green"), blue=channel("blue"),
+                          alpha=channel("alpha"), gamma_correction=False)
+  image.do_end()
 
-size = int(dialog.input_value(translation["Square size"] + " (px)", 32))
-if size < 1:
-  exit()
+TEXTURES = [("Plain color", None), ("Wood", filters.RENDER_WOOD), ("Marble", filters.RENDER_MARBLE),
+            ("Stone", filters.RENDER_STONE), ("Round stone", filters.RENDER_ROUND_STONE),
+            ("Metal floor", filters.RENDER_METAL_FLOOR), ("Plastik", filters.RENDER_PLASTIK),
+            ("Camouflage", filters.RENDER_CAMOUFLAGE)]
+translation = dialog.translate_dict(["Square size", "Texture", "OK", "Cancel"] + [name for name, _ in TEXTURES])
+texture_names = [translation[name] for name, _ in TEXTURES]
 
-width, height = image.get_size()
-fore = tools.get_fore_color()
-back = tools.get_back_color()
-# one row of squares starting with the pen color, and one starting with the back color
-def band(first, second):
-  scanline = [(first if (x // size) % 2 == 0 else second) for x in range(width)]
-  return [scanline] * size
+def num(value):
+  return repr(float(value))
 
-band_even = band(fore, back)
-band_odd = band(back, fore)
+def button_cancel_click():
+  window.destroy()
 
-image.do_begin()
-layer.new()
-layer.set_name(dialog.get_script_name())
-for row, y in enumerate(range(0, height, size)):
-  rows = min(size, height - y)
-  layer.put_image(0, y, (band_even if row % 2 == 0 else band_odd)[:rows])
-image.do_end()
+def button_ok_click():
+  try:
+    size = int(size_var.get())
+  except ValueError:
+    return
+  if size < 1:
+    return
+  texture = TEXTURES[texture_names.index(texture_var.get())][1]
+  window.destroy()
+  apply(size, texture)
+
+window = Tk()
+window.title(dialog.get_script_name())
+window.resizable(False, False)
+frame = Frame(window)
+frame.pack(padx=10, pady=10)
+Label(frame, text=translation["Square size"] + " (px)").grid(column=0, row=0, sticky=W, pady=5)
+size_var = StringVar(value="32")
+Spinbox(frame, from_=1, to=10000, textvariable=size_var, width=8).grid(column=1, row=0, sticky=W, padx=10)
+Label(frame, text=translation["Texture"]).grid(column=0, row=1, sticky=W, pady=5)
+texture_var = StringVar(value=translation["Plain color"])
+OptionMenu(frame, texture_var, *texture_names).grid(column=1, row=1, sticky=W+E, padx=10)
+Button(window, text=translation["OK"], command=button_ok_click).pack(side=RIGHT, padx=10, pady=10)
+Button(window, text=translation["Cancel"], command=button_cancel_click).pack(side=RIGHT, pady=10)
+window.bind("<Return>", lambda event: button_ok_click())
+window.bind("<Escape>", lambda event: button_cancel_click())
+window.mainloop()
