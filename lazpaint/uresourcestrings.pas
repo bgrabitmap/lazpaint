@@ -188,6 +188,11 @@ resourcestring
   rsInvalidAngle='Invalid angle';
   rsVerticalSize='Vertical size';
   rsLava='Lava';
+  rsSquareGrid='Square grid';
+  rsHorizontalLines='Horizontal lines';
+  rsVerticalLines='Vertical lines';
+  rsCanvasPercentage='Canvas percentage';
+  rsAtLeastTwoLinesPerDirection='At least 2 lines are needed in each direction';
 
   rsFast='Fast';
   rsNearestNeighbor='Nearest neighbor';

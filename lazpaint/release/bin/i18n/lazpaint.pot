@@ -2579,6 +2579,10 @@ msgstr ""
 msgid "Animated GIF"
 msgstr ""
 
+#: uresourcestrings.rsatleasttwolinesperdirection
+msgid "At least 2 lines are needed in each direction"
+msgstr ""
+
 #: uresourcestrings.rsautodetect
 msgid "Autodetect"
 msgstr ""
@@ -2635,6 +2639,10 @@ msgstr ""
 
 #: uresourcestrings.rscannotopenfile
 msgid "Cannot open file"
+msgstr ""
+
+#: uresourcestrings.rscanvaspercentage
+msgid "Canvas percentage"
 msgstr ""
 
 #: uresourcestrings.rscanvassize
@@ -2941,6 +2949,10 @@ msgstr ""
 
 #: uresourcestrings.rsholdkeysscalemode
 msgid "Hold %1 or %2 to scale"
+msgstr ""
+
+#: uresourcestrings.rshorizontallines
+msgid "Horizontal lines"
 msgstr ""
 
 #: uresourcestrings.rshotspot
@@ -3459,6 +3471,10 @@ msgstr ""
 msgid "Split RGB"
 msgstr ""
 
+#: uresourcestrings.rssquaregrid
+msgid "Square grid"
+msgstr ""
+
 #: uresourcestrings.rsstoragedevice
 msgid "Device"
 msgstr ""
@@ -3555,6 +3571,10 @@ msgstr ""
 
 #: uresourcestrings.rsversion
 msgid "Version"
+msgstr ""
+
+#: uresourcestrings.rsverticallines
+msgid "Vertical lines"
 msgstr ""
 
 #: uresourcestrings.rsverticalsize
