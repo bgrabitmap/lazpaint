@@ -16,11 +16,14 @@ cell_width = width // columns
 cell_height = height // rows
 
 # read the whole image, all layers merged
-image.do_begin()
-image.flatten()
-sheet = layer.get_image(0, 0, cell_width * columns, cell_height * rows)
-image.do_end()
-image.undo()
+if image.get_layer_count() > 1:
+  image.do_begin()
+  image.flatten()
+  sheet = layer.get_image(0, 0, cell_width * columns, cell_height * rows)
+  image.do_end()
+  image.undo()
+else:
+  sheet = layer.get_image(0, 0, cell_width * columns, cell_height * rows)
 
 frames = []
 for row in range(rows):

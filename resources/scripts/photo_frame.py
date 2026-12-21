@@ -3,7 +3,11 @@
 # (es) Foto > Marco
 # (de) Foto > Rahmen
 from lazpaint import tools, image, layer, dialog, filters, colors
-from tkinter import *
+try:
+  from tkinter import Tk, Frame, Label, Spinbox, OptionMenu, Button, StringVar, RIGHT, W, E
+except ImportError:
+  dialog.show_message("Please install tkinter. On Debian distributions, use the command: apt install python3-tk")
+  exit()
 
 # Enlarge the canvas and put a frame under the layers, in the back color.
 # With a texture, the color multiplies it: white keeps the texture as it is.
@@ -19,7 +23,7 @@ def apply(border, texture):
   back = tools.get_back_color()
   shade = "if(%s<=%s,if(%s<%s,1.15,0.7),if(%s<%s,1.0,0.85))" % (dy, dx, py, num(H / 2), px, num(W / 2))
   def channel(name):
-    return "min(1.0,%s*%s*%s)" % (name, num(getattr(back, name) / 255), shade)
+    return "min(1.0,%s*%s*%s)" % (name, num(back[CHANNELS.index(name)] / 255), shade)
 
   image.do_begin()
   image.canvas_size(W, H)
@@ -47,6 +51,8 @@ TEXTURES = [("Plain color", None), ("Wood", filters.RENDER_WOOD), ("Marble", fil
             ("Camouflage", filters.RENDER_CAMOUFLAGE)]
 translation = dialog.translate_dict(["Border width", "Texture", "OK", "Cancel"] + [name for name, _ in TEXTURES])
 texture_names = [translation[name] for name, _ in TEXTURES]
+
+CHANNELS = ["red", "green", "blue", "alpha"]
 
 def num(value):
   return repr(float(value))

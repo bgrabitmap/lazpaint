@@ -10,6 +10,8 @@ spacing = int(dialog.input_value(translation["Dot spacing"] + " (px)", 8))
 if spacing < 2:
   exit()
 
+CHANNELS = ["red", "green", "blue", "alpha"]
+
 def num(value):
   return repr(float(value))
 
@@ -35,8 +37,8 @@ dot = "max(0.0,min(min(1.0,2*%s),%s-%s+0.5))" % (radius, radius, distance)
 pen = tools.get_fore_color()
 back = tools.get_back_color()
 def mix(channel):
-  b = getattr(back, channel) / 255
-  p = getattr(pen, channel) / 255
+  b = back[CHANNELS.index(channel)] / 255
+  p = pen[CHANNELS.index(channel)] / 255
   return "%s+%s*%s" % (num(b), num(p - b), dot)
 
 image.do_begin()

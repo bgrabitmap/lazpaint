@@ -3,7 +3,11 @@
 # (es) Renderizar > Tablero de ajedrez
 # (de) Rendering > Schachbrett
 from lazpaint import tools, image, layer, dialog, filters, colors
-from tkinter import *
+try:
+  from tkinter import Tk, Frame, Label, Spinbox, OptionMenu, Button, StringVar, RIGHT, W, E
+except ImportError:
+  dialog.show_message("Please install tkinter. On Debian distributions, use the command: apt install python3-tk")
+  exit()
 
 # Squares of the pen color and of the back color. With a texture, the colors
 # multiply it: white keeps the texture as it is.
@@ -12,7 +16,7 @@ def apply(size, texture):
   back = tools.get_back_color()
   first = "frac((int(round(x*width)/%s)+int(round(y*height)/%s))*0.5)<0.25" % (num(size), num(size))
   def channel(name):
-    return "%s*if(%s,%s,%s)" % (name, first, num(getattr(pen, name) / 255), num(getattr(back, name) / 255))
+    return "%s*if(%s,%s,%s)" % (name, first, num(pen[CHANNELS.index(name)] / 255), num(back[CHANNELS.index(name)] / 255))
   image.do_begin()
   layer.new(dialog.get_script_name())
   if texture is None:
@@ -29,6 +33,8 @@ TEXTURES = [("Plain color", None), ("Wood", filters.RENDER_WOOD), ("Marble", fil
             ("Camouflage", filters.RENDER_CAMOUFLAGE)]
 translation = dialog.translate_dict(["Square size", "Texture", "OK", "Cancel"] + [name for name, _ in TEXTURES])
 texture_names = [translation[name] for name, _ in TEXTURES]
+
+CHANNELS = ["red", "green", "blue", "alpha"]
 
 def num(value):
   return repr(float(value))
