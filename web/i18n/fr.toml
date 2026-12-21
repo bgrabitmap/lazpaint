@@ -57,3 +57,18 @@ other = "64 bits"
 
 [bit_32_and_64]
 other = "32 et 64 bits"
+
+[macos_universal]
+other = "universel (Intel et Apple Silicon)"
+
+[other_platforms]
+other = "Autres plateformes – LazPaint %s"
+
+[other_platforms_note]
+other = "Ces plateformes n'ont pas encore été recompilées : les fichiers ci-dessous restent en LazPaint %s, et non %s."
+
+[distribution_packages]
+other = "Paquets des distributions"
+
+[distribution_packages_note]
+other = "Ces paquets sont maintenus indépendamment par chaque distribution. Leurs versions et leur calendrier de mise à jour peuvent différer de ceux de LazPaint."
