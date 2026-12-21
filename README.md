@@ -1,5 +1,5 @@
 # LazPaint
-Free cross-platform image editor, like PaintBrush or Paint.Net, written in Lazarus (Free Pascal). Uses BGRABitmap library.
+Free cross-platform image editor with raster and vector layers, like PaintBrush or Paint.Net, written in Lazarus (Free Pascal). Uses BGRABitmap library.
 
 > You can support the development by [donating](https://lazpaint.github.io/donate/). That will allow the developper to buy carrots and beans for sustenance.
 
@@ -11,35 +11,50 @@ This application can be made [portable](https://wiki.freepascal.org/LazPaint_Mak
 Here are [compilation instructions](https://wiki.freepascal.org/LazPaint#Compilation_of_latest_version) if you would like to debug or make a modified version.
 
 # Official Sites
-[LazPaint Wiki](http://wiki.freepascal.org/LazPaint)
+[LazPaint website](https://lazpaint.github.io) and its [documentation](https://lazpaint.github.io/documentation/)
 
-[LazPaint Forums](http://forum.lazarus.freepascal.org/index.php/board,46.0.html)
+[LazPaint Wiki](https://wiki.freepascal.org/LazPaint)
+
+[LazPaint Forums](https://forum.lazarus.freepascal.org/index.php/board,46.0.html)
 
 [LazPaint on Facebook](https://www.facebook.com/LazPaint)
 
 [LazPaint on YouTUBE](https://www.youtube.com/playlist?list=PLC5C5CAB111B5D9DA)
 
 # Screenshots
+![LazPaint interface](https://lazpaint.github.io/img/lazpaint-interface.png)
 ![LazPaint Linux dark theme](https://upload.wikimedia.org/wikipedia/commons/c/c0/Lazpaint_version_7.png)
-![LazPaint Windows](http://wiki.freepascal.org/images/2/25/Lazpaint_curve_redim.png)
-![LazPaint Puppy Linux](http://wiki.freepascal.org/images/5/57/lazpaint6_puppy.png)
 
 # History
-LazPaint was started to demonstrate the capabilities of the graphic library BGRABitmap. It provides advanced drawing functions in Lazarus development environment. Both provided a source of inspiration for the other and finally LazPaint became real image editor. Thanks to the help of Lazarus community, the program has been compiled on Windows, Linux, MacOS X, FreeBSD and Raspberry Pi.
+LazPaint was started to demonstrate the capabilities of the graphic library BGRABitmap. It provides advanced drawing functions in Lazarus development environment. Both provided a source of inspiration for the other and finally LazPaint became real image editor. Thanks to the help of Lazarus community, the program has been compiled on Windows, Linux, macOS, FreeBSD, OpenBSD and Raspberry Pi.
 
 # Features
-* [Files](http://wiki.freepascal.org/LazPaint_File): read and write a variety of file formats, including layered bitmaps and 3D files.
-* [Tools](http://wiki.freepascal.org/LazPaint_Tools): many tools are available to draw on the layers.
-* [Edit/Select](http://wiki.freepascal.org/LazPaint_Edit): select parts of an image with antialiasing and modify the selection as a mask.
-* [View](http://wiki.freepascal.org/LazPaint_Windows): color window, layer stack window and toolbox window.
-* [Command line](http://wiki.freepascal.org/LazPaint_Command_line): call LazPaint from a console.
+* [Files](https://wiki.freepascal.org/LazPaint_File): read and write a variety of file formats:
+  * layered images: LazPaint (LZP), OpenRaster (ORA) and PhoXo (OXO); Paint.NET (PDN) and Photoshop (PSD) can be opened
+  * PNG, JPEG, AVIF, WebP, TIFF, animated GIF, BMP, ICO/CUR, PCX, TGA, XPM and SVG
+  * read only: camera RAW files, PBM/PGM/PPM and XWD
+  * import of 3D objects (Wavefront OBJ), rendered on a layer
+  * printing with a print preview
+* [Tools](https://wiki.freepascal.org/LazPaint_Tools): many tools are available to draw on the layers:
+  * pen, brush (with custom brushes), eraser, flood fill, clone stamp, color picker, gradient
+  * vector shapes that remain editable: rectangle, ellipse, polygon, polyline, curves, Phong shapes and text, with the Edit shape tool to move, align or convert them to curves
+  * deformation grid, texture mapping and layer perspective
+* [Edit/Select](https://wiki.freepascal.org/LazPaint_Edit): select parts of an image with antialiasing (rectangle, ellipse, polygon, curve, pen, magic wand) and modify the selection as a mask.
+* Layers: raster and vector layers, opacity, blend modes, duplicate, merge, flip, rotate, zoom, rasterize and export. An option can add an empty layer when a single-layer image is opened, to annotate it without changing the original.
+* [View](https://wiki.freepascal.org/LazPaint_Windows): toolbox, color window, layer stack, palette, image list and status bar. Windows can be docked or floating.
+* Scripts: Python scripts, available in the Script menu, can automate tasks and add effects.
+* [Command line](https://wiki.freepascal.org/LazPaint_Command_line): call LazPaint from a console, for example to convert images or apply filters.
 
 # Useful keys
 * Maintaining Space key down switches temporarily in move mode
 * F6 key hides/shows all tool windows
-* Ctrl key aligns to image pixels and limits possible angles with rotation tool
+* Ctrl key aligns to image pixels and limits possible angles with rotation tool (15° steps). With the brush, it draws hard pixel edges without antialiasing.
+* Shift key keeps proportions when drawing shapes (square, circle)
 * Backspace key erases last point in a polygon or last letter in a text
 * Enter key releases the selection
+* Escape key cancels the current shape or deselects
+* Mouse wheel zooms in and out
+* Single letters select tools, as shown in the tool hints (for example B for brush, E for eraser, T for text)
 Right mouse button can be used to:
 * Swap drawing colors temporarily
 * Subtract from selection (selection tool)
@@ -53,10 +68,11 @@ It is possible to undo/redo the 200 last operations. If you have a doubt on what
 Dark theme is supported.
 
 # Image manipulation
-An image can be resampled, flipped horizontally and vertically, canvas size can be changed
+An image can be resampled (with nearest neighbor to keep pixel art sharp, or with smooth filters), flipped horizontally and vertically, rotated by 90° or 180°, cropped and repeated. Canvas size can be changed.
 * Remove transparency : fill the transparent pixels of the image
 * Flatten : reduce a layered image to one single layer
 * Smart zoom x3 : resize the image x3 and detects borders; this provides a useful zoom with ancient games sprites.
+* Swap red and blue channels
 
 # Color manipulation
 * Curves : adjustment of curves for RGB and HSL channels
@@ -69,6 +85,7 @@ An image can be resampled, flipped horizontally and vertically, canvas size can 
 * Negative : invert colors (with gamma correction)
 * Linear negative : invert colors (without gamma correction)
 * Grayscale : converts colors to grayscale with gamma correction
+* Complementary colors : replace colors by their complementary hue
 
 # Filters
 Filters can be applied to the whole image or to the active selection.
@@ -78,8 +95,9 @@ Filters can be applied to the whole image or to the active selection.
 * Sharpen : makes contours more accute, complementary to Smooth
 * Smooth : softens whole image, complementary to Sharpen
 * Noise : add random pixel noise
+* Pixelate : reduce the image to blocks of pixels
 * Median : computes the median of colors around each pixel, which softens corners
-* ClearType : mimics the effect of TrueType font rendering
+* ClearType : mimics the effect of TrueType font rendering, or reverses it
 * Apply function : applies any given function to any channel (RGB, HSL, Lab)
 * Contour : draws contours on a white background (like a pencil drawing)
 * Emboss : draws contours with shadow
@@ -88,16 +106,26 @@ Filters can be applied to the whole image or to the active selection.
 * Twirl : Distorts the image as a vortex
 * Wave displacement : Distorts as if reflected on waves
 * Cylinder : cylinder projection
+* Plane : perspective projection on a plane
 
 # Render
 * Perlin noise : random image that can be used to make Nature-like randomness
 * Cyclic Perlin noise : same but with cyclic behavior
-* Water, snow print, wood, metal, stone, marble... : generate random texture
+* Water, snow print, wood, plastik, metal floor, camouflage, stone, marble... : generate random texture
 * Clouds : add clouds of the current pen color
 * Rain : add rain falling with custom wind
+* Hypocycloid and superformula : draw parametric figures
 
-# Layer effect (via scripts)
+# Scripts
+Python scripts are provided in the Script menu.
+
+Layer effects:
 * Color overlay : replace the color
 * Drop shadow : add a shadow layer
 * Inner light, inner shadow : add lighting layer depending on the border (according to transparency)
 * Stroke : add a layer to draw a stroke around the shape (according to transparency)
+
+Other scripts:
+* Channels : split an image into RGB, HSL or CMYK channels, merge them, or make it monochromatic
+* Masks : create a mask, or a mask from transparency
+* Render : fractal tree, lava
