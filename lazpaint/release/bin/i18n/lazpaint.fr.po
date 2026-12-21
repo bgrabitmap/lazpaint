@@ -2758,6 +2758,10 @@ msgstr "ALT"
 msgid "Animated GIF"
 msgstr "GIF animé"
 
+#: uresourcestrings.rsatleasttwolinesperdirection
+msgid "At least 2 lines are needed in each direction"
+msgstr "Il faut au moins 2 lignes dans chaque direction"
+
 #: uresourcestrings.rsautodetect
 msgid "Autodetect"
 msgstr "Détecter"
@@ -2817,6 +2821,10 @@ msgstr "Impossible de dessiner une forme sur un calque SVG"
 #: uresourcestrings.rscannotopenfile
 msgid "Cannot open file"
 msgstr "Impossible d'ouvrir le fichier"
+
+#: uresourcestrings.rscanvaspercentage
+msgid "Canvas percentage"
+msgstr "Pourcentage du canevas"
 
 #: uresourcestrings.rscanvassize
 msgctxt "uresourcestrings.rscanvassize"
@@ -3135,6 +3143,10 @@ msgstr "Maintenir %1 pour aligner aux pixels"
 #: uresourcestrings.rsholdkeysscalemode
 msgid "Hold %1 or %2 to scale"
 msgstr "Appuyez sur %1 et %2 pour étirer"
+
+#: uresourcestrings.rshorizontallines
+msgid "Horizontal lines"
+msgstr "Lignes horizontales"
 
 #: uresourcestrings.rshotspot
 msgctxt "uresourcestrings.rshotspot"
@@ -3676,6 +3688,10 @@ msgstr "Séparer TSL"
 msgid "Split RGB"
 msgstr "Séparer RVB"
 
+#: uresourcestrings.rssquaregrid
+msgid "Square grid"
+msgstr "Grille carrée"
+
 #: uresourcestrings.rsstoragedevice
 msgid "Device"
 msgstr "Support"
@@ -3774,6 +3790,10 @@ msgstr "Calque vectoriel"
 #: uresourcestrings.rsversion
 msgid "Version"
 msgstr "Version"
+
+#: uresourcestrings.rsverticallines
+msgid "Vertical lines"
+msgstr "Lignes verticales"
 
 #: uresourcestrings.rsverticalsize
 msgid "Vertical size"
