@@ -661,6 +661,25 @@ begin
 
 end;
 
+// GIF pixels are either transparent or opaque. Apply the same threshold as
+// the GIF writer, otherwise OptimizeFrames, which draws the frames with
+// dmSetExceptTransparent, would drop the pixels that are not fully opaque.
+function ImageWithGifTransparency(AImage: TBGRABitmap): TBGRABitmap;
+var
+  p: PBGRAPixel;
+  i: integer;
+begin
+  result := AImage.Duplicate;
+  p := result.Data;
+  for i := result.NbPixels-1 downto 0 do
+  begin
+    if p^.alpha < 128 then p^ := BGRAPixelTransparent
+    else p^.alpha := 255;
+    inc(p);
+  end;
+  result.InvalidateBitmap;
+end;
+
 procedure TLazPaintImage.UpdateGifFileUTF8(AFilename: string;
   AOutputFilename: string; AExport: boolean);
 var
@@ -681,11 +700,13 @@ begin
     end;
 
     if FrameIndex = TImageEntry.NewFrameIndex then
-      newFrameIndex := gif.AddFullFrame(RenderedImage, gif.AverageDelayMs)
+      newFrameIndex := gif.AddFullFrame(ImageWithGifTransparency(RenderedImage), gif.AverageDelayMs,
+                                        true, dmSetExceptTransparent, true)
     else
     begin
       newFrameIndex := FrameIndex;
-      gif.ReplaceFullFrame(newFrameIndex, RenderedImage, gif.FrameDelayMs[newFrameIndex]);
+      gif.ReplaceFullFrame(newFrameIndex, ImageWithGifTransparency(RenderedImage), gif.FrameDelayMs[newFrameIndex],
+                           true, dmSetExceptTransparent, true);
     end;
 
     gif.OptimizeFrames;
