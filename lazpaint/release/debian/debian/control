@@ -1,7 +1,7 @@
 Source: lazpaint
 Section: graphics
 Priority: optional
-Maintainer: circular <circular@operamail.com>
+Maintainer: Juliette Elsass <circular@fastmail.com>
 Homepage: https://wiki.freepascal.org/LazPaint
 Package: lazpaint
 Architecture: any
