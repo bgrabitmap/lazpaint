@@ -75,6 +75,7 @@ type
     procedure PythonBusy({%H-}Sender: TObject);
     procedure PythonWarning({%H-}Sender: TObject; AMessage: UTF8String; out AProceed: boolean);
     function ScriptShowMessage(AVars: TVariableSet): TScriptResult;
+    function ScriptShowQuestion(AVars: TVariableSet): TScriptResult;
     function ScriptInputBox(AVars: TVariableSet): TScriptResult;
     procedure ToolQueryColorTarget({%H-}sender: TToolManager; ATarget: TVectorialFill);
 
@@ -464,6 +465,7 @@ begin
   ScriptContext.RegisterScriptFunction('ColorShiftColors',@ScriptColorShiftColors,ARegister);
   ScriptContext.RegisterScriptFunction('ColorIntensity',@ScriptColorIntensity,ARegister);
   ScriptContext.RegisterScriptFunction('ShowMessage',@ScriptShowMessage,ARegister);
+  ScriptContext.RegisterScriptFunction('ShowQuestion',@ScriptShowQuestion,ARegister);
   ScriptContext.RegisterScriptFunction('ShowDirectoryDialog',@ScriptShowDirectoryDialog,ARegister);
   ScriptContext.RegisterScriptFunction('InputBox',@ScriptInputBox,ARegister);
   ScriptContext.RegisterScriptFunction('LazPaintGetVersion',@ScriptLazPaintGetVersion,ARegister);
@@ -922,6 +924,16 @@ end;
 function TLazPaintInstance.ScriptShowMessage(AVars: TVariableSet): TScriptResult;
 begin
   ShowMessage(ExtractFileName(FScriptName), AVars.Strings['Message']);
+  result := srOk;
+end;
+
+function TLazPaintInstance.ScriptShowQuestion(AVars: TVariableSet): TScriptResult;
+var top: TTopMostInfo;
+begin
+  top := HideTopmost;
+  AVars.Booleans['Result'] := QuestionDlg(ExtractFileName(FScriptName), AVars.Strings['Message'],
+    mtConfirmation, [mrYes,rsYes, mrNo,rsNo], '') = mrYes;
+  ShowTopmost(top);
   result := srOk;
 end;
 

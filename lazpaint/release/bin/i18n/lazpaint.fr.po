@@ -2754,9 +2754,17 @@ msgstr "Tous les formats connus"
 msgid "ALT"
 msgstr "ALT"
 
+#: uresourcestrings.rsangle
+msgid "Angle"
+msgstr "Angle"
+
 #: uresourcestrings.rsanimatedgif
 msgid "Animated GIF"
 msgstr "GIF animé"
+
+#: uresourcestrings.rsanimation
+msgid "Animation"
+msgstr "Animation"
 
 #: uresourcestrings.rsatleasttwolinesperdirection
 msgid "At least 2 lines are needed in each direction"
@@ -2781,6 +2789,10 @@ msgctxt "uresourcestrings.rsbestquality"
 msgid "Best quality"
 msgstr "Qualité la meilleure"
 
+#: uresourcestrings.rsbevel
+msgid "Bevel"
+msgstr "Biseau"
+
 #: uresourcestrings.rsbitmap
 msgid "Bitmap"
 msgstr "Bitmap"
@@ -2796,6 +2808,10 @@ msgstr "Le mode de fusion n'est appliqué que s'il y a un calque en-dessous"
 #: uresourcestrings.rsblue
 msgid "Blue"
 msgstr "Bleu"
+
+#: uresourcestrings.rsborderwidth
+msgid "Border width"
+msgstr "Largeur de la bordure"
 
 #: uresourcestrings.rsbrightness
 msgid "Brightness"
@@ -2835,9 +2851,21 @@ msgstr "Taille du canevas"
 msgid "CD"
 msgstr "CD"
 
+#: uresourcestrings.rscellheight
+msgid "Cell height"
+msgstr "Hauteur de case"
+
+#: uresourcestrings.rscellwidth
+msgid "Cell width"
+msgstr "Largeur de case"
+
 #: uresourcestrings.rschannels
 msgid "Channels"
 msgstr "Canaux"
+
+#: uresourcestrings.rscheckerboard
+msgid "Checkerboard"
+msgstr "Damier"
 
 #: uresourcestrings.rsclearpalette
 msgid "Clear palette"
@@ -2865,6 +2893,10 @@ msgctxt "uresourcestrings.rscolors"
 msgid "Colors"
 msgstr "Couleurs"
 
+#: uresourcestrings.rscolumns
+msgid "Columns"
+msgstr "Colonnes"
+
 #: uresourcestrings.rsconfirmdeletefromcontainer
 msgid "Are you sure you want to delete this file from the container?"
 msgstr "Etes-vous sûr de vouloir supprimer ce fichier du conteneur ?"
@@ -2888,6 +2920,10 @@ msgstr "Actions en conflit"
 #: uresourcestrings.rscontrast
 msgid "Contrast"
 msgstr "Contraste"
+
+#: uresourcestrings.rsconvertimages
+msgid "Convert images"
+msgstr "Convertir les images"
 
 #: uresourcestrings.rscorrectedhueccw
 msgctxt "uresourcestrings.rscorrectedhueccw"
@@ -2951,6 +2987,10 @@ msgctxt "uresourcestrings.rsdonate"
 msgid "Donate..."
 msgstr "Faire un don..."
 
+#: uresourcestrings.rsdotspacing
+msgid "Dot spacing"
+msgstr "Espacement des points"
+
 #: uresourcestrings.rsdownload
 msgid "Download"
 msgstr "Télécharger"
@@ -2958,6 +2998,10 @@ msgstr "Télécharger"
 #: uresourcestrings.rsdropshadow
 msgid "Drop shadow"
 msgstr "Ombre portée"
+
+#: uresourcestrings.rsduotone
+msgid "Duotone"
+msgstr "Bichromie"
 
 #: uresourcestrings.rsduplicateimage
 msgid "Duplicate image"
@@ -3051,6 +3095,10 @@ msgstr "Le fichier ne peut pas être vide"
 msgid "Date"
 msgstr "Date"
 
+#: uresourcestrings.rsfileextension
+msgid "File extension"
+msgstr "Extension de fichier"
+
 #: uresourcestrings.rsfileextensionnotsupported
 msgctxt "uresourcestrings.rsfileextensionnotsupported"
 msgid "This file extension is not supported."
@@ -3111,22 +3159,50 @@ msgstr "Les erreurs suivantes sont survenues :"
 msgid "Fractal tree"
 msgstr "Arbre fractal"
 
+#: uresourcestrings.rsframe
+msgid "Frame"
+msgstr "Cadre"
+
 #: uresourcestrings.rsframes
 msgid "Frames"
 msgstr "Images contenues"
+
+#: uresourcestrings.rsframestospritesheet
+msgid "Frames to sprite sheet"
+msgstr "Images vers planche de sprites"
 
 #: uresourcestrings.rsfunctionnotdefined
 msgid "The function %1 is not defined."
 msgstr "La fonction %1 n'est pas définie."
 
+#: uresourcestrings.rsgoldenratio
+msgid "Golden ratio"
+msgstr "Nombre d'or"
+
 #: uresourcestrings.rsgreen
 msgid "Green"
 msgstr "Vert"
+
+#: uresourcestrings.rsguides
+msgid "Guides"
+msgstr "Repères"
 
 #: uresourcestrings.rshalfcosine
 msgctxt "uresourcestrings.rshalfcosine"
 msgid "Half-cosine"
 msgstr "Semi-cosinus"
+
+#: uresourcestrings.rshalftone
+msgid "Halftone"
+msgstr "Trame de points"
+
+#: uresourcestrings.rshexagonalgrid
+msgid "Hexagonal grid"
+msgstr "Grille hexagonale"
+
+#: uresourcestrings.rshexagonsize
+msgid "Hexagon size"
+msgstr "Taille des hexagones"
 
 #: uresourcestrings.rsholdkeyforsquare
 msgid "Hold %1 to draw a square or a circle"
@@ -3187,6 +3263,10 @@ msgctxt "uresourcestrings.rsimage"
 msgid "Image"
 msgstr "Image"
 
+#: uresourcestrings.rsimagesprocessed
+msgid "Images processed"
+msgstr "Images traitées"
+
 #: uresourcestrings.rsimagetoobig
 msgid "Image is too big"
 msgstr "Image trop grande"
@@ -3237,9 +3317,17 @@ msgstr "Paramètres invalides"
 msgid "Invalid resample size : "
 msgstr "Taille de ré-échantillonnage incorrecte : "
 
+#: uresourcestrings.rsinvalidsize
+msgid "Invalid size"
+msgstr "Taille non valide"
+
 #: uresourcestrings.rsinvalidsizefornew
 msgid "Invalid size for new : "
 msgstr "Taille incorrecte pour nouveau : "
+
+#: uresourcestrings.rsisometricgrid
+msgid "Isometric grid"
+msgstr "Grille isométrique"
 
 #: uresourcestrings.rskeepchanges
 msgctxt "uresourcestrings.rskeepchanges"
@@ -3249,6 +3337,10 @@ msgstr "Voulez-vous conserver les modifications ?"
 #: uresourcestrings.rskeepemptyspace
 msgid "Keep empty space around opaque pixels?"
 msgstr "Voulez-vous conserver l'espace autour des pixels opaques ?"
+
+#: uresourcestrings.rskeeppixelssharp
+msgid "Keep pixels sharp (pixel art)?"
+msgstr "Garder les pixels nets (pixel art) ?"
 
 #: uresourcestrings.rslanczos
 msgid "Lanczos %1"
@@ -3419,6 +3511,10 @@ msgstr "Il n'y a pas de sélection active"
 msgid "Do not save and open another file"
 msgstr "Ne pas enregistrer et ouvrir le fichier suivant"
 
+#: uresourcestrings.rsnocheckedimageinlist
+msgid "No checked image in the image list"
+msgstr "Aucune image cochée dans la liste d'images"
+
 #: uresourcestrings.rsnoname
 msgctxt "uresourcestrings.rsnoname"
 msgid "noname"
@@ -3485,6 +3581,10 @@ msgstr "Ouvrir le premier fichier seulement"
 msgid "Opening"
 msgstr "Ouverture"
 
+#: uresourcestrings.rsopenmultiimagefirst
+msgid "Open an animated GIF or a multi-image file first"
+msgstr "Ouvrez d'abord un GIF animé ou un fichier à plusieurs images"
+
 #: uresourcestrings.rsopenmultipleimagefiles
 msgid "Open multiple image files"
 msgstr "Ouvrir plusieurs images"
@@ -3492,6 +3592,10 @@ msgstr "Ouvrir plusieurs images"
 #: uresourcestrings.rsotherblendop
 msgid "Other..."
 msgstr "Autre..."
+
+#: uresourcestrings.rsouterglow
+msgid "Outer glow"
+msgstr "Lueur externe"
 
 #: uresourcestrings.rsoverwritefile
 msgid "File already exists. Do you want to overwrite it?"
@@ -3515,6 +3619,10 @@ msgstr "Crayon"
 msgctxt "uresourcestrings.rspercent"
 msgid "%"
 msgstr "%"
+
+#: uresourcestrings.rsphoto
+msgid "Photo"
+msgstr "Photo"
 
 #: uresourcestrings.rsportait
 msgid "Portrait"
@@ -3541,6 +3649,10 @@ msgstr "px"
 msgid "Expected Python version %1 but %2 found."
 msgstr "Version %1 de Python attendue mais %2 trouvée."
 
+#: uresourcestrings.rsradius
+msgid "Radius"
+msgstr "Rayon"
+
 #: uresourcestrings.rsramdisk
 msgid "RAM disk"
 msgstr "RAM disque"
@@ -3552,6 +3664,10 @@ msgstr "Calque en pixels"
 #: uresourcestrings.rsrecentdirectories
 msgid "Recent directories:"
 msgstr "Répertoires récents :"
+
+#: uresourcestrings.rsrectangulargrid
+msgid "Rectangular grid"
+msgstr "Grille rectangulaire"
 
 #: uresourcestrings.rsred
 msgid "Red"
@@ -3589,6 +3705,10 @@ msgstr "Répéter l'image"
 msgid "Resampling image..."
 msgstr "Redimensionnement de l'image..."
 
+#: uresourcestrings.rsresizeimages
+msgid "Resize images"
+msgstr "Redimensionner les images"
+
 #: uresourcestrings.rsretrieveselectedarea
 msgctxt "uresourcestrings.rsretrieveselectedarea"
 msgid "Do you want to retrieve selected area?"
@@ -3614,6 +3734,14 @@ msgstr "Utilisez le clic DROIT pour définir la source"
 #: uresourcestrings.rsrightclickfortransformcenter
 msgid "Use RIGHT click to define transform center"
 msgstr "Utilisez le clic DROIT pour définir le centre de la transformation"
+
+#: uresourcestrings.rsrows
+msgid "Rows"
+msgstr "Lignes"
+
+#: uresourcestrings.rsruleofthirds
+msgid "Rule of thirds"
+msgstr "Règle des tiers"
 
 #: uresourcestrings.rsrunscriptagaintoupdateeffect
 msgid "Run this script again to update effect"
@@ -3658,6 +3786,10 @@ msgctxt "uresourcestrings.rsselectblendoperation"
 msgid "Select blend operation"
 msgstr "Choisir un mode de fusion"
 
+#: uresourcestrings.rssepia
+msgid "Sepia"
+msgstr "Sépia"
+
 #: uresourcestrings.rsshift
 msgid "SHIFT"
 msgstr "MAJ"
@@ -3670,6 +3802,10 @@ msgstr "Afficher la palette"
 #: uresourcestrings.rssourceposition
 msgid "Source position"
 msgstr "Position source"
+
+#: uresourcestrings.rsspiral
+msgid "Spiral"
+msgstr "Spirale"
 
 #: uresourcestrings.rsspline
 msgctxt "uresourcestrings.rsspline"
@@ -3688,13 +3824,33 @@ msgstr "Séparer TSL"
 msgid "Split RGB"
 msgstr "Séparer RVB"
 
+#: uresourcestrings.rsspritesheettoanimatedgif
+msgid "Sprite sheet to animated GIF"
+msgstr "Planche de sprites vers GIF animé"
+
 #: uresourcestrings.rssquaregrid
 msgid "Square grid"
 msgstr "Grille carrée"
 
+#: uresourcestrings.rssquaresize
+msgid "Square size"
+msgstr "Taille des carrés"
+
 #: uresourcestrings.rsstoragedevice
 msgid "Device"
 msgstr "Support"
+
+#: uresourcestrings.rsstrength
+msgid "Strength"
+msgstr "Intensité"
+
+#: uresourcestrings.rsstripes
+msgid "Stripes"
+msgstr "Rayures"
+
+#: uresourcestrings.rsstripewidth
+msgid "Stripe width"
+msgstr "Largeur des rayures"
 
 #: uresourcestrings.rsstroke
 msgid "Stroke"
@@ -3763,6 +3919,10 @@ msgstr "Calque en pixels transformé"
 msgid "Do you want to transform content of the selection?"
 msgstr "Voulez-vous transformer le contenu de la sélection ?"
 
+#: uresourcestrings.rsturns
+msgid "Turns"
+msgstr "Tours"
+
 #: uresourcestrings.rsunabletoapplyfilter
 msgid "Unable to apply filter : "
 msgstr "Impossible d'appliquer le filtre : "
@@ -3798,6 +3958,10 @@ msgstr "Lignes verticales"
 #: uresourcestrings.rsverticalsize
 msgid "Vertical size"
 msgstr "Taille verticale"
+
+#: uresourcestrings.rsvignette
+msgid "Vignette"
+msgstr "Vignettage"
 
 #: uresourcestrings.rsvisible
 msgid "Visible"
