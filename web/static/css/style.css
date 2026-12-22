@@ -201,8 +201,17 @@ h2 {
     font-size: 125%;
 }
 
-#other-os .button:not(.success) {
+#other-os .button:not(.success),
+#older-version .button,
+#distribution-packages .button {
     background: rgb(68, 68, 68);
+}
+
+#older-version,
+#distribution-packages {
+    padding: 2em 1em 0 1em;
+    max-width: 50em;
+    margin: 0 auto;
 }
 
 .download .button {

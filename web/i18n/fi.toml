@@ -57,3 +57,18 @@ other = "64-bittinen"
 
 [bit_32_and_64]
 other = "32- ja 64-bittinen"
+
+[macos_universal]
+other = "universaali (Intel ja Apple Silicon)"
+
+[other_platforms]
+other = "Muut alustat – LazPaint %s"
+
+[other_platforms_note]
+other = "Näille alustoille ei ole vielä käännetty uutta versiota: alla olevat tiedostot ovat edelleen LazPaint %s, eivät %s."
+
+[distribution_packages]
+other = "Jakeluiden paketit"
+
+[distribution_packages_note]
+other = "Jakelut ylläpitävät näitä paketteja itsenäisesti. Niiden versiot ja päivitysaikataulu voivat poiketa LazPaintin julkaisuista."
