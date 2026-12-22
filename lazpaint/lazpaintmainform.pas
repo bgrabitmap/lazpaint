@@ -2,6 +2,7 @@
 unit LazpaintMainForm;
 
 {$mode objfpc}{$H+}
+{$IFDEF LCLCocoa}{$modeswitch objectivec1}{$ENDIF}
 
 interface
 
@@ -117,6 +118,7 @@ type
     ViewWorkspaceColor: TAction;
     LayerRasterize: TAction;
     FileRememberSaveFormat: TAction;
+    FileNewLayerOnOpen: TAction;
     SelectionVerticalFlip: TAction;
     SelectionHorizontalFlip: TAction;
     LayerZoom: TAction;
@@ -495,6 +497,7 @@ type
     procedure FilePrintExecute(Sender: TObject);
     procedure FileQuickSaveExecute(Sender: TObject);
     procedure FileRememberSaveFormatExecute(Sender: TObject);
+    procedure FileNewLayerOnOpenExecute(Sender: TObject);
     procedure FileRunScriptExecute(Sender: TObject);
     procedure FileSaveAsInSameFolderExecute(Sender: TObject);
     procedure FileSaveAsInSameFolderUpdate(Sender: TObject);
@@ -738,6 +741,10 @@ type
     FInPerspective, FInGridNb: Boolean;
     FOnlineUpdater: TLazPaintCustomOnlineUpdater;
     FInitialized: boolean;
+    FToolBarKeepSource: TToolBar;
+    FButtonKeepSource: TToolButton;
+    FKeepSourceImages: TImageList;
+    FPanelBrushBaseWidth: integer;
     FShouldArrange: boolean;
     spacePressed, altPressed, snapPressed, shiftPressed, altGrPressed: boolean;
     snapPressedTime: TDateTime;
@@ -791,6 +798,10 @@ type
     function ShowOpenBrushDialog: boolean;
     function SpinEditFocused: boolean;
     procedure UpdateBrush;
+    procedure CreateCloneMarkerControls;
+    procedure ButtonKeepSourceClick(Sender: TObject);
+    procedure UpdateKeepSourceIcon(ASize: integer);
+    procedure UpdateCloneMarkerControls;
     procedure UpdateBrushList;
     function CatchToolKeyDown(var AKey: Word): boolean;
     function CatchToolKeyUp(var AKey: Word): boolean;
@@ -868,6 +879,10 @@ type
     property Scripting: TScriptContext read GetScriptContext;
     property Image: TLazPaintImage read GetImage;
 
+  {$IFDEF LCLCocoa}
+  protected
+    procedure CreateWnd; override;
+  {$ENDIF}
   public
     { public declarations }
     Zoom: TZoom;
@@ -909,13 +924,25 @@ uses LCLIntf, BGRAUTF8, ugraph, math, umac, uclipboard, ucursors,
    ufilters, ULoadImage, ULoading, UFileExtensions, UBrushType,
    ugeometricbrush, UPreviewDialog, UQuestion, BGRALayerOriginal,
    BGRATransform, LCVectorPolyShapes, URaw, UFileSystem,
-   UTranslation, UPython, BCTypes;
+   UTranslation, UPython, BCTypes, UTextInput
+   {$IFDEF LCLCocoa}, CocoaAll{$ENDIF};
 
 const PenWidthFactor = 10;
 
 { TFMain }
 
 {$i maintoolbar.inc}
+
+{$IFDEF LCLCocoa}
+procedure TFMain.CreateWnd;
+begin
+  inherited CreateWnd;
+  // TBGRAPixel stores sRGB. Device-dependent window colors can differ between
+  // full and partial repaints, leaving a color trail behind the brush cursor.
+  if NSView(Handle).window <> nil then
+    NSView(Handle).window.setColorSpace(NSColorSpace.sRGBColorSpace);
+end;
+{$ENDIF}
 
 procedure TFMain.FormCreate(Sender: TObject);
 begin
@@ -951,6 +978,7 @@ begin
   SaveSelectionDialog.Filter := SavePictureDialog1.Filter;
 
   previousToolImg:= -1;
+  CreateCloneMarkerControls;
 
   spacePressed:= false;
   altPressed:= false;
@@ -1064,6 +1092,7 @@ var
 begin
   FInitialized := false;
   Config := LazPaintInstance.Config;
+  TToolClone.KeepSourceVisible := Config.DefaultCloneKeepSource;
   CreateMenuAndToolbar;
 
   if Config.Default3dObjectDirectory = '' then
@@ -1077,6 +1106,7 @@ begin
   if Config.DefaultRememberStartupSourceDirectory then
     FLoadInitialDir := Config.DefaultStartupSourceDirectory;
   FileRememberSaveFormat.Checked:= Config.DefaultRememberSaveFormat;
+  FileNewLayerOnOpen.Checked:= Config.DefaultNewLayerOnOpen;
 
   if Config.DefaultRememberSaveFormat then
   begin
@@ -1216,6 +1246,7 @@ begin
 
     m.ImageList := LazPaintInstance.Icons[iconSize];
     m.Apply;
+    UpdateKeepSourceIcon(iconSize);
     FLayout.Menu := m;
 
     SVGImageList1.Width := iconSize;
@@ -1267,6 +1298,7 @@ begin
   VectorialFill_Back.Width := startFillControlWidth;
   VectorialFill_Outline.Width := startFillControlWidth;
   ToolManager.UpdateContextualToolbars;
+  UpdateCloneMarkerControls;
   UpdateToolImage;
   UpdateToolBar;
   FShouldArrange := true;
@@ -2411,6 +2443,9 @@ begin
          ViewZoomFit.Execute;
          UTF8Key := '';
       end else
+      // changing the tool while a mouse button is down would free the tool
+      // in the middle of the interaction (#615)
+      if [ssLeft,ssRight] * FLayout.MouseButtonState = [] then
       begin
         selectedTool := ToolManager.GetCurrentToolType;
         FLayout.Menu.CycleTool(selectedTool, UTF8Key);
@@ -2765,6 +2800,7 @@ begin
     FCoordinatesCaptionCount := 0;
   end;
   FLayout.CheckDelayedUpdate;
+  UpdateTextInput(self, ToolManager.IsEditingText and Active and not EditingColors and not SpinEditFocused, @FormUTF8KeyPress);
   if Assigned(LazPaintInstance) then
   begin
     if DarkThemeInstance.HasSystemDarkThemeChanged then
@@ -3680,6 +3716,12 @@ begin
   Config.SetRememberSaveFormat(FileRememberSaveFormat.Checked);
 end;
 
+procedure TFMain.FileNewLayerOnOpenExecute(Sender: TObject);
+begin
+  FileNewLayerOnOpen.Checked := not FileNewLayerOnOpen.Checked;
+  Config.SetNewLayerOnOpen(FileNewLayerOnOpen.Checked);
+end;
+
 procedure TFMain.FileRunScriptExecute(Sender: TObject);
 var
   dlg: TOpenDialog;
@@ -4195,6 +4237,7 @@ begin
   begin
     PaintBox_PenPreview.Invalidate;
     Image.OnImageChanged.NotifyObservers;
+    UpdateCloneMarkerControls;
     UpdateToolImage;
     UpdatePenWidthToolbar;
     UpdateCurveModeToolbar;
@@ -4261,6 +4304,10 @@ var
       Config.AddRecentDirectory(ExtractFilePath(filenameUTF8));
     end;
     Image.CurrentFilenameUTF8 := filenameUTF8;
+    // option to draw annotations on a separate layer: only for single-layer
+    // documents, added before clearing undo so the image stays unmodified
+    if Config.DefaultNewLayerOnOpen and (Image.NbLayers = 1) then
+      Image.AddNewLayer;
     image.ClearUndo;
     if AIsNewFrame then
     begin
@@ -4511,6 +4558,71 @@ end;
 function TFMain.GetImage: TLazPaintImage;
 begin
   result := LazPaintInstance.Image;
+end;
+
+procedure TFMain.CreateCloneMarkerControls;
+begin
+  FKeepSourceImages := TImageList.Create(self);
+  FToolBarKeepSource := TToolBar.Create(self);
+  FToolBarKeepSource.Parent := Panel_Brush;
+  FToolBarKeepSource.Align := alNone;
+  FToolBarKeepSource.AutoSize := true;
+  FToolBarKeepSource.EdgeBorders := [];
+  FToolBarKeepSource.Images := FKeepSourceImages;
+  FToolBarKeepSource.SetBounds(ToolBar21.Left + ToolBar21.Width + 8, ToolBar21.Top, 24, ToolBar21.Height);
+  FButtonKeepSource := TToolButton.Create(self);
+  FButtonKeepSource.Parent := FToolBarKeepSource;
+  FButtonKeepSource.Style := tbsCheck;
+  FButtonKeepSource.Hint := 'Keep the source position visible';
+  FButtonKeepSource.ShowHint := true;
+  FButtonKeepSource.OnClick := @ButtonKeepSourceClick;
+  UpdateKeepSourceIcon(16);
+  FToolBarKeepSource.Visible := false;
+end;
+
+procedure TFMain.UpdateKeepSourceIcon(ASize: integer);
+var
+  bmp: TBGRABitmap;
+  c, r, penWidth: single;
+begin
+  // same kind of marker as the source position, with a diameter of half the icon
+  bmp := TBGRABitmap.Create(ASize, ASize, BGRAPixelTransparent);
+  c := (ASize-1)/2;
+  r := ASize/4;
+  penWidth := ASize/16;
+  if penWidth < 1 then penWidth := 1;
+  bmp.EllipseAntialias(c, c, r, r, BGRA(0,0,0,192), penWidth*3.5);
+  bmp.EllipseAntialias(c, c, r, r, BGRA(255,255,255,192), penWidth);
+  FKeepSourceImages.Clear;
+  FKeepSourceImages.Width := ASize;
+  FKeepSourceImages.Height := ASize;
+  FKeepSourceImages.Add(bmp.Bitmap, nil);
+  bmp.Free;
+  FToolBarKeepSource.Images := FKeepSourceImages;
+  FToolBarKeepSource.ButtonWidth := ASize + ScaleX(6, 96);
+  FToolBarKeepSource.ButtonHeight := ASize + ScaleY(5, 96);
+  FButtonKeepSource.ImageIndex := 0;
+end;
+
+procedure TFMain.UpdateCloneMarkerControls;
+var isClone: boolean;
+begin
+  if FToolBarKeepSource = nil then exit;
+  if FPanelBrushBaseWidth = 0 then FPanelBrushBaseWidth := Panel_Brush.Width;
+  isClone := ToolManager.GetCurrentToolType = ptClone;
+  FToolBarKeepSource.Visible := isClone;
+  FButtonKeepSource.Down := TToolClone.KeepSourceVisible;
+  if isClone then
+    Panel_Brush.Width := FToolBarKeepSource.Left + FToolBarKeepSource.Width + 6
+  else
+    Panel_Brush.Width := FPanelBrushBaseWidth;
+end;
+
+procedure TFMain.ButtonKeepSourceClick(Sender: TObject);
+begin
+  TToolClone.KeepSourceVisible := FButtonKeepSource.Down;
+  Config.SetDefaultCloneKeepSource(FButtonKeepSource.Down);
+  Image.OnImageChanged.NotifyObservers;
 end;
 
 procedure TFMain.ManagerBrushChanged(Sender: TObject);

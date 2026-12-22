@@ -5,6 +5,10 @@ def show_message(message):
   # wait for validation before continuing script
   command.send("ShowMessage?", Message=message)
 
+def ask_yes_no(message) -> bool:
+  # wait for the answer before continuing script
+  return command.send("ShowQuestion?", Message=message)
+
 def show_directory_dialog(prompt, initial_dir=None) -> str:
   return command.send("ShowDirectoryDialog?", Prompt=prompt, InitialDir=initial_dir)
 

@@ -95,6 +95,8 @@ begin
   CheckSpinEdit(SpinEdit_Width);
   CheckSpinEdit(SpinEdit_Height);
   with ComboBox_Quality.Items do begin
+    // first item: saved as -1 so that the saved index of the other items stays the same
+    Add(rsNearestNeighbor);
     Add(rsFast);
     Add(rsLinear);
     Add(rsHalfCosine);
@@ -119,10 +121,10 @@ var idxQuality: integer;
 begin
   ToolBar8.Images := LazPaintInstance.Icons[DoScaleY(16,OriginalDPI)];
   FIgnoreInput := true;
-  idxQuality := LazPaintInstance.Config.DefaultResampleQuality;
+  idxQuality := LazPaintInstance.Config.DefaultResampleQuality + 1;
   if (idxQuality >= 0) and (idxQuality < ComboBox_Quality.Items.Count) then
     ComboBox_Quality.ItemIndex := idxQuality else
-      ComboBox_Quality.ItemIndex := 0;
+      ComboBox_Quality.ItemIndex := 1;
   CheckBox_Ratio.Checked := LazPaintInstance.Config.DefaultResampleKeepAspectRatio;
   FMUnit:=0;
   ComboBox_MUnit.ItemIndex:= FMUnit;
@@ -302,7 +304,7 @@ begin
     filter := CaptionToResampleFilter(ComboBox_Quality.Text);
     FParameters.Integers['Width']:=NewWidth;
     FParameters.Integers['Height']:=NewHeight;
-    if not FParameters.IsDefined('Quality') then LazPaintInstance.Config.SetDefaultResampleQuality(ComboBox_Quality.ItemIndex);
+    if not FParameters.IsDefined('Quality') then LazPaintInstance.Config.SetDefaultResampleQuality(ComboBox_Quality.ItemIndex - 1);
     FParameters.Strings['Quality'] := ResampleFilterStr[filter];
     LazPaintInstance.Config.SetDefaultResampleKeepAspectRatio(CheckBox_Ratio.Checked);
     LazPaintInstance.Image.Resample(NewWidth, NewHeight,filter);

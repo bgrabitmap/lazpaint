@@ -17,6 +17,11 @@ const
   rsPhotoshop = 'Photoshop';
 
 resourcestring
+  rsPrintImagePosition = 'Image position (5 mm)';
+  rsPrintMoveLeft = 'Move left (Shift: 25 mm)';
+  rsPrintMoveUp = 'Move up (Shift: 25 mm)';
+  rsPrintMoveDown = 'Move down (Shift: 25 mm)';
+  rsPrintMoveRight = 'Move right (Shift: 25 mm)';
   rsLazPaint = 'LazPaint';
   rsDonate = 'Donate...';
   rsScript = 'Script';
@@ -183,8 +188,59 @@ resourcestring
   rsInvalidAngle='Invalid angle';
   rsVerticalSize='Vertical size';
   rsLava='Lava';
+  rsSquareGrid='Square grid';
+  rsHorizontalLines='Horizontal lines';
+  rsVerticalLines='Vertical lines';
+  rsCanvasPercentage='Canvas percentage';
+  rsAtLeastTwoLinesPerDirection='At least 2 lines are needed in each direction';
+  rsAngle='Angle';
+  rsBorderWidth='Border width';
+  rsCellHeight='Cell height';
+  rsCellWidth='Cell width';
+  rsColumns='Columns';
+  rsRows='Rows';
+  rsDotSpacing='Dot spacing';
+  rsFileExtension='File extension';
+  rsHexagonSize='Hexagon size';
+  rsImagesProcessed='Images processed';
+  rsInvalidSize='Invalid size';
+  rsKeepPixelsSharp='Keep pixels sharp (pixel art)?';
+  rsNoCheckedImageInList='No checked image in the image list';
+  rsOpenMultiImageFirst='Open an animated GIF or a multi-image file first';
+  rsRadius='Radius';
+  rsSquareSize='Square size';
+  rsStrength='Strength';
+  rsStripeWidth='Stripe width';
+  rsTurns='Turns';
+  rsAnimation='Animation';
+  rsBevel='Bevel';
+  rsCheckerboard='Checkerboard';
+  rsConvertImages='Convert images';
+  rsDuotone='Duotone';
+  rsFrame='Frame';
+  rsFramesToSpriteSheet='Frames to sprite sheet';
+  rsGoldenRatio='Golden ratio';
+  rsGuides='Guides';
+  rsHalftone='Halftone';
+  rsHexagonalGrid='Hexagonal grid';
+  rsIsometricGrid='Isometric grid';
+  rsOuterGlow='Outer glow';
+  rsPhoto='Photo';
+  rsRectangularGrid='Rectangular grid';
+  rsResizeImages='Resize images';
+  rsRuleOfThirds='Rule of thirds';
+  rsSepia='Sepia';
+  rsSpiral='Spiral';
+  rsSpriteSheetToAnimatedGif='Sprite sheet to animated GIF';
+  rsStripes='Stripes';
+  rsVignette='Vignette';
+  rsTexture='Texture';
+  rsPlainColor='Plain color';
+  rsFilesAlreadyExistReplace='%1 file(s) already exist. Replace them?';
+  rsFilesSkipped='Files skipped';
 
   rsFast='Fast';
+  rsNearestNeighbor='Nearest neighbor';
   rsLinear='Linear';
   rsHalfCosine='Half-cosine';
   rsCosine='Cosine';
@@ -324,6 +380,8 @@ end;
 function CaptionToResampleFilter(AText: string): TResampleFilter;
 begin
   result := rfLinear;
+  if AText = rsNearestNeighbor then
+    result := rfNearest else
   if AText = rsFast then
     result := rfBox else
   if AText = rsLinear then

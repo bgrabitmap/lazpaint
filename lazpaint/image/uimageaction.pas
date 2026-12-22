@@ -470,8 +470,14 @@ begin
 end;
 
 function TImageActions.ScriptLayerAddNew(AVars: TVariableSet): TScriptResult;
+var
+  added: boolean;
 begin
-  if not NewLayer then result := srException
+  if AVars.IsDefined('Vectorial') and AVars.Booleans['Vectorial'] then
+    added := AddLayerFromOriginal(TVectorOriginal.Create, '')
+  else
+    added := NewLayer;
+  if not added then result := srException
   else
   begin
     if not AVars.IgnoreResult then
@@ -951,6 +957,7 @@ var
   newSelection: TBGRABitmap;
   LayerAction: TLayerAction;
 begin
+  newSelection := nil;
   LayerAction := nil;
   result := false;
   try

@@ -64,6 +64,8 @@ type
     procedure SetStartupExportDirectory(AValue: string);
     function DefaultRememberSaveFormat: boolean;
     procedure SetRememberSaveFormat(AValue: boolean);
+    function DefaultNewLayerOnOpen: boolean;
+    procedure SetNewLayerOnOpen(AValue: boolean);
     function DefaultSaveExtensions: string;
     procedure SetSaveExtensions(AValue: string);
 
@@ -220,6 +222,8 @@ type
     procedure SetDefaultToolOutlineGradient(value: string);
     function DefaultToolPenWidth: single;
     procedure SetDefaultToolPenWidth(value: single);
+    function DefaultCloneKeepSource: boolean;
+    procedure SetDefaultCloneKeepSource(value: boolean);
     function DefaultToolEraserWidth: single;
     procedure SetDefaultToolEraserWidth(value: single);
     function DefaultToolOptionDrawShape: boolean;
@@ -898,6 +902,16 @@ begin
   iniOptions.WriteFloat('Tool','PenWidth',value);
 end;
 
+function TLazPaintConfig.DefaultCloneKeepSource: boolean;
+begin
+  result := iniOptions.ReadBool('Tool','CloneKeepSource',false);
+end;
+
+procedure TLazPaintConfig.SetDefaultCloneKeepSource(value: boolean);
+begin
+  iniOptions.WriteBool('Tool','CloneKeepSource',value);
+end;
+
 function TLazPaintConfig.DefaultToolEraserWidth: single;
 begin
   result := iniOptions.ReadFloat('Tool','EraserWidth',
@@ -1508,6 +1522,16 @@ end;
 procedure TLazPaintConfig.SetRememberSaveFormat(AValue: boolean);
 begin
   iniOptions.WriteBool('Startup', 'RememberSaveFormat', AValue);
+end;
+
+function TLazPaintConfig.DefaultNewLayerOnOpen: boolean;
+begin
+  result := iniOptions.ReadBool('General', 'NewLayerOnOpen', false);
+end;
+
+procedure TLazPaintConfig.SetNewLayerOnOpen(AValue: boolean);
+begin
+  iniOptions.WriteBool('General', 'NewLayerOnOpen', AValue);
 end;
 
 function TLazPaintConfig.DefaultSaveExtensions: string;

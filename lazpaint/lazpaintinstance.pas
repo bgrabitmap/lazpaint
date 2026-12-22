@@ -75,6 +75,7 @@ type
     procedure PythonBusy({%H-}Sender: TObject);
     procedure PythonWarning({%H-}Sender: TObject; AMessage: UTF8String; out AProceed: boolean);
     function ScriptShowMessage(AVars: TVariableSet): TScriptResult;
+    function ScriptShowQuestion(AVars: TVariableSet): TScriptResult;
     function ScriptInputBox(AVars: TVariableSet): TScriptResult;
     procedure ToolQueryColorTarget({%H-}sender: TToolManager; ATarget: TVectorialFill);
 
@@ -120,7 +121,9 @@ type
     FScriptTempFileNames: TStringList;
     FInCommandLine: boolean;
     FUpdateStackOnTimer: boolean;
+    FRestoredMainClientSize: TPoint;
 
+    procedure CheckRestoredMainClientSize({%H-}Data: PtrInt);
     function GetIcons(ASize: integer): TImageList; override;
     function GetToolBoxWindowPopup: TPopupMenu; override;
     procedure SetToolBoxWindowPopup(AValue: TPopupMenu); override;
@@ -428,9 +431,23 @@ begin
       FMain.Left := r.Left;
       FMain.Top := r.Top;
       FMain.ClientWidth := r.right-r.left;
-      FMain.ClientHeight := r.bottom-r.top
+      FMain.ClientHeight := r.bottom-r.top;
+      // Qt6 counts the main menu in the client area until the form is shown,
+      // so the window would grow by the menu height at each session: check again
+      // once the form is shown.
+      FRestoredMainClientSize := Point(r.right-r.left, r.bottom-r.top);
+      Application.QueueAsyncCall(@CheckRestoredMainClientSize, 0);
     end;
   end;
+end;
+
+procedure TLazPaintInstance.CheckRestoredMainClientSize(Data: PtrInt);
+begin
+  if FDestroying or not Assigned(FMain) or (FMain.WindowState <> wsNormal) then exit;
+  if FMain.ClientWidth <> FRestoredMainClientSize.X then
+    FMain.ClientWidth := FRestoredMainClientSize.X;
+  if FMain.ClientHeight <> FRestoredMainClientSize.Y then
+    FMain.ClientHeight := FRestoredMainClientSize.Y;
 end;
 
 procedure TLazPaintInstance.RegisterScripts(ARegister: Boolean);
@@ -448,6 +465,7 @@ begin
   ScriptContext.RegisterScriptFunction('ColorShiftColors',@ScriptColorShiftColors,ARegister);
   ScriptContext.RegisterScriptFunction('ColorIntensity',@ScriptColorIntensity,ARegister);
   ScriptContext.RegisterScriptFunction('ShowMessage',@ScriptShowMessage,ARegister);
+  ScriptContext.RegisterScriptFunction('ShowQuestion',@ScriptShowQuestion,ARegister);
   ScriptContext.RegisterScriptFunction('ShowDirectoryDialog',@ScriptShowDirectoryDialog,ARegister);
   ScriptContext.RegisterScriptFunction('InputBox',@ScriptInputBox,ARegister);
   ScriptContext.RegisterScriptFunction('LazPaintGetVersion',@ScriptLazPaintGetVersion,ARegister);
@@ -906,6 +924,16 @@ end;
 function TLazPaintInstance.ScriptShowMessage(AVars: TVariableSet): TScriptResult;
 begin
   ShowMessage(ExtractFileName(FScriptName), AVars.Strings['Message']);
+  result := srOk;
+end;
+
+function TLazPaintInstance.ScriptShowQuestion(AVars: TVariableSet): TScriptResult;
+var top: TTopMostInfo;
+begin
+  top := HideTopmost;
+  AVars.Booleans['Result'] := QuestionDlg(ExtractFileName(FScriptName), AVars.Strings['Message'],
+    mtConfirmation, [mrYes,rsYes, mrNo,rsNo], '') = mrYes;
+  ShowTopmost(top);
   result := srOk;
 end;
 
@@ -1675,6 +1703,7 @@ destructor TLazPaintInstance.Destroy;
 begin
   FreeAndNil(FImageAction);
   RegisterScripts(False);
+  Application.RemoveAsyncCalls(self);
 
   FDestroying := true;
 

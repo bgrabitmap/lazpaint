@@ -15,9 +15,9 @@
 		<Country>France</Country>
 		<Company_WebSite_URL>https://lazpaint.github.io/</Company_WebSite_URL>
 		<Contact_Info>
-			<Author_First_Name>Johann</Author_First_Name>
+			<Author_First_Name>Juliette</Author_First_Name>
 			<Author_Last_Name>ELSASS</Author_Last_Name>
-			<Author_Email>circular@operamail.com</Author_Email>
+			<Author_Email>circular@fastmail.com</Author_Email>
 			<Contact_First_Name>Circular17</Contact_First_Name>
 			<Contact_Last_Name></Contact_Last_Name>
 			<Contact_Email>circular@fastmail.com</Contact_Email>
@@ -34,10 +34,10 @@
 	</Company_Info>
 	<Program_Info>
 		<Program_Name>LazPaint</Program_Name>
-		<Program_Version>7.3</Program_Version>
-		<Program_Release_Month>05</Program_Release_Month>
-		<Program_Release_Day>26</Program_Release_Day>
-		<Program_Release_Year>2025</Program_Release_Year>
+		<Program_Version>7.4</Program_Version>
+		<Program_Release_Month>12</Program_Release_Month>
+		<Program_Release_Day>22</Program_Release_Day>
+		<Program_Release_Year>2026</Program_Release_Year>
 		<Program_Cost_Dollars />
 		<Program_Cost_Other_Code />
 		<Program_Cost_Other />
@@ -46,14 +46,14 @@
 		<Program_Install_Support>Install and Uninstall</Program_Install_Support>
 		<Program_OS_Support>Mac OSX,Linux,Linux Open Source,Win7 x32,Win7 x64,Windows 8,WinVista,WinVista x64,WinXP</Program_OS_Support>
 		<Program_Language>Arabic,Bulgarian,Chinese,Czech,Dutch,English,Finnish,French,German,Italian,Japanese,Latvian,Polish,Portuguese,Russian,Spanish,Swedish</Program_Language>
-		<Program_Change_Info>quick save, screenshot&editor command line, AVIF format support, various bug fixes and improvements</Program_Change_Info>
+		<Program_Change_Info>nearest neighbor resampling, open images in new layers, persistent clone source marker, print preview improvements, text input improvements on Linux, new Python scripts, various bug fixes</Program_Change_Info>
 		<Program_Specific_Category>Graphics</Program_Specific_Category>
 		<Program_Category_Class>Graphic Apps::Editors</Program_Category_Class>
 		<Program_System_Requirements>Pentium, 32-bit processor, 200 Mbytes RAM</Program_System_Requirements>
 		<File_Info>
-			<File_Size_Bytes>14153628</File_Size_Bytes>
-			<File_Size_K>13821</File_Size_K>
-			<File_Size_MB>13.5</File_Size_MB>
+			<File_Size_Bytes>14641646</File_Size_Bytes>
+			<File_Size_K>14298</File_Size_K>
+			<File_Size_MB>14.0</File_Size_MB>
 		</File_Info>
 		<Expire_Info>
 			<Has_Expire_Info>N</Has_Expire_Info>
@@ -116,7 +116,7 @@
 			<Application_XML_File_URL>https://gitcdn.link/repo/bgrabitmap/lazpaint/master/lazpaint/release/stable/pad_file.xml</Application_XML_File_URL>
 		</Application_URLs>
 		<Download_URLs>
-			<Primary_Download_URL>https://github.com/bgrabitmap/lazpaint/releases/download/v7.3/lazpaint7.3_setup_win32_win64.exe</Primary_Download_URL>
+			<Primary_Download_URL>https://github.com/bgrabitmap/lazpaint/releases/download/v7.4/lazpaint7.4_setup_win32_win64.exe</Primary_Download_URL>
 			<Secondary_Download_URL />
 			<Additional_Download_URL_1 />
 			<Additional_Download_URL_2 />
