@@ -15,8 +15,11 @@ lazpaint (7.4) stable; urgency=low
   * show message popups on the monitor of LazPaint
   * dark theme detection
   * wording in menus and dialogs
+  * new scripts: grids, guides, patterns, photo effects, outer glow, bevel,
+    batch resize and convert, sprite sheets and animated GIF
+  * fix semi-transparent pixels lost in added animated GIF frames
 
- -- Juliette Elsass <circular@fastmail.com>  Mon, 21 Dec 2026 12:00:00 +0100
+ -- Juliette Elsass <circular@fastmail.com>  Tue, 22 Dec 2026 12:00:00 +0100
 
 lazpaint (7.3) stable; urgency=low
 
