@@ -3120,10 +3120,18 @@ msgstr "Fichier non trouvé !"
 msgid "File not saved"
 msgstr "Fichier non enregistré"
 
+#: uresourcestrings.rsfilesalreadyexistreplace
+msgid "%1 file(s) already exist. Replace them?"
+msgstr "%1 fichier(s) existe(nt) déjà. Les remplacer ?"
+
 #: uresourcestrings.rsfilesize
 msgctxt "uresourcestrings.rsfilesize"
 msgid "Size"
 msgstr "Taille"
+
+#: uresourcestrings.rsfilesskipped
+msgid "Files skipped"
+msgstr "Fichiers ignorés"
 
 #: uresourcestrings.rsfilesystem
 msgid "File system"

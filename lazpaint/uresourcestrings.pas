@@ -236,6 +236,8 @@ resourcestring
   rsVignette='Vignette';
   rsTexture='Texture';
   rsPlainColor='Plain color';
+  rsFilesAlreadyExistReplace='%1 file(s) already exist. Replace them?';
+  rsFilesSkipped='Files skipped';
 
   rsFast='Fast';
   rsNearestNeighbor='Nearest neighbor';

@@ -2929,9 +2929,17 @@ msgstr ""
 msgid "File not saved"
 msgstr ""
 
+#: uresourcestrings.rsfilesalreadyexistreplace
+msgid "%1 file(s) already exist. Replace them?"
+msgstr ""
+
 #: uresourcestrings.rsfilesize
 msgctxt "uresourcestrings.rsfilesize"
 msgid "Size"
+msgstr ""
+
+#: uresourcestrings.rsfilesskipped
+msgid "Files skipped"
 msgstr ""
 
 #: uresourcestrings.rsfilesystem
