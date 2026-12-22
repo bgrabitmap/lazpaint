@@ -235,7 +235,7 @@ function CheckPythonScriptSafe(AFilename: string; out ASafeModules, AUnsafeModul
    'xmlrpc'             // XML-RPC server and client modules.
   );
 
-  const SafeModules: array[0..26] of string =
+  const SafeModules: array[0..27] of string =
   ('PIL',           // Python Imaging Library, for image processing.
    'array',         // Basic mutable array operations.
    'ast',           // Abstract Syntax Trees
@@ -250,6 +250,7 @@ function CheckPythonScriptSafe(AFilename: string; out ASafeModules, AUnsafeModul
    'enum',          // Enumerations in Python.
    'fractions',     // Rational numbers.
    'functools',     // Higher-order functions and operations on callable objects.
+   'glob',          // Unix style pathname pattern expansion (lists file names).
    'hashlib',       // Secure hash and message digest algorithms.
    'itertools',     // Functions for creating iterators for efficient looping.
    'json',          // Encoding and decoding JSON format.

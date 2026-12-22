@@ -123,9 +123,15 @@ Layer effects:
 * Color overlay : replace the color
 * Drop shadow : add a shadow layer
 * Inner light, inner shadow : add lighting layer depending on the border (according to transparency)
+* Outer glow : add a glow layer around the shape (according to transparency)
+* Bevel : light the borders of the shape as if they were raised
 * Stroke : add a layer to draw a stroke around the shape (according to transparency)
 
 Other scripts:
+* Animation : turn the frames of an animated GIF into a sprite sheet, or a sprite sheet into an animated GIF
 * Channels : split an image into RGB, HSL or CMYK channels, merge them, or make it monochromatic
+* Guides : rule of thirds, golden ratio (as editable vector lines)
+* Image list : resize or convert the checked images of the image list
 * Masks : create a mask, or a mask from transparency
-* Render : fractal tree, lava
+* Photo : vignette, sepia, duotone, frame (plain or textured, for example wood)
+* Render : fractal tree, lava, square, rectangular, isometric and hexagonal grids, checkerboard (plain or textured), stripes, halftone, spiral
