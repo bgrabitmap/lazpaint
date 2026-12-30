@@ -19,7 +19,9 @@ Imports:     KERNEL32.dll and the Universal C Runtime (api-ms-win-crt-*.dll), in
 Exports:     126 (every public function of libwebp, libwebpdemux, libwebpmux and libsharpyuv)
 Tested:      lossless and lossy images, demux, mux and animation (encoded, decoded, compared)
              with both DLLs, and the BGRABitmap regression tests webploader and webpanim with
-             libwebp64.dll, under Wine 11.23. Not yet tested on Windows.
+             libwebp64.dll, under Wine 11.23.
+             On Windows, both DLLs passed the BGRABitmap webploader test
+             (loading, reference counting and lossless RGBA round trip).
 Built:       2026-12-23
 
 libwebp32.dll   673792 bytes  SHA-256 925052fae674bf1b7deffb7d401205a6166fc110ce7a82aa2d5bd7728c16bc35
