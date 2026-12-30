@@ -1,0 +1,38 @@
+libwebp 1.6.0 as one self-contained DLL: libwebp32.dll (x86, 32-bit) and libwebp64.dll (x64, 64-bit)
+
+Source:      https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz
+             SHA-256 e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
+Tag:         v1.6.0 of https://chromium.googlesource.com/webm/libwebp
+Commit:      4fa21912338357f89e4fd51cf2368325b59e9bd9
+Toolchain:   llvm-mingw 20261215, UCRT (Clang/LLD 23.1.8, mingw-w64), cross-compiled from Linux x86_64
+             https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215
+             llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz
+             SHA-256 7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be
+             LLVM source revision: 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3
+Options:     CMake Release (-O3), BUILD_SHARED_LIBS=OFF, tools disabled.
+             Static archives for webp, webpdemux, webpmux and sharpyuv are linked
+             into one DLL with clang++/LLD (-shared -static -s). The build uses
+             -ffunction-sections and -fdata-sections, with --gc-sections and
+             --icf=safe at link time.
+Imports:     KERNEL32.dll and the Universal C Runtime (api-ms-win-crt-*.dll), included in Windows 10
+             and later. No Visual C++ Redistributable and no other DLL is needed.
+Exports:     126 (every public function of libwebp, libwebpdemux, libwebpmux and libsharpyuv)
+Tested:      lossless and lossy images, demux, mux and animation (encoded, decoded, compared)
+             with both DLLs, and the BGRABitmap regression tests webploader and webpanim with
+             libwebp64.dll, under Wine 11.23. Not yet tested on Windows.
+Built:       2026-12-23
+
+libwebp32.dll   673792 bytes  SHA-256 925052fae674bf1b7deffb7d401205a6166fc110ce7a82aa2d5bd7728c16bc35
+libwebp64.dll   700416 bytes  SHA-256 1e187902e64571c566bb04607d1e166f6d825c0a656a5ca1771c0156ca3f88a6
+
+The libwebp source is unmodified. The DLLs are not signed (Authenticode).
+Relinking the same static archives reproduced both binaries except for the
+PE header timestamp.
+
+Licenses and notices for the components linked into the DLLs:
+libwebp, libwebpdemux, libwebpmux and libsharpyuv
+                    LICENSE.libwebp.txt, PATENTS.libwebp.txt
+mingw-w64 runtime   LICENSE.mingw-w64-runtime.txt
+LLVM project        LICENSE.llvm.txt (from the llvm-mingw distribution)
+compiler-rt         LICENSE.llvm-compiler-rt.txt (upstream LICENSE.TXT at the
+                    LLVM source revision listed above)
