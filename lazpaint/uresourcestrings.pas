@@ -238,6 +238,7 @@ resourcestring
   rsPlainColor='Plain color';
   rsFilesAlreadyExistReplace='%1 file(s) already exist. Replace them?';
   rsFilesSkipped='Files skipped';
+  rsConflictingFilesSkipped='Files skipped because of conflicting names';
 
   rsFast='Fast';
   rsNearestNeighbor='Nearest neighbor';

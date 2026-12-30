@@ -3129,6 +3129,10 @@ msgctxt "uresourcestrings.rsfilesize"
 msgid "Size"
 msgstr "Taille"
 
+#: uresourcestrings.rsconflictingfilesskipped
+msgid "Files skipped because of conflicting names"
+msgstr "Fichiers ignorés en raison de conflits de noms"
+
 #: uresourcestrings.rsfilesskipped
 msgid "Files skipped"
 msgstr "Fichiers ignorés"

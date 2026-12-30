@@ -1586,13 +1586,6 @@ begin
     if initialDir = '' then initialDir := DefaultPicturesDirectory;
     filename := FileManager.GetDefaultFilename(initialDir);
   end;
-  if saveDlg.FilterIndex > 1 then
-    filename := ApplySelectedFilterExtension(filename,saveDlg.Filter,saveDlg.FilterIndex);
-  if not Image.AbleToSaveAsUTF8(filename) then
-  begin
-    saveDlg.FilterIndex := 1;
-    filename := ChangeFileExt(Filename,'');
-  end;
 
   case SuggestImageFormat(Image.CurrentFilenameUTF8) of
   ifCur: defaultExt := '.cur';
@@ -1615,6 +1608,15 @@ begin
     result := DoSaveAs(initialDir+filename, AVars.Booleans['Export']);
   end else
   begin
+    // A direct save must use the exact path checked by the script.
+    // Only suggest another extension when showing the dialog.
+    if saveDlg.FilterIndex > 1 then
+      filename := ApplySelectedFilterExtension(filename,saveDlg.Filter,saveDlg.FilterIndex);
+    if not Image.AbleToSaveAsUTF8(filename) then
+    begin
+      saveDlg.FilterIndex := 1;
+      filename := ChangeFileExt(Filename,'');
+    end;
     topMost := LazPaintInstance.HideTopmost;
     if UseImageBrowser then
     begin
