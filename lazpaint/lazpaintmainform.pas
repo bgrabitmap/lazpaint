@@ -26,6 +26,9 @@ type
   { TFMain }
 
   TFMain = class(TForm)
+  private
+    FQuickCropAction: TAction;
+  published
     FileCheckScriptsSecure: TAction;
     RenderHypocycloid: TAction;
     RenderSuperformula: TAction;
@@ -874,6 +877,8 @@ type
     procedure CallScriptFunction(AName:string); overload;
     procedure CallScriptFunction(AParams:TVariableSet); overload;
     procedure ZoomFitIfTooBig;
+    procedure SetQuickCropIcon;
+    procedure QuickCropExecute(Sender: TObject);
     function RunToolCommand(AToolCommand: TToolCommand): boolean;
     procedure UpdateSelectionHighlightMode;
     property Scripting: TScriptContext read GetScriptContext;
@@ -1264,6 +1269,10 @@ begin
     Layout.DockedToolBoxAddButton(ToolHand);
     Layout.DockedToolBoxAddButton(ToolColorPicker);
     Layout.DockedToolBoxAddButton(ToolPen);
+    FQuickCropAction := TAction.Create(self);
+    FQuickCropAction.Hint := rsQuickCrop;
+    FQuickCropAction.OnExecute := @QuickCropExecute;
+    Layout.DockedToolBoxAddButton(FQuickCropAction);
     Layout.DockedToolBoxAddGroup([ToolBrush, ToolClone]);
     Layout.DockedToolBoxAddButton(ToolEraser);
     Layout.DockedToolBoxAddGroup([ToolFloodfill, ToolGradient]);
@@ -1287,6 +1296,8 @@ begin
     Layout.DockedToolBoxAddButton(EditDeselect);
 
     Layout.DockedToolBoxSetImages(LazPaintInstance.Icons[Config.DefaultIconSize(DoScaleX(20,OriginalDPI))]);
+    SetQuickCropIcon;
+    Layout.DockedToolBoxToolBar.ShowHint := true;
   end;
 
   LazPaintInstance.ColorToFChooseColor;
@@ -4251,6 +4262,31 @@ procedure TFMain.OnQueryExitToolHandler(sender: TLazPaintImage);
 begin
   if ToolManager.ToolSleeping then exit;
   ChooseTool(ptHand);
+end;
+
+procedure TFMain.SetQuickCropIcon;
+var
+  images: TImageList;
+  bmp: TBGRABitmap;
+  k: single;
+begin
+  images := TImageList(Layout.DockedToolBoxToolBar.Images);
+  bmp := TBGRABitmap.Create(images.Width, images.Height);
+  k := images.Width/20;
+  bmp.DrawLineAntialias(5*k,1*k, 5*k,15*k, BGRABlack, 2*k);
+  bmp.DrawLineAntialias(5*k,15*k, 19*k,15*k, BGRABlack, 2*k);
+  bmp.DrawLineAntialias(1*k,5*k, 15*k,5*k, BGRABlack, 2*k);
+  bmp.DrawLineAntialias(15*k,5*k, 15*k,19*k, BGRABlack, 2*k);
+  FQuickCropAction.ImageIndex := images.Add(bmp.Bitmap, nil);
+  bmp.Free;
+end;
+
+procedure TFMain.QuickCropExecute(Sender: TObject);
+begin
+  if Image.SelectionMaskEmpty then
+    ToolSelectRect.Execute
+  else
+    Scripting.CallScriptFunction('ImageCrop');
 end;
 
 procedure TFMain.ZoomFitIfTooBig;

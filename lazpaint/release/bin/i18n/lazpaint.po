@@ -3671,3 +3671,6 @@ msgctxt "uresourcestrings.rszoomlayerstackout"
 msgid "Zoom layer stack out"
 msgstr ""
 
+#: uresourcestrings.rsquickcrop
+msgid "Crop to selection (select an area first, then click again)"
+msgstr ""

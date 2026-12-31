@@ -112,6 +112,7 @@ type
     procedure DockedToolBoxAddButton(AAction: TBasicAction);
     procedure DockedToolBoxAddGroup(AActions: array of TBasicAction);
     procedure DockedToolBoxSetImages(AImages: TImageList);
+    property DockedToolBoxToolBar: TToolBar read FDockedToolBoxToolBar;
     procedure AddColorToPalette(AColor : TBGRAPixel);
     procedure RemoveColorFromPalette(AColor : TBGRAPixel);
     procedure AddDockedControl(AControl: TControl);
