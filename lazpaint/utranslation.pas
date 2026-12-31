@@ -170,6 +170,9 @@ begin
   FallbackLang:='';
   LazGetLanguageIDs(Lang,FallbackLang);
   result := FallbackLang;
+  // Traditional Chinese systems
+  if (Pos('zh_TW', Lang) = 1) or (Pos('zh-TW', Lang) = 1) or
+     (Pos('zh_HK', Lang) = 1) or (Pos('zh-HK', Lang) = 1) then result := 'zh_TW';
 end;
 
 //translate program
