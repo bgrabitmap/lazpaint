@@ -28,10 +28,6 @@ msgctxt "tfabout.caption"
 msgid "About"
 msgstr "概要"
 
-#: tfabout.labelurl.caption
-msgid "https://lazpaint.github.io/"
-msgstr "https://lazpaint.github.io/"
-
 #: tfabout.label_authors.caption
 msgctxt "tfabout.label_authors.caption"
 msgid "Authors:"

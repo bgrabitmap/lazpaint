@@ -100,7 +100,6 @@ object FAbout: TFAbout
       Height = 15
       Top = 47
       Width = 216
-      Caption = 'https://lazpaint.github.io/'
       Font.Color = clBlue
       Font.Height = -12
       Font.Style = [fsUnderline]

@@ -12,6 +12,7 @@ uses
 
 const
   LazPaintVersion = 7040000;
+  LazPaintWebsite = 'https://lazpaint.github.io/';
 
   function LazPaintVersionStr: string;
 

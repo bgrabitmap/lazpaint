@@ -19,10 +19,6 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: tfabout.labelurl.caption
-msgid "https://lazpaint.github.io/"
-msgstr ""
-
 #: tfabout.label_authors.caption
 msgid "Authors:"
 msgstr ""

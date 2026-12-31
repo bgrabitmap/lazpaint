@@ -30,10 +30,6 @@ msgstr "Přispět..."
 msgid "About"
 msgstr "O programu"
 
-#: tfabout.labelurl.caption
-msgid "https://lazpaint.github.io/"
-msgstr "https://lazpaint.github.io/"
-
 #: tfabout.label_authors.caption
 msgid "Authors:"
 msgstr "Autoři:"
