@@ -133,6 +133,7 @@ resourcestring
   rsCorrectedHueCCW = 'Corr. Hue CCW';
 
   rsPen = 'Pen';
+  rsHighlighter = 'Highlighter';
   rsQuickCrop = 'Crop to selection (select an area first, then click again)';
   rsBack = 'Back';
   rsTextOutline = 'Text outline';

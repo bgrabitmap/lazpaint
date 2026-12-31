@@ -3698,3 +3698,7 @@ msgstr "將圖層堆疊縮小"
 #: uresourcestrings.rsquickcrop
 msgid "Crop to selection (select an area first, then click again)"
 msgstr "裁切 (先框選範圍，再按一次)"
+
+#: uresourcestrings.rshighlighter
+msgid "Highlighter"
+msgstr "螢光筆"

@@ -3674,3 +3674,7 @@ msgstr ""
 #: uresourcestrings.rsquickcrop
 msgid "Crop to selection (select an area first, then click again)"
 msgstr ""
+
+#: uresourcestrings.rshighlighter
+msgid "Highlighter"
+msgstr ""

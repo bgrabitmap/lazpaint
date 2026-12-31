@@ -259,6 +259,62 @@ begin
   Result:= [ctPenWidth,ctEraserOption,ctAliasing];
 end;
 
+// Highlighter: darken towards the color. Painting twice gives the same result,
+// and black text stays black.
+function HighlightSegment(toolDest: TBGRABitmap; a, b: TPointF; width: single;
+  color: TBGRAPixel; bounds: TRect): TRect;
+var
+  mask: TBGRABitmap;
+  x, y, cov: integer;
+  pm, pd: PBGRAPixel;
+
+  function Mix(AOld, ANew: byte): byte;
+  begin
+    result := (AOld*(255-cov) + ANew*cov + 127) div 255;
+  end;
+
+  function Target(ADest, AColor, AAlpha: byte): byte;
+  var darker: byte;
+  begin
+    if ADest < AColor then darker := ADest else darker := AColor;
+    result := (darker*AAlpha + AColor*(255-AAlpha) + 127) div 255;
+  end;
+
+begin
+  result := bounds;
+  if not IntersectRect(result, bounds, Rect(0,0,toolDest.Width,toolDest.Height)) then exit;
+  mask := TBGRABitmap.Create(result.Right-result.Left, result.Bottom-result.Top, BGRABlack);
+  try
+    a.x -= result.Left; a.y -= result.Top;
+    b.x -= result.Left; b.y -= result.Top;
+    mask.FillEllipseAntialias(a.x, a.y, width/2, width/2, BGRAWhite);
+    mask.FillEllipseAntialias(b.x, b.y, width/2, width/2, BGRAWhite);
+    if (a.x <> b.x) or (a.y <> b.y) then
+      mask.DrawLineAntialias(a.x, a.y, b.x, b.y, BGRAWhite, width);
+    for y := 0 to mask.Height-1 do
+    begin
+      pm := mask.ScanLine[y];
+      pd := toolDest.ScanLine[result.Top+y] + result.Left;
+      for x := 0 to mask.Width-1 do
+      begin
+        cov := pm^.red * color.alpha div 255;
+        if cov > 0 then
+        begin
+          pd^.red := Mix(pd^.red, Target(pd^.red, color.red, pd^.alpha));
+          pd^.green := Mix(pd^.green, Target(pd^.green, color.green, pd^.alpha));
+          pd^.blue := Mix(pd^.blue, Target(pd^.blue, color.blue, pd^.alpha));
+          if cov > pd^.alpha then pd^.alpha := cov;
+        end;
+        inc(pm);
+        inc(pd);
+      end;
+    end;
+  finally
+    mask.Free;
+  end;
+  toolDest.InvalidateBitmap;
+end;
+
 { TToolPen }
 
 function TToolPen.PickColorWithShift: boolean;
@@ -283,6 +339,9 @@ var ix,iy: integer;
   r: TRect;
   b: TUniversalBrush;
 begin
+  if Manager.Highlighter then
+    exit(HighlightSegment(toolDest, ptF, ptF, Manager.PenWidth, Manager.ForeColor,
+      GetShapeBounds([ptF],Manager.PenWidth+1)));
   b := GetUniversalBrush(rightBtn);
   if ((ssSnap in ShiftState) or Manager.ShapeOptionAliasing) and (Manager.PenWidth = 1) then
   begin
@@ -314,6 +373,9 @@ var
   testPix: TBGRAPixel;
   testContext: TUniBrushContext;
 begin
+  if Manager.Highlighter then
+    exit(HighlightSegment(toolDest, originF, destF, Manager.PenWidth, Manager.ForeColor,
+      GetShapeBounds([destF,originF],Manager.PenWidth+1)));
   b := GetUniversalBrush(rightBtn);
   if ((ssSnap in ShiftState) or Manager.ShapeOptionAliasing) and (Manager.PenWidth = 1) then
   begin
