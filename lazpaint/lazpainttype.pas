@@ -11,7 +11,7 @@ uses
   {$IFDEF LINUX}, InterfaceBase{$ENDIF};
 
 const
-  LazPaintVersion = 7030000;
+  LazPaintVersion = 7040000;
 
   function LazPaintVersionStr: string;
 

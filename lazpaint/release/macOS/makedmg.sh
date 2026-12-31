@@ -8,7 +8,7 @@ if ! [ ${OSTYPE:0:6} = "darwin" ]; then
 fi
 
 appname=LazPaint
-appversion=7.3
+appversion=7.4
 pkgversion=0
 appnamenospaces=lazpaint
 appbundle="$appname.app"

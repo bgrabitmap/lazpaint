@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="3; url=https://paypal.me/circular17">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon-32x32.png">
+  <title>LazPaint · PayPal</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #214b56, #101823 75%);
+      color: #f5fbff;
+      font: 1.1rem/1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 32rem; padding: 2rem 1.25rem; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.2; text-wrap: balance; }
+    p { color: #c8dce2; margin: 1rem 0 1.8rem; text-wrap: balance; }
+    a {
+      display: inline-block;
+      padding: .75rem 1.4rem;
+      border-radius: .6rem;
+      background: #91e5de;
+      color: #102731;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    a:hover, a:focus-visible { background: white; }
+    .progress { height: 4px; background: #ffffff24; border-radius: 4px; overflow: hidden; margin: 2rem auto 0; max-width: 16rem; }
+    .progress::before {
+      content: "";
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #81e8dc, #9fbaff, #ffadd1, #ffda87);
+      transform-origin: left;
+      animation: fill 3s linear;
+    }
+    @keyframes fill { from { transform: scaleX(0); } }
+    @media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../img/lazpaint_icon.png" width="104" height="104" alt="">
+    <h1>Thank you for choosing to support LazPaint!</h1>
+    <p>In 3 seconds, you’ll be redirected to circular17’s PayPal account.</p>
+    <a href="https://paypal.me/circular17">Continue to PayPal</a>
+    <div class="progress" aria-hidden="true"></div>
+  </main>
+  <script>
+    const translations = {
+      fr: ["Merci de vouloir soutenir LazPaint !", "Dans 3 secondes, vous serez redirigé vers le compte PayPal de circular17.", "Continuer vers PayPal"],
+      de: ["Danke, dass du LazPaint unterstützen möchtest!", "Du wirst in 3 Sekunden zum PayPal-Konto von circular17 weitergeleitet.", "Weiter zu PayPal"],
+      es: ["¡Gracias por querer apoyar a LazPaint!", "En 3 segundos te redirigiremos a la cuenta de PayPal de circular17.", "Ir a PayPal"],
+      fi: ["Kiitos, että haluat tukea LazPaintia!", "Siirryt 3 sekunnin kuluttua käyttäjän circular17 PayPal-sivulle.", "Jatka PayPaliin"],
+      ru: ["Спасибо за желание поддержать LazPaint!", "Через 3 секунды вы перейдёте на страницу circular17 в PayPal.", "Перейти на PayPal"]
+    };
+    const previous = document.referrer && new URL(document.referrer);
+    const lang = previous && previous.origin === location.origin
+      ? previous.pathname.split("/")[1] || "en"
+      : navigator.language.split("-")[0];
+    if (Object.hasOwn(translations, lang)) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("h1, p, a").forEach((element, index) => {
+        element.textContent = translations[lang][index];
+      });
+    }
+  </script>
+</body>
+</html>

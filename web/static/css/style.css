@@ -117,6 +117,23 @@ h2 {
     padding: 0px;
 }
 
+.header .author {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #e0e8ec;
+}
+
+.header .author a {
+    color: #b6f3fa;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.header .author a:hover, .header .author a:focus {
+    color: white;
+}
+
 .header .lead {
     margin-top: 0px;
 }
@@ -184,8 +201,17 @@ h2 {
     font-size: 125%;
 }
 
-#other-os .button:not(.success) {
+#other-os .button:not(.success),
+#older-version .button,
+#distribution-packages .button {
     background: rgb(68, 68, 68);
+}
+
+#older-version,
+#distribution-packages {
+    padding: 2em 1em 0 1em;
+    max-width: 50em;
+    margin: 0 auto;
 }
 
 .download .button {

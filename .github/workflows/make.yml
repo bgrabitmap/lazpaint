@@ -25,19 +25,44 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-13
+          # No macOS Intel runner: Homebrew no longer provides FPC bottles for it
+          # (Tier 3) and GitHub is retiring these runners. x86_64 code is built on
+          # Linux and Windows, Cocoa on macos-latest (arm64).
+          - macos-latest
     steps:
     - name: Checkout
       uses: actions/checkout@v7
       with:
         submodules: true
 
+    # Branches other than master are built against the dev branches of BGRABitmap and
+    # BGRAControls: make.pas updates the submodules with --remote, which follows the branch
+    # set in .gitmodules. Only the working copy of the runner is changed. A pull request
+    # to master is still built against the master branches, so a LazPaint release needs
+    # released dependencies. The checkout clones the submodules shallow, fetching only
+    # their default branch, so the dev branch is added to their fetch refspec. The update
+    # is run here so that a failure stops the build (make.pas does not report it).
+    - name: Use the dev branches of the dependencies
+      if: (github.base_ref || github.ref_name) != 'master' && (github.base_ref || github.ref_name) != 'main'
+      shell: bash
+      run: |
+        set -xeuo pipefail
+        git config -f .gitmodules submodule.use/bgrabitmap.branch dev-bgrabitmap
+        git config -f .gitmodules submodule.use/bgracontrols.branch dev-bgracontrols
+        git submodule sync
+        for sub in bgrabitmap bgracontrols; do
+          git -C use/$sub config --add remote.origin.fetch \
+            "+refs/heads/dev-$sub:refs/remotes/origin/dev-$sub"
+        done
+        git submodule update --init --recursive --force --remote --depth=1
+        git submodule status
+
     - name: Install Lazarus on Linux
       if: runner.os == 'Linux'
       shell: bash
       run: |
         set -xeuo pipefail
-        sudo bash -c 'apt-get update; apt-get install -y lazarus cppcheck pylint shellcheck' >/dev/null
+        sudo bash -c 'apt-get update; apt-get install -y lazarus libgtk2.0-dev cppcheck pylint shellcheck' >/dev/null
 
     - name: Build on Linux
       if: runner.os == 'Linux'
@@ -47,22 +72,50 @@ jobs:
         instantfpc -Fu/usr/lib/lazarus/*/components/lazutils .github/workflows/make.pas
         delp -r "${PWD}"
 
-    - name: Install Lazarus on macOS Intel
-      if: matrix.os == 'macos-13'
+    # The Homebrew Lazarus cask is disabled: install FPC from Homebrew and build lazbuild
+    # for Cocoa from the Lazarus sources.
+    - name: Install FPC and Lazarus on macOS
+      if: runner.os == 'macOS'
       shell: bash
       run: |
         set -xeuo pipefail
-        brew update
-        brew install --cask lazarus
-        echo "Lazarus v$(lazbuild -v)"
-    
-    - name: Build on macOS Intel
-      if: matrix.os == 'macos-13'
+        brew install fpc
+        git clone --depth 1 --branch lazarus_4_4 https://gitlab.com/freepascal.org/lazarus/lazarus.git "$HOME/lazarus"
+        make -C "$HOME/lazarus" lazbuild LCL_PLATFORM=cocoa
+        echo "Lazarus v$("$HOME/lazarus/lazbuild" -v)"
+
+    # Apple's linker (Xcode 16.3 and later) rejects the Objective-C method lists written by
+    # FPC 3.2.2 when targeting macOS 11 (aarch64 default): "malformed method list atom".
+    # A lower deployment target avoids the problem
+    # (https://forum.lazarus.freepascal.org/index.php/topic,70698.0.html).
+    # A ~/.fpc.cfg would replace the default configuration, so append to the Homebrew one.
+    - name: Configure FPC on macOS
+      if: runner.os == 'macOS'
       shell: bash
       run: |
         set -xeuo pipefail
-        export PATH="$PATH:/Applications/Lazarus"
-        export INSTANTFPCOPTIONS="-Fu/Applications/Lazarus/components/lazutils"
+        FPCCFG="$(brew --prefix)/etc/fpc.cfg"
+        test -f "$FPCCFG"
+        cat >> "$FPCCFG" <<CFG
+        #IFDEF Darwin
+        #IFDEF CPUAARCH64
+        -WM10.15
+        #ENDIF
+        #ENDIF
+        CFG
+        mkdir -p "$HOME/.lazarus"
+        cat > "$HOME/.lazarus/environmentoptions.xml" <<XML
+        <?xml version="1.0" encoding="UTF-8"?>
+        <CONFIG><EnvironmentOptions><LazarusDirectory Value="$HOME/lazarus/"/><CompilerFilename Value="$(which fpc)"/><FPCSourceDirectory Value=""/></EnvironmentOptions></CONFIG>
+        XML
+
+    - name: Build on macOS
+      if: runner.os == 'macOS'
+      shell: bash
+      run: |
+        set -xeuo pipefail
+        export PATH="$HOME/lazarus:$PATH"
+        export INSTANTFPCOPTIONS="-Fu$HOME/lazarus/components/lazutils"
         echo "Lazarus v$(lazbuild -v)"
         instantfpc .github/workflows/make.pas build
         delp -r "${PWD}"

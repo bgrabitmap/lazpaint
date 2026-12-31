@@ -176,6 +176,7 @@ type
     function GetContextualToolbars: TContextualToolbars; override;
     function Render(VirtualScreen: TBGRABitmap; VirtualScreenWidth, VirtualScreenHeight: integer; BitmapToVirtualScreen: TBitmapToVirtualScreenFunction): TRect; override;
     function ToolKeyPress(var key: TUTF8Char): TRect; override;
+    function GetIsEditingText: boolean; override;
     function ToolUp: TRect; override;
     function ToolCommand(ACommand: TToolCommand): boolean; override;
     function ToolProvideCommand(ACommand: TToolCommand): boolean; override;
@@ -1271,6 +1272,12 @@ begin
   end;
 end;
 
+function TEditShapeTool.GetIsEditingText: boolean;
+begin
+  Result:= (GetEditMode = esmShape) and Assigned(GetVectorOriginal.SelectedShape) and
+           (GetVectorOriginal.SelectedShape.Usermode = vsuEditText);
+end;
+
 function TEditShapeTool.ToolKeyPress(var key: TUTF8Char): TRect;
 var
   handled: boolean;
@@ -1944,6 +1951,9 @@ end;
 
 procedure TVectorialTool.ClearShape;
 begin
+  // the shape may be validated or cancelled while the mouse button is still down
+  // (for example by undo/redo), so the quick definition ends with it
+  FQuickDefine := false;
   FreeAndNil(FShape);
   FreeAndNil(FTemporaryStorage);
   Editor.Clear;
@@ -2048,6 +2058,12 @@ var
 begin
   result := FPreviousUpdateBounds;
   RestoreBackupDrawingLayer;
+  if not Assigned(FShape) then
+  begin
+    // nothing more to draw, only the previous rendering is erased
+    FPreviousUpdateBounds := EmptyRect;
+    exit;
+  end;
   matrix := VectorTransform(false);
   FLastDraftUpdate := PreferDraftUpdate;
   newBounds := GetCustomShapeBounds(toolDest.ClipRect,matrix,FLastDraftUpdate);

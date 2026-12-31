@@ -30,7 +30,7 @@
     <VersionInfo>
       <UseVersionInfo Value="True"/>
       <MajorVersionNr Value="7"/>
-      <MinorVersionNr Value="3"/>
+      <MinorVersionNr Value="4"/>
       <CharSet Value="04B0"/>
       <StringTable CompanyName="http://sourceforge.net/projects/lazpaint/" FileDescription="LazPaint" InternalName="lazpaint" OriginalFilename="lazpaint.exe" ProductName="LazPaint"/>
     </VersionInfo>
@@ -437,7 +437,7 @@
         <PackageName Value="LCL"/>
       </Item5>
     </RequiredPackages>
-    <Units Count="109">
+    <Units Count="110">
       <Unit0>
         <Filename Value="lazpaint.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -1079,6 +1079,11 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="USuperformula"/>
       </Unit108>
+      <Unit109>
+        <Filename Value="utextinput.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UTextInput"/>
+      </Unit109>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

@@ -1,3 +1,6 @@
+[author_by]
+other = "автор"
+
 [blog]
 other = "Блог"
 
@@ -54,3 +57,18 @@ other = "64-битная"
 
 [bit_32_and_64]
 other = "32 и 64 битная"
+
+[macos_universal]
+other = "универсальный (Intel и Apple Silicon)"
+
+[other_platforms]
+other = "Другие платформы – LazPaint %s"
+
+[other_platforms_note]
+other = "Для этих платформ новая версия ещё не собрана: файлы ниже по-прежнему относятся к LazPaint %s, а не %s."
+
+[distribution_packages]
+other = "Пакеты дистрибутивов"
+
+[distribution_packages_note]
+other = "Эти пакеты сопровождаются каждым дистрибутивом независимо. Их версии и сроки обновления могут отличаться от выпусков LazPaint."
