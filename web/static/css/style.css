@@ -197,6 +197,13 @@ h2 {
     padding-bottom: 0;
 }
 
+/* Long words of the titles must fit on phones */
+@media (max-width: 480px) {
+    .download h1 {
+        font-size: 2.8rem;
+    }
+}
+
 #os-hint {
     font-size: 125%;
 }

@@ -57,21 +57,21 @@
         </div>
 
         <div id="older-version">
-          <h2>{{ printf (i18n "other_platforms") $old }}</h2>
+          <h1>{{ printf (i18n "other_platforms") $old }}</h1>
           <p>{{ printf (i18n "other_platforms_note") $old .Site.Params.version }}</p>
-          <h3>Linux ARM</h3>
+          <h2>Linux ARM</h2>
           <p><a class="button" href="{{ $link_arm32_no_install }}">ARM {{ printf (i18n "archive") (i18n "bit_32") }}
                   ({{ i18n "no_install" }}) &ndash; {{ $old }}</a>
               <a class="button" href="{{ $link_aarch64_no_install }}">ARM {{ printf (i18n "archive") (i18n "bit_64") }}
                   ({{ i18n "no_install" }}) &ndash; {{ $old }}</a></p>
-          <h3>Linux x86 {{ i18n "bit_32" }}</h3>
+          <h2>Linux x86 {{ i18n "bit_32" }}</h2>
           <p><a class="button" href="{{ $link_linux32_deb }}">{{ printf (i18n "deb_package") (i18n "bit_32") }} &ndash; {{ $old }}</a>
               <a class="button" href="{{ $link_linux32_no_install }}">{{ printf (i18n "archive") (i18n "bit_32") }}
                   ({{ i18n "no_install" }}) &ndash; {{ $old }}</a>
               <a class="button" href="{{ $link_linux32_qt5_deb }}">Qt5 {{ printf (i18n "deb_package") (i18n "bit_32") }} &ndash; {{ $old }}</a>
               <a class="button" href="{{ $link_linux32_qt5_no_install }}">Qt5 {{ printf (i18n "archive") (i18n "bit_32") }}
                   ({{ i18n "no_install" }}) &ndash; {{ $old }}</a></p>
-          <h3>FreeBSD / OpenBSD</h3>
+          <h2>FreeBSD / OpenBSD</h2>
           <p><a class="button" href="{{ $link_freebsd64_no_install }}">FreeBSD {{ printf (i18n "archive") (i18n "bit_64") }}
                   ({{ i18n "no_install" }}) &ndash; {{ $old }}</a>
               <a class="button" href="{{ $link_openbsd64_no_install }}">OpenBSD {{ printf (i18n "archive") (i18n "bit_64") }}
@@ -79,7 +79,7 @@
         </div>
 
         <div id="distribution-packages">
-          <h2>{{ i18n "distribution_packages" }}</h2>
+          <h1>{{ i18n "distribution_packages" }}</h1>
           <p>{{ i18n "distribution_packages_note" }}</p>
           <p><a class="button" href="{{ $link_debian }}">Debian</a>
               <a class="button" href="{{ $link_freebsd_port }}">FreeBSD (ports)</a>
