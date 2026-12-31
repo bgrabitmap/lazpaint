@@ -19,10 +19,6 @@ msgctxt "tfabout.caption"
 msgid "About"
 msgstr ""
 
-#: tfabout.labelurl.caption
-msgid "http://sourceforge.net/projects/lazpaint/"
-msgstr ""
-
 #: tfabout.label_authors.caption
 msgctxt "tfabout.label_authors.caption"
 msgid "Authors:"

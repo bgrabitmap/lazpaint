@@ -31,10 +31,6 @@ msgctxt "tfabout.caption"
 msgid "About"
 msgstr "Ɣef"
 
-#: tfabout.labelurl.caption
-msgid "http://sourceforge.net/projects/lazpaint/"
-msgstr "http://sourceforge.net/projects/lazpaint/"
-
 #: tfabout.label_authors.caption
 msgctxt "tfabout.label_authors.caption"
 msgid "Authors:"

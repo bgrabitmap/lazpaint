@@ -3,7 +3,7 @@
 #define MyInstallerSuffix "_setup_win32_win64"
 #define MyAppVersion "7.4"
 #define MyAppPublisher "Circular, Fabien Wang, Lainz and others"
-#define MyAppURL "http://sourceforge.net/projects/lazpaint/"
+#define MyAppURL "https://lazpaint.github.io/"
 #define MyAppExeName "lazpaint.exe"
 #define DCRawExeName "dcraw.exe"
 #define LibWebPDllName "libwebp.dll"

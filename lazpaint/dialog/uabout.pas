@@ -75,7 +75,7 @@ end;
 
 procedure TFAbout.LabelUrlClick(Sender: TObject);
 begin
-  OpenURL(LabelUrl.Caption);
+  OpenURL(LazPaintWebsite);
 end;
 
 procedure TFAbout.Timer1Timer(Sender: TObject);
@@ -120,6 +120,7 @@ procedure TFAbout.FormCreate(Sender: TObject);
 var bmp: TBitmap;
     titlefont: TFont;
 begin
+  LabelUrl.Caption := LazPaintWebsite;
   ScaleControl(Self,OriginalDPI);
 
   Self.DoubleBuffered:=True;
