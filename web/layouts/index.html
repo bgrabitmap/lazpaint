@@ -23,7 +23,7 @@
    {{/* Packages maintained by distributions, independently of LazPaint releases */ -}}
    {{ $link_debian := "https://tracker.debian.org/pkg/lazpaint" -}}
    {{ $link_freebsd_port := "https://www.freshports.org/graphics/lazpaint/" -}}
-   {{ $link_macos_brew := "https://formulae.brew.sh/cask/lazpaint" -}}
+   {{ $link_repology := "https://repology.org/project/lazpaint/versions" -}}
     <div class="download">
       <div class="content center">
         <h1 id="download">{{ printf (i18n "download_version") .Site.Params.version }}</h1>
@@ -85,7 +85,7 @@
           <p>{{ i18n "distribution_packages_note" }}</p>
           <p><a class="button" href="{{ $link_debian }}">Debian</a>
               <a class="button" href="{{ $link_freebsd_port }}">FreeBSD (ports)</a>
-              <a class="button" href="{{ $link_macos_brew }}">macOS (Homebrew)</a></p>
+              <a class="button" href="{{ $link_repology }}">Repology</a></p>
         </div>
       </div>
     </div>
