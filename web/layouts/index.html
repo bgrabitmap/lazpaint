@@ -8,6 +8,10 @@
    {{ $link_linux64_qt5_no_install := printf "%s_linux64_qt5_no_install.tar.gz" $prefix -}}
    {{ $link_linux64_appimage := printf "%s_x86_64.AppImage" $prefix -}}
    {{ $link_linux64_qt5_deb := printf "%s_linux64_qt5.deb" $prefix -}}
+   {{ $link_aarch64_deb := printf "%s_linux_aarch64_gtk2.deb" $prefix -}}
+   {{ $link_aarch64_no_install := printf "%s_linux_aarch64_gtk2_no_install.tar.gz" $prefix -}}
+   {{ $link_aarch64_qt5_deb := printf "%s_linux_aarch64_qt5.deb" $prefix -}}
+   {{ $link_aarch64_qt5_no_install := printf "%s_linux_aarch64_qt5_no_install.tar.gz" $prefix -}}
    {{ $link_macos_dmg := printf "%s_macos64.dmg" $prefix -}}
    {{/* Platforms that have not been rebuilt for the current version */ -}}
    {{ $old := .Site.Params.other_platforms_version -}}
@@ -17,7 +21,7 @@
    {{ $link_linux32_qt5_no_install := printf "%s_linux32_qt5_no_install.tar.gz" $old_prefix -}}
    {{ $link_linux32_qt5_deb := printf "%s_linux32_qt5.deb" $old_prefix -}}
    {{ $link_arm32_no_install := printf "%s_linux_arm32_gtk2_no_install.zip" $old_prefix -}}
-   {{ $link_aarch64_no_install := printf "%s_linux_aarch64_gtk2_no_install.zip" $old_prefix -}}
+
    {{ $link_freebsd64_no_install := printf "%s_freebsd64_gtk2_no_install.zip" $old_prefix -}}
    {{ $link_openbsd64_no_install := printf "%s_openbsd64_gtk2_no_install.zip" $old_prefix -}}
    {{/* Packages maintained by distributions, independently of LazPaint releases */ -}}
@@ -51,6 +55,13 @@
             <p><a class="button" href="{{ $link_linux64_qt5_deb }}">Qt5 {{ printf (i18n "deb_package") (i18n "bit_64") }}</a>
                 <a class="button" href="{{ $link_linux64_qt5_no_install }}">Qt5 {{ printf (i18n "archive") (i18n "bit_64") }}
                     ({{ i18n "no_install" }})</a></p>
+            <h2>Linux ARM {{ i18n "bit_64" }}</h2>
+            <p><a class="button" href="{{ $link_aarch64_deb }}">ARM {{ printf (i18n "deb_package") (i18n "bit_64") }}</a>
+                <a class="button" href="{{ $link_aarch64_no_install }}">ARM {{ printf (i18n "archive") (i18n "bit_64") }}
+                    ({{ i18n "no_install" }})</a>
+                <a class="button" href="{{ $link_aarch64_qt5_deb }}">ARM Qt5 {{ printf (i18n "deb_package") (i18n "bit_64") }}</a>
+                <a class="button" href="{{ $link_aarch64_qt5_no_install }}">ARM Qt5 {{ printf (i18n "archive") (i18n "bit_64") }}
+                    ({{ i18n "no_install" }})</a></p>
           </div>
           <div id="MacOS">
             <h2>macOS</h2>
@@ -61,10 +72,8 @@
         <div id="older-version">
           <h1>{{ printf (i18n "other_platforms") $old }}</h1>
           <p>{{ printf (i18n "other_platforms_note") $old .Site.Params.version }}</p>
-          <h2>Linux ARM</h2>
+          <h2>Linux ARM {{ i18n "bit_32" }}</h2>
           <p><a class="button" href="{{ $link_arm32_no_install }}">ARM {{ printf (i18n "archive") (i18n "bit_32") }}
-                  ({{ i18n "no_install" }}) &ndash; {{ $old }}</a>
-              <a class="button" href="{{ $link_aarch64_no_install }}">ARM {{ printf (i18n "archive") (i18n "bit_64") }}
                   ({{ i18n "no_install" }}) &ndash; {{ $old }}</a></p>
           <h2>Linux x86 {{ i18n "bit_32" }}</h2>
           <p><a class="button" href="{{ $link_linux32_deb }}">{{ printf (i18n "deb_package") (i18n "bit_32") }} &ndash; {{ $old }}</a>
