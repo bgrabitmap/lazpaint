@@ -148,6 +148,9 @@ implementation
 uses BGRATransform, LCLIntf, ugraph, math, UTool, BGRAThumbnail, LCScaleDPI, Forms,
   UToolVectorial, ExtCtrls;
 
+const
+  MaxZoomFactor = 32; // at 96 DPI, scaled up on high-DPI screens
+
 procedure InvalidateControlRect(AControl: TControl; AArea: TRect);
 var
   h: HWND;
@@ -566,7 +569,8 @@ begin
   else
     Zoom.MinFactor := max(8/image.Width, 8/image.Height);
   with AWorkArea do
-    Zoom.MaxFactor := min(32,max(1,min((right-left)/8,(bottom-top)/8)));
+    Zoom.MaxFactor := min(DoScaleX(MaxZoomFactor, OriginalDPI),
+                          max(1, min((right-left)/8, (bottom-top)/8)));
 end;
 
 procedure TImageView.PaintBlueAreaImplementation(AWorkArea: TRect);
