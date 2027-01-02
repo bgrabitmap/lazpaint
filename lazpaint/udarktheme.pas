@@ -254,6 +254,7 @@ const
   MaxDarkValue = 95;
   MaxColorDifference = 32;
   MinDarkProportion = 0.9;
+  LightValue = $e0; // very light gray, softer than white
 var
   p: PBGRAPixel;
   i, highest, lowest: integer;
@@ -282,9 +283,9 @@ begin
   begin
     if p^.alpha > 0 then
     begin
-      p^.red := 255 - p^.red;
-      p^.green := 255 - p^.green;
-      p^.blue := 255 - p^.blue;
+      p^.red := LightValue - min(p^.red, LightValue);
+      p^.green := LightValue - min(p^.green, LightValue);
+      p^.blue := LightValue - min(p^.blue, LightValue);
     end;
     inc(p);
   end;
