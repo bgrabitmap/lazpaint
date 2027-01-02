@@ -104,11 +104,6 @@ msgctxt "tfblendop.label_blendopcategory.caption"
 msgid "Category of blend operation"
 msgstr "Üerblendungseffekt-Kategorien"
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr "."
-
 #: tfblendop.label_kritaover.caption
 msgctxt "tfblendop.label_kritaover.caption"
 msgid "Krita"
@@ -170,11 +165,6 @@ msgstr "Bilder durchsuchen"
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
 msgstr "Verwenden Sie dieses Verzeichnis beim Start"
-
-#: tfbrowseimages.label_status.caption
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
-msgstr "."
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
 msgid "Create folder or container"
@@ -328,59 +318,6 @@ msgctxt "tffilterfunction.checkbox_gsba.caption"
 msgid "Corrected hue and lightness"
 msgstr "Korrigiert Farbton und Helligkeit"
 
-#: tffilterfunction.label_aequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_bequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr "."
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr "Variablen:"
@@ -455,26 +392,6 @@ msgstr "Nichtgewählte Bilder entfernen"
 #: tfimagelist.pmunchecknonexistent.caption
 msgid "Uncheck nonexistent files"
 msgstr "Nichtexistierende Dateien abwählen"
-
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[1].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[2].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[3].title.caption"
-msgid "-"
-msgstr "-"
 
 #: tfimagelist.tbaddfiles.hint
 msgid "Add images to list"
@@ -565,7 +482,6 @@ msgid "Remove current brush"
 msgstr "Aktuellen Pinsel entfernen"
 
 #: tfmain.button_donate.caption
-#, fuzzy
 msgctxt "tfmain.button_donate.caption"
 msgid "Donate..."
 msgstr "Spenden Sie..."
@@ -691,7 +607,6 @@ msgid "Select all"
 msgstr "Alles auswählen"
 
 #: tfmain.editselectall.hint
-#, fuzzy
 msgctxt "tfmain.editselectall.hint"
 msgid "Select all"
 msgstr "Alles auswählen"
@@ -1143,29 +1058,13 @@ msgctxt "tfmain.label_brush.caption"
 msgid "Brush"
 msgstr "Pinsel"
 
-#: tfmain.label_coordinates.caption
-#, fuzzy
-#| msgid "99999x99999"
-msgid "9999x9999"
-msgstr "99999x99999"
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr "Koordinaten"
 
-#: tfmain.label_currentdiff.caption
-msgctxt "TFMAIN.LABEL_CURRENTDIFF.CAPTION"
-msgid "100%"
-msgstr "100%"
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
 msgstr "Farbunterschied"
-
-#: tfmain.label_currentzoom.caption
-msgctxt "TFMAIN.LABEL_CURRENTZOOM.CAPTION"
-msgid "%"
-msgstr "%"
 
 #: tfmain.label_currentzoom.hint
 msgid "Current zoom"
@@ -1255,7 +1154,6 @@ msgid "Duplicate selected layer"
 msgstr "Ausgewählte Ebene duplizieren"
 
 #: tfmain.layerexport.hint
-#, fuzzy
 msgctxt "tfmain.layerexport.hint"
 msgid "Export..."
 msgstr "Ausführen..."
@@ -1381,7 +1279,6 @@ msgid "Render"
 msgstr "Rendering"
 
 #: tfmain.menuscript.caption
-#, fuzzy
 msgctxt "tfmain.menuscript.caption"
 msgid "Script"
 msgstr "Skript"
@@ -1754,7 +1651,6 @@ msgid "Curve"
 msgstr "Kurve"
 
 #: tfmain.toolspline.hint
-#, fuzzy
 msgctxt "tfmain.toolspline.hint"
 msgid "Curve"
 msgstr "Kurve"
@@ -2101,10 +1997,6 @@ msgctxt "tfnewimage.caption"
 msgid "New image"
 msgstr "Neues Bild"
 
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr "32"
-
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
 msgstr "Bittiefe:"
@@ -2368,11 +2260,6 @@ msgctxt "tfpreviewdialog.caption"
 msgid "Preview"
 msgstr "Vorschau"
 
-#: tfpreviewdialog.lstatus.caption
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr "Einstellungen..."
@@ -2395,12 +2282,6 @@ msgctxt "tfprint.checkbox_ratio.caption"
 msgid "Keep aspect ratio"
 msgstr "Seitenverhältnis beibehalten"
 
-#: tfprint.combobox_orientation.text
-#, fuzzy
-msgctxt "tfprint.combobox_orientation.text"
-msgid "0"
-msgstr "0"
-
 #: tfprint.groupbox_imagesize.caption
 msgid "Image size"
 msgstr "Bildgröße"
@@ -2412,16 +2293,6 @@ msgstr "Ränder"
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
 msgstr "Unten:"
-
-#: tfprint.label_dpix.caption
-msgctxt "tfprint.label_dpix.caption"
-msgid "."
-msgstr "."
-
-#: tfprint.label_dpiy.caption
-msgctxt "tfprint.label_dpiy.caption"
-msgid "."
-msgstr "."
 
 #: tfprint.label_height.caption
 msgid "Height:"
@@ -2443,12 +2314,6 @@ msgstr "Drucker und Papier:"
 msgid "Right:"
 msgstr "Rechts:"
 
-#: tfprint.label_selectedprinterandpaper.caption
-#, fuzzy
-msgctxt "tfprint.label_selectedprinterandpaper.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.label_top.caption
 msgid "Top:"
 msgstr "Oben:"
@@ -2464,11 +2329,6 @@ msgstr "Frage"
 #: tfquestion.checkbox_rememberchoice.caption
 msgid "Remember this choice"
 msgstr "Wahl erinneren"
-
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
-msgstr "."
 
 #: tfradialblur.caption
 msgctxt "tfradialblur.caption"
@@ -2554,19 +2414,6 @@ msgstr "Verlustfrei"
 msgid "Quality:"
 msgstr "Qualität:"
 
-#: tfsaveoption.label_0.caption
-msgctxt "tfsaveoption.label_0.caption"
-msgid "0"
-msgstr "0"
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr "100"
-
-#: tfsaveoption.label_50.caption
-msgid "50"
-msgstr "50"
-
 #: tfsaveoption.label_colordepth.caption
 msgid "Color depth:"
 msgstr "Farb-Tiefe"
@@ -2633,34 +2480,12 @@ msgctxt "tfsuperformula.caption"
 msgid "Superformula"
 msgstr "Superformel"
 
-#: tfsuperformula.label_a.caption
-msgid "a"
-msgstr ""
-
-#: tfsuperformula.label_b.caption
-msgid "b"
-msgstr ""
-
 #: tfsuperformula.label_backcolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_backcolor.caption"
 msgid "Back color"
 msgstr "Hintergrundfarbe"
 
-#: tfsuperformula.label_n1.caption
-msgid "n1"
-msgstr ""
-
-#: tfsuperformula.label_n2.caption
-msgid "n2"
-msgstr ""
-
-#: tfsuperformula.label_n3.caption
-msgid "n3"
-msgstr ""
-
 #: tfsuperformula.label_pencolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_pencolor.caption"
 msgid "Pen color"
 msgstr "Stiftfarbe"
@@ -2670,7 +2495,6 @@ msgid "Rational"
 msgstr "Rational"
 
 #: tfsuperformula.label_size.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_size.caption"
 msgid "Size"
 msgstr "Größe"
@@ -2684,7 +2508,6 @@ msgid "Spike overlap"
 msgstr "Spike-Überlappung"
 
 #: tfsuperformula.label_width.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_width.caption"
 msgid "Width"
 msgstr "Breite"
@@ -2762,7 +2585,6 @@ msgid "Autodetect"
 msgstr "Autodetect"
 
 #: uresourcestrings.rsback
-#, fuzzy
 msgctxt "uresourcestrings.rsback"
 msgid "Back"
 msgstr "Zurück"
@@ -2868,7 +2690,7 @@ msgstr "Möchten Sie wirklich diese %1 Datei in den Papierkorb verschieben?"
 
 #: uresourcestrings.rsconfirmmovetotrash
 msgid "Are you sure you want to move this file to the trash?"
-msgstr "Möchten Sie wirklich diese %1 Datei in den Papierkorb verschieben?"
+msgstr "Möchten Sie wirklich diese Datei in den Papierkorb verschieben?"
 
 #: uresourcestrings.rsconflictingactions
 msgid "Conflicting actions"
@@ -2934,7 +2756,6 @@ msgid "Dither layer using palette"
 msgstr "Dithering auf dieser Ebene mit der Palette anwenden"
 
 #: uresourcestrings.rsdonate
-#, fuzzy
 msgctxt "uresourcestrings.rsdonate"
 msgid "Donate..."
 msgstr "Spenden Sie..."
@@ -3073,7 +2894,6 @@ msgid "Fixed"
 msgstr "Festplatte"
 
 #: uresourcestrings.rsflattenimage
-#, fuzzy
 msgctxt "uresourcestrings.rsflattenimage"
 msgid "Flatten image"
 msgstr "Auf eine Ebene reduzieren"
@@ -3160,7 +2980,6 @@ msgid "Icon size"
 msgstr "Ikongröße"
 
 #: uresourcestrings.rsimage
-#, fuzzy
 msgctxt "uresourcestrings.rsimage"
 msgid "Image"
 msgstr "Bild"
@@ -3422,7 +3241,6 @@ msgid "№"
 msgstr "Nr."
 
 #: uresourcestrings.rsok
-#, fuzzy
 msgctxt "uresourcestrings.rsok"
 msgid "OK"
 msgstr "OK"
@@ -3472,15 +3290,9 @@ msgid "Palette options"
 msgstr "Paletten Optionen"
 
 #: uresourcestrings.rspen
-#, fuzzy
 msgctxt "uresourcestrings.rspen"
 msgid "Pen"
 msgstr "Stift"
-
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
-msgstr "%"
 
 #: uresourcestrings.rsportait
 msgid "Portrait"
@@ -3495,7 +3307,6 @@ msgid "Preset name"
 msgstr "Voreingestellter Name"
 
 #: uresourcestrings.rspreview
-#, fuzzy
 msgctxt "uresourcestrings.rspreview"
 msgid "Preview"
 msgstr "Vorschau"
@@ -3542,7 +3353,6 @@ msgid "Remove color from palette"
 msgstr "Farbe von Palette entfernen"
 
 #: uresourcestrings.rsrender
-#, fuzzy
 msgctxt "uresourcestrings.rsrender"
 msgid "Render"
 msgstr "Rendering"
@@ -3618,7 +3428,6 @@ msgid "The script file does not seem to be safe: %1"
 msgstr "Die Skriptdatei scheint nicht sicher zu sein: %1"
 
 #: uresourcestrings.rsselectblendoperation
-#, fuzzy
 msgctxt "uresourcestrings.rsselectblendoperation"
 msgid "Select blend operation"
 msgstr "Überblendungseffekt auswählen"
@@ -3666,7 +3475,6 @@ msgid "Are you sure you would like to run this script? The following modules use
 msgstr "Sind Sie sicher, dass Sie dieses Skript ausführen möchten? Die folgenden Module, die von diesem Skript verwendet werden, könnten unsicher sein: %1"
 
 #: uresourcestrings.rstextoutline
-#, fuzzy
 msgctxt "uresourcestrings.rstextoutline"
 msgid "Text outline"
 msgstr "Textumriss"
@@ -3769,13 +3577,11 @@ msgid "Yes"
 msgstr "Ja"
 
 #: uresourcestrings.rszoomlayerstackin
-#, fuzzy
 msgctxt "uresourcestrings.rszoomlayerstackin"
 msgid "Zoom layer stack in"
 msgstr "Ebenefenster einzoomen"
 
 #: uresourcestrings.rszoomlayerstackout
-#, fuzzy
 msgctxt "uresourcestrings.rszoomlayerstackout"
 msgid "Zoom layer stack out"
 msgstr "Ebenefenster auszoomen"

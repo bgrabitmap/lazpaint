@@ -1,44 +1,50 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"Project-Id-Version: Lazpaint 7.0.7\n"
-"POT-Creation-Date: 2020-02-29 23:18+0800\n"
-"PO-Revision-Date: 2020-03-01 10:10+0800\n"
-"Last-Translator: backdream <backdream@yeah.net>\n"
-"Language-Team: backdream (backdream@yeah.net)\n"
-"MIME-Version: 1.0\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: X-1.9\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2025-06-25 22:14+0800\n"
+"Last-Translator: ACTom <i@actom.me>\n"
+"Language-Team: \n"
 "Language: zh_CN\n"
-"X-Generator: Poedit 2.3\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: TyPoEditor 0.2\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: lclstrconsts.hhshelpbrowsernotexecutable
-msgid "Browser %s%s%s not executable."
-msgstr "浏览 %s%s%s 不是可执行程序."
+#, object-pascal-format
+msgid "Browser \"%s\" not executable."
+msgstr "浏览器 \"%s\" 不是可执行程序。"
 
 #: lclstrconsts.hhshelpbrowsernotfound
-msgid "Browser %s%s%s not found."
-msgstr "浏览 %s%s%s 未找到."
+#, object-pascal-format
+msgid "Browser \"%s\" not found."
+msgstr "浏览器 \"%s\" 未找到。"
 
 #: lclstrconsts.hhshelperrorwhileexecuting
-msgid "Error while executing %s%s%s:%s%s"
-msgstr "当执行 %s%s%s 时发生错误:%s%s "
+#, object-pascal-format
+msgid "Error while executing \"%s\":%s%s"
+msgstr "当执行 \"%s\" 时发生错误：%s%s"
 
 #: lclstrconsts.hhshelpnohtmlbrowserfound
 msgid "Unable to find a HTML browser."
-msgstr "无法找到 HTML 浏览器"
+msgstr "无法找到一个 HTML 浏览器。"
 
-#: lclstrconsts.hhshelpnohtmlbrowserfoundpleasedefineoneinhelpconfigurehe
-msgid "No HTML Browser found.%sPlease define one in Environment -> Options -> Help -> Help Options"
-msgstr "没有找到 HTML 浏览器。%s请在 帮助-> 配置帮助 -> 查看器 中定义一个"
+#: lclstrconsts.hhshelpnohtmlbrowserfoundpleasedefineone
+#, object-pascal-format
+msgid "No HTML Browser found.%sPlease define one in Tools -> Options -> Help -> Help Options"
+msgstr "无法找到 HTML 浏览器。%s请在工具 -> 选项 -> 帮助 -> 帮助选项中定义一个"
 
 #: lclstrconsts.hhshelpthehelpdatabasewasunabletofindfile
-msgid "The help database %s%s%s was unable to find file %s%s%s."
-msgstr "帮助数据库 %s%s%s 无法找到文件 %s%s%s."
+#, object-pascal-format
+msgid "The help database \"%s\" was unable to find file \"%s\"."
+msgstr "帮助数据库 \"%s\" 无法找到文件 \"%s\"。"
 
 #: lclstrconsts.hhshelpthemacrosinbrowserparamswillbereplacedbytheurl
+#, object-pascal-format
 msgid "The macro %s in BrowserParams will be replaced by the URL."
-msgstr "浏览框里的宏 %s 将被 URL 所替代."
+msgstr "浏览框里的宏 %s 将被URL所替代."
 
 #: lclstrconsts.ifsalt
 msgid "Alt"
@@ -48,223 +54,48 @@ msgstr "Alt"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: lclstrconsts.ifsvk_accept
-msgid "Accept"
-msgstr "接受"
-
-#: lclstrconsts.ifsvk_apps
-msgid "application key"
-msgstr "应用程序快捷键"
-
-#: lclstrconsts.ifsvk_back
-msgid "Backspace"
-msgstr "退格"
-
-#: lclstrconsts.ifsvk_cancel
-msgctxt "lclstrconsts.ifsvk_cancel"
-msgid "Cancel"
-msgstr "取消"
-
-#: lclstrconsts.ifsvk_capital
-msgid "Capital"
-msgstr "大写"
-
-#: lclstrconsts.ifsvk_clear
-msgid "Clear"
-msgstr "清除"
-
-#: lclstrconsts.ifsvk_control
-msgid "Control"
-msgstr "控件"
-
-#: lclstrconsts.ifsvk_convert
-msgid "Convert"
-msgstr "转换"
-
-#: lclstrconsts.ifsvk_delete
-msgctxt "lclstrconsts.ifsvk_delete"
-msgid "Delete"
-msgstr "删除"
-
-#: lclstrconsts.ifsvk_down
-msgctxt "lclstrconsts.ifsvk_down"
-msgid "Down"
-msgstr "向下"
-
-#: lclstrconsts.ifsvk_end
-msgctxt "lclstrconsts.ifsvk_end"
-msgid "End"
-msgstr "末尾"
-
-#: lclstrconsts.ifsvk_escape
-msgid "Escape"
-msgstr "退出"
-
-#: lclstrconsts.ifsvk_execute
-msgid "Execute"
-msgstr "执行"
-
-#: lclstrconsts.ifsvk_final
-msgid "Final"
-msgstr "结束"
-
-#: lclstrconsts.ifsvk_hanja
-msgid "Hanja"
-msgstr "Hanja"
+#: lclstrconsts.ifsvk_cmd
+msgid "Cmd"
+msgstr "Cmd"
 
 #: lclstrconsts.ifsvk_help
+msgctxt "lclstrconsts.ifsvk_help"
 msgid "Help"
 msgstr "帮助"
 
-#: lclstrconsts.ifsvk_home
-msgctxt "lclstrconsts.ifsvk_home"
-msgid "Home"
-msgstr "主页"
-
-#: lclstrconsts.ifsvk_insert
-msgctxt "lclstrconsts.ifsvk_insert"
-msgid "Insert"
-msgstr "插入"
-
-#: lclstrconsts.ifsvk_junja
-msgid "Junja"
-msgstr "Junja"
-
-#: lclstrconsts.ifsvk_kana
-msgid "Kana"
-msgstr "Kana"
-
-#: lclstrconsts.ifsvk_lbutton
-msgid "Mouse Button Left"
-msgstr "鼠标左键"
-
-#: lclstrconsts.ifsvk_left
-msgctxt "lclstrconsts.ifsvk_left"
-msgid "Left"
-msgstr "左"
-
-#: lclstrconsts.ifsvk_lwin
-msgid "left windows key"
-msgstr "左 Win 键"
-
-#: lclstrconsts.ifsvk_mbutton
-msgid "Mouse Button Middle"
-msgstr "鼠标中键"
-
-#: lclstrconsts.ifsvk_menu
-msgctxt "lclstrconsts.ifsvk_menu"
-msgid "Menu"
-msgstr "菜单"
-
-#: lclstrconsts.ifsvk_modechange
-msgid "Mode Change"
-msgstr "模式更改"
-
-#: lclstrconsts.ifsvk_next
-msgctxt "lclstrconsts.ifsvk_next"
-msgid "Next"
-msgstr "下一个"
-
-#: lclstrconsts.ifsvk_nonconvert
-msgid "Nonconvert"
-msgstr "不转换"
-
-#: lclstrconsts.ifsvk_numlock
-msgid "Numlock"
-msgstr "数字锁定"
-
-#: lclstrconsts.ifsvk_numpad
-msgid "Numpad %d"
-msgstr "数字键盘 %d"
-
-#: lclstrconsts.ifsvk_pause
-msgid "Pause key"
-msgstr "暂停键"
-
-#: lclstrconsts.ifsvk_print
-msgid "Print"
-msgstr "打印"
-
-#: lclstrconsts.ifsvk_prior
-msgctxt "lclstrconsts.ifsvk_prior"
-msgid "Prior"
-msgstr "之前"
-
-#: lclstrconsts.ifsvk_rbutton
-msgid "Mouse Button Right"
-msgstr "鼠标右键"
-
-#: lclstrconsts.ifsvk_return
-msgid "Return"
-msgstr "返回"
-
-#: lclstrconsts.ifsvk_right
-msgctxt "lclstrconsts.ifsvk_right"
-msgid "Right"
-msgstr "右"
-
-#: lclstrconsts.ifsvk_rwin
-msgid "right windows key"
-msgstr "右 Win 键"
-
-#: lclstrconsts.ifsvk_scroll
-msgid "Scroll"
-msgstr "滚动"
-
-#: lclstrconsts.ifsvk_select
-msgid "Select"
-msgstr "选择"
+#: lclstrconsts.ifsvk_meta
+msgid "Meta"
+msgstr "元数据"
 
 #: lclstrconsts.ifsvk_shift
 msgid "Shift"
-msgstr "转换"
+msgstr "Shift"
 
-#: lclstrconsts.ifsvk_snapshot
-msgid "Snapshot"
-msgstr "快照"
-
-#: lclstrconsts.ifsvk_space
-msgid "Space key"
-msgstr "空格键"
-
-#: lclstrconsts.ifsvk_tab
-msgctxt "lclstrconsts.ifsvk_tab"
-msgid "Tab"
-msgstr "制表"
+#: lclstrconsts.ifsvk_super
+msgid "Super"
+msgstr "超级"
 
 #: lclstrconsts.ifsvk_unknown
 msgid "Unknown"
 msgstr "未知"
 
-#: lclstrconsts.ifsvk_up
-msgctxt "lclstrconsts.ifsvk_up"
-msgid "Up"
-msgstr "上"
-
-#: lclstrconsts.liscannotexecute
-msgid "can not execute %s"
-msgstr "无法执行 %s"
-
 #: lclstrconsts.lislclresourcesnotfound
+#, object-pascal-format
 msgctxt "lclstrconsts.lislclresourcesnotfound"
 msgid "Resource %s not found"
-msgstr "未找到资源 %s"
-
-#: lclstrconsts.lisprogramfilenotfound
-msgid "program file not found %s"
-msgstr "未找到程序文件 %s"
+msgstr "资源%s未找到"
 
 #: lclstrconsts.rs3ddkshadowcolorcaption
 msgid "3D Dark Shadow"
-msgstr "3D阴影"
+msgstr "3D 暗影"
 
 #: lclstrconsts.rs3dlightcolorcaption
 msgid "3D Light"
-msgstr "3D光线"
+msgstr "3D 光线"
 
 #: lclstrconsts.rsacontrolcannothaveitselfasparent
 msgid "A control can't have itself as a parent"
-msgstr "控件不能把自己设为父节点"
+msgstr "控件不能将自身作为父控件"
 
 #: lclstrconsts.rsactivebordercolorcaption
 msgid "Active Border"
@@ -275,16 +106,22 @@ msgid "Active Caption"
 msgstr "活动标题"
 
 #: lclstrconsts.rsallfiles
+#, object-pascal-format
 msgid "All files (%s)|%s|%s"
 msgstr "所有文件 (%s)|%s|%s"
 
 #: lclstrconsts.rsappworkspacecolorcaption
 msgid "Application Workspace"
-msgstr "引用程序工作区"
+msgstr "应用程序工作区"
 
 #: lclstrconsts.rsaquacolorcaption
 msgid "Aqua"
-msgstr "水"
+msgstr "湖绿色"
+
+#: lclstrconsts.rsascannothaveasparent
+#, object-pascal-format
+msgid "Class %s cannot have %s as parent."
+msgstr "类 %s 不能将 %s 作为父类。"
 
 #: lclstrconsts.rsbackgroundcolorcaption
 msgid "Desktop"
@@ -295,12 +132,12 @@ msgid "Backward"
 msgstr "后退"
 
 #: lclstrconsts.rsbitmaps
-msgid "Bitmaps"
-msgstr "黑白位图"
+msgid "Bitmap Files"
+msgstr "位图文件"
 
 #: lclstrconsts.rsblackcolorcaption
 msgid "Black"
-msgstr "黑"
+msgstr "黑色"
 
 #: lclstrconsts.rsblank
 msgid "Blank"
@@ -308,15 +145,15 @@ msgstr "空白"
 
 #: lclstrconsts.rsbluecolorcaption
 msgid "Blue"
-msgstr "蓝"
+msgstr "蓝色"
 
 #: lclstrconsts.rsbtnfacecolorcaption
 msgid "Button Face"
-msgstr "按钮表面"
+msgstr "按钮底色"
 
 #: lclstrconsts.rsbtnhighlightcolorcaption
 msgid "Button Highlight"
-msgstr "按钮高亮"
+msgstr "按钮突出"
 
 #: lclstrconsts.rsbtnshadowcolorcaption
 msgid "Button Shadow"
@@ -341,7 +178,7 @@ msgstr "无法聚焦"
 
 #: lclstrconsts.rscanvasdoesnotallowdrawing
 msgid "Canvas does not allow drawing"
-msgstr "Canvas 不允许画图"
+msgstr "Canvas不允许画图"
 
 #: lclstrconsts.rscaptiontextcolorcaption
 msgid "Caption Text"
@@ -349,31 +186,44 @@ msgstr "标题文本"
 
 #: lclstrconsts.rscasesensitive
 msgid "Case sensitive"
-msgstr "大小写敏感"
+msgstr "区分大小写"
 
 #: lclstrconsts.rscontrolclasscantcontainchildclass
+#, object-pascal-format
 msgid "Control of class '%s' can't have control of class '%s' as a child"
-msgstr "控件类 \"%s\" 没有名为 \"%s\" 的子控件类"
+msgstr "类为 '%s' 的控件不能将类为 '%s' 的控件作为子控件"
 
-#: lclstrconsts.rscontrolhasnoparentwindow
-msgid "Control '%s' has no parent window"
-msgstr "控件 \"%s\" 没有父窗口"
+#: lclstrconsts.rscontrolhasnoparentformorframe
+#, object-pascal-format
+msgid "Control '%s' has no parent form or frame"
+msgstr "控件 '%s' 没有父窗体或框架"
+
+#: lclstrconsts.rscontrolisnotaparent
+#, object-pascal-format
+msgid "'%s' is not a parent of '%s'"
+msgstr "'%s' 不是 '%s' 的父级"
 
 #: lclstrconsts.rscreamcolorcaption
 msgid "Cream"
-msgstr "奶油"
-
-#: lclstrconsts.rscreatinggdbcatchableerror
-msgid "Creating gdb catchable error:"
-msgstr "创建 GDB 可以捕捉的错误"
+msgstr "奶油色"
 
 #: lclstrconsts.rscursor
-msgid "Cursor"
-msgstr "光标"
+msgid "Cursor Files"
+msgstr "光标文件"
 
 #: lclstrconsts.rscustomcolorcaption
 msgid "Custom ..."
-msgstr "自定义..."
+msgstr "自定义 ..."
+
+#: lclstrconsts.rsdatetoolarge
+#, object-pascal-format
+msgid "Date cannot be past %s"
+msgstr "日期不能早于 %s"
+
+#: lclstrconsts.rsdatetoosmall
+#, object-pascal-format
+msgid "Date cannot be before %s"
+msgstr "日期不能早于 %s"
 
 #: lclstrconsts.rsdefaultcolorcaption
 msgid "Default"
@@ -400,15 +250,22 @@ msgstr "方向"
 msgid "&Directory"
 msgstr "目录(&D)"
 
-#: lclstrconsts.rsdocking
-msgid "Docking"
-msgstr "停靠"
+#: lclstrconsts.rsdocopy
+msgctxt "lclstrconsts.rsdocopy"
+msgid "Copy"
+msgstr "复制"
+
+#: lclstrconsts.rsdopaste
+msgctxt "lclstrconsts.rsdopaste"
+msgid "Paste"
+msgstr "粘贴"
 
 #: lclstrconsts.rsduplicateiconformat
 msgid "Duplicate icon format."
-msgstr "同样的图标格式."
+msgstr "重复图标格式。"
 
 #: lclstrconsts.rseditrecordhint
+msgctxt "lclstrconsts.rseditrecordhint"
 msgid "Edit"
 msgstr "编辑"
 
@@ -422,24 +279,18 @@ msgid "Error"
 msgstr "错误"
 
 #: lclstrconsts.rserrorcreatingdevicecontext
+#, object-pascal-format
 msgid "Error creating device context for %s.%s"
-msgstr "为 %s.%s 创建设备上下文时出错"
-
-#: lclstrconsts.rserrorinlcl
-msgid "ERROR in LCL: "
-msgstr "LCL 中的错误："
+msgstr "创建 %s 的设备上下文时出错。%s"
 
 #: lclstrconsts.rserroroccurredinataddressframe
+#, object-pascal-format
 msgid "Error occurred in %s at %sAddress %s%s Frame %s"
-msgstr "在 %s %s地址 %s%s 框架 %s"
-
-#: lclstrconsts.rserrorreadingproperty
-msgid "Error reading %s%s%s: %s"
-msgstr "读取 %s%s%s 错误: %s"
+msgstr "错误发生在 %s 在 %s地址 %s%s 帧 %s"
 
 #: lclstrconsts.rserrorwhilesavingbitmap
 msgid "Error while saving bitmap."
-msgstr "保存位图时出错。"
+msgstr "保存位图时错误."
 
 #: lclstrconsts.rsexception
 msgid "Exception"
@@ -450,60 +301,71 @@ msgid "Directory must exist"
 msgstr "目录必须存在"
 
 #: lclstrconsts.rsfddirectorynotexist
+#, object-pascal-format
 msgid "The directory \"%s\" does not exist."
-msgstr "目录 \"%s\" 不存在."
+msgstr "目录\"%s\"不存在."
 
 #: lclstrconsts.rsfdfilealreadyexists
+#, object-pascal-format
 msgid "The file \"%s\" already exists. Overwrite ?"
-msgstr "文件 \"%s\" 已经存在.%s替换吗?"
+msgstr "文件\"%s\"已经存在.覆盖?"
 
 #: lclstrconsts.rsfdfilemustexist
 msgid "File must exist"
 msgstr "文件必须存在"
 
 #: lclstrconsts.rsfdfilenotexist
+#, object-pascal-format
 msgid "The file \"%s\" does not exist."
-msgstr "文件 \"%s\" 不存在."
+msgstr "文件\"%s\"不存在."
 
 #: lclstrconsts.rsfdfilereadonly
+#, object-pascal-format
 msgid "The file \"%s\" is not writable."
-msgstr "文件 \"%s\" 为只读."
+msgstr "文件\"%s\"不可写."
 
 #: lclstrconsts.rsfdfilereadonlytitle
 msgid "File is not writable"
-msgstr "文件为只读"
+msgstr "文件不可写"
 
 #: lclstrconsts.rsfdfilesaveas
 msgid "Save file as"
-msgstr "另存为"
+msgstr "Save file as"
 
 #: lclstrconsts.rsfdopenfile
 msgid "Open existing file"
-msgstr "打开文件"
+msgstr "Open existing file"
 
 #: lclstrconsts.rsfdoverwritefile
 msgid "Overwrite file ?"
-msgstr "覆盖文件？"
+msgstr "覆盖文件?"
 
 #: lclstrconsts.rsfdpathmustexist
 msgid "Path must exist"
-msgstr "路径不存在"
+msgstr "路径必须存在"
 
 #: lclstrconsts.rsfdpathnoexist
+#, object-pascal-format
 msgid "The path \"%s\" does not exist."
-msgstr "路径 \"%s\" 不存在."
+msgstr "路径\"%s\"不存在."
 
 #: lclstrconsts.rsfdselectdirectory
 msgid "Select Directory"
-msgstr "选择目录"
+msgstr "Select Directory"
 
 #: lclstrconsts.rsfileinfofilenotfound
+#, object-pascal-format
 msgid "(file not found: \"%s\")"
-msgstr "(未找到文件: \"%s\")"
+msgstr "(文件未找到:\"%s\")"
 
 #: lclstrconsts.rsfileinformation
 msgid "File information"
 msgstr "文件信息"
+
+#: lclstrconsts.rsfilter
+msgctxt "lclstrconsts.rsfilter"
+msgid "(filter)"
+msgstr "(过滤器)"
 
 #: lclstrconsts.rsfind
 msgid "Find"
@@ -518,20 +380,26 @@ msgid "First"
 msgstr "第一个"
 
 #: lclstrconsts.rsfixedcolstoobig
-msgid "FixedCols can't be >= ColCount"
-msgstr "FixedCols 不能 >= ColCount"
+msgid "FixedCols can't be > ColCount"
+msgstr "FixedCols 不能大于 ColCount"
 
 #: lclstrconsts.rsfixedrowstoobig
-msgid "FixedRows can't be >= RowCount"
-msgstr "FixedRows 不能 >= RowCount"
+msgid "FixedRows can't be > RowCount"
+msgstr "FixedRows 不能大于 RowCount"
 
 #: lclstrconsts.rsformcolorcaption
 msgid "Form"
 msgstr "窗体"
 
+#: lclstrconsts.rsformresourcesnotfoundforresourcelessformscreatenew
+#, object-pascal-format
+msgid "Form resource %s not found. For resourceless forms CreateNew constructor must be used. See the global variable RequireDerivedFormResource."
+msgstr "未找到表单资源 %s。对于无资源表单必须使用 CreateNew 构造函数。请参阅全局变量 RequireDerivedFormResource。"
+
 #: lclstrconsts.rsformstreamingerror
+#, object-pascal-format
 msgid "Form streaming \"%s\" error: %s"
-msgstr "窗体流 \"%s\" 错误: %s"
+msgstr "窗体流 \"%s\" 错误：%s"
 
 #: lclstrconsts.rsforward
 msgid "Forward"
@@ -539,31 +407,31 @@ msgstr "向前"
 
 #: lclstrconsts.rsfuchsiacolorcaption
 msgid "Fuchsia"
-msgstr "紫红"
+msgstr "紫红色"
 
 #: lclstrconsts.rsgdkoptiondebug
-msgid "--gdk-debug flags     Turn on specific GDK trace/debug messages."
-msgstr "--gdk-debug flags     打开 GDK 跟踪/调试信息."
+msgid "Turn on specific GDK trace/debug messages."
+msgstr "打开GDK 跟踪/调试信息。"
 
 #: lclstrconsts.rsgdkoptionnodebug
-msgid "--gdk-no-debug flags  Turn off specific GDK trace/debug messages."
-msgstr "--gdk-no-debug flags  关闭 GDK 跟踪/调试信息."
+msgid "Turn off specific GDK trace/debug messages."
+msgstr "关闭GDK跟踪/调试信息."
 
 #: lclstrconsts.rsgif
-msgid "Graphics Interchange Format"
+msgid "Graphics Interchange Format Files"
 msgstr "图形交换格式"
 
 #: lclstrconsts.rsgoptionfatalwarnings
-msgid "--g-fatal-warnings    Warnings and errors generated by Gtk+/GDK will halt the application."
-msgstr "--g-fatal-warnings   使 Gtk+/GDK 产生的警告和错误终止应用程序。"
+msgid "Warnings and errors generated by Gtk+/GDK will halt the application."
+msgstr "由Gtk+/GDK 产生的警告和错误终止应用程序。"
 
 #: lclstrconsts.rsgradientactivecaptioncolorcaption
 msgid "Gradient Active Caption"
-msgstr "活动标题颜色渐变"
+msgstr "渐变活动标题"
 
 #: lclstrconsts.rsgradientinactivecaptioncolorcaption
 msgid "Gradient Inactive Caption"
-msgstr "非活动标题颜色渐变"
+msgstr "渐变非活动标题"
 
 #: lclstrconsts.rsgraphic
 msgid "Graphic"
@@ -571,7 +439,7 @@ msgstr "图形"
 
 #: lclstrconsts.rsgraycolorcaption
 msgid "Gray"
-msgstr "灰"
+msgstr "灰色"
 
 #: lclstrconsts.rsgraytextcolorcaption
 msgid "Gray Text"
@@ -579,19 +447,27 @@ msgstr "灰色文本"
 
 #: lclstrconsts.rsgreencolorcaption
 msgid "Green"
-msgstr "绿"
+msgstr "绿色"
 
-#: lclstrconsts.rsgridfiledoesnotexists
-msgid "Grid file doesn't exists"
+#: lclstrconsts.rsgridfiledoesnotexist
+msgid "Grid file doesn't exist"
 msgstr "网格文件不存在"
+
+#: lclstrconsts.rsgridhasnocols
+msgid "Cannot insert rows into a grid when it has no columns"
+msgstr "无法在没有列 的网格中插入行"
+
+#: lclstrconsts.rsgridhasnorows
+msgid "Cannot insert columns into a grid when it has no rows"
+msgstr "无法在网格没有行时插入列"
 
 #: lclstrconsts.rsgridindexoutofrange
 msgid "Grid index out of range."
-msgstr "网格索引越界。"
+msgstr "网格索引越界."
 
 #: lclstrconsts.rsgroupindexcannotbelessthanprevious
 msgid "GroupIndex cannot be less than a previous menu item's GroupIndex"
-msgstr "GroupIndex 不能比之前的菜单项目的 GroupIndex 少"
+msgstr "GroupIndex 不能小于前一个菜单项的 GroupIndex"
 
 #: lclstrconsts.rsgtkfilter
 msgid "Filter:"
@@ -602,98 +478,123 @@ msgid "History:"
 msgstr "历史:"
 
 #: lclstrconsts.rsgtkoptionclass
-msgid "--class classname     Following Xt conventions, the class of a program is the program name with the initial character capitalized. For example, the classname for gimp is \"Gimp\". If --class is specified, the class of the program will be set to \"classname\"."
-msgstr "--class classname     按照 Xt 转换规则， 一个程序的类别是第一个字母大写的程序名称。比如，gimp 的类别是 \"Gimp\"。如果指定了 --class，程序的类别会被设为 \"classname\"。"
+msgid "Following Xt conventions, the class of a program is the program name with the initial character capitalized. For example, the classname for gimp is \"Gimp\". If --class is specified, the class of the program will be set to \"classname\"."
+msgstr "遵循 Xt 约定，程序的类是程序名称并将首字符大写。例如，gimp 的类名称是 \"Gimp\"。如果指定了 --class，程序的类将被设置为 \"classname\"。"
 
 #: lclstrconsts.rsgtkoptiondebug
-msgid "--gtk-debug flags     Turn on specific Gtk+ trace/debug messages."
-msgstr "--gtk-debug flags     打开 Gtk+ 跟踪/调试信息."
+msgid "Turn on specific Gtk+ trace/debug messages."
+msgstr "打开Gtk+跟踪/调试信息."
 
 #: lclstrconsts.rsgtkoptiondisplay
-msgid "--display h:s:d       Connect to the specified X server, where \"h\" is the hostname, \"s\" is the server number (usually 0), and \"d\" is the display number (typically omitted). If --display is not specified, the DISPLAY environment variable is used."
-msgstr "--display h:s:d       连接到指定的 X 服务器，其中 \"h\"是主机名，\"s\"是服务器编号(通常是0)，\"d\" 是显示编号(一般省略)。如果没有指定 --display ，将会使用 DISPLAY 环境变量。"
+msgid "Connect to the specified X server, where \"h\" is the hostname, \"s\" is the server number (usually 0), and \"d\" is the display number (typically omitted). If --display is not specified, the DISPLAY environment variable is used."
+msgstr "连接到指定的 X 服务器，其中 \"h\" 是主机名，\"s\" 是服务器编号（通常是 0），\"d\" 是显示编号（通常省略）。如果未指定 --display，则使用 DISPLAY 环境变量。"
 
 #: lclstrconsts.rsgtkoptionmodule
-msgid "--gtk-module module   Load the specified module at startup."
-msgstr "--gtk-module module   启动时载入指定模块"
+msgid "Load the specified module at startup."
+msgstr "启动时加载指定模块."
 
 #: lclstrconsts.rsgtkoptionname
-msgid "--name programe       Set program name to \"progname\". If not specified, program name will be set to ParamStrUTF8(0)."
-msgstr "--name programe       将程序名称设置为\"progname\"。如果未指定，程序名称将设置为 ParamStrUTF8（0）。"
+msgid "Set program name to \"progname\". If not specified, program name will be set to ParamStrUTF8(0)."
+msgstr "将程序名称设置为 \"progname\"。如果未指定，程序名称将被设置为 ParamStrUTF8(0)。"
 
 #: lclstrconsts.rsgtkoptionnodebug
-msgid "--gtk-no-debug flags  Turn off specific Gtk+ trace/debug messages."
-msgstr "--gtk-no-debug flags  关闭 Gtk+ 跟踪/调试信息."
+msgid "Turn off specific Gtk+ trace/debug messages."
+msgstr "关闭Gtk+跟踪/调试信息."
 
 #: lclstrconsts.rsgtkoptionnotransient
-msgid "--lcl-no-transient    Do not set transient order for modal forms"
-msgstr "--lcl-no-transient    不要为形式上的窗体设定临时顺序"
+msgid "Do not set transient order for modal forms."
+msgstr "不要为模式窗体设置临时顺序。"
 
 #: lclstrconsts.rsgtkoptionnoxshm
-msgid "--no-xshm             Disable use of the X Shared Memory Extension."
-msgstr "--no-xshm             禁止使用 X 共享内存扩展。"
+msgid "Disable use of the X Shared Memory Extension."
+msgstr "禁止使用 X共享内存扩展。"
 
 #: lclstrconsts.rsgtkoptionsync
-msgid "--sync                Call XSynchronize (display, True) after the Xserver connection has been established. This makes debugging X protocol errors easier, because X request buffering will be disabled and X errors will be received immediately after the protocol request that generated the error has been processed by the X server."
-msgstr "--sync                建立 Xserver 连接后调用 X同步（display, True）。因为 X 请求缓冲将被禁用，X 错误将在 X 服务器处理生成错误的协议请求后立即收到，更容易调试 X 协议错误。"
+msgid "Call XSynchronize (display, True) after the Xserver connection has been established. This makes debugging X protocol errors easier, because X request buffering will be disabled and X errors will be received immediately after the protocol request that generated the error has been processed by the X server."
+msgstr "在与 Xserver 建立连接后调用 XSynchronize (display, True)。这会使调试 X 协议错误变得更加容易，因为 X 请求缓冲将被禁用，X 错误将在生成错误的协议请求被 X 服务器处理后立即收到。"
+
+#: lclstrconsts.rshelp
+msgctxt "lclstrconsts.rshelp"
+msgid "Help"
+msgstr "帮助"
 
 #: lclstrconsts.rshelpalreadyregistered
+#, object-pascal-format
 msgid "%s: Already registered"
-msgstr "%s: 已经注册"
+msgstr "%s:已经注册"
 
 #: lclstrconsts.rshelpcontextnotfound
-msgid "Help Context not found"
-msgstr "未找到帮助内容"
+msgid "A help database was found for this topic, but this topic was not found"
+msgstr "已找到与此主题相关的帮助数据库，但未找到此主题"
 
 #: lclstrconsts.rshelpdatabasenotfound
-msgid "Help Database not found"
-msgstr "未找到帮助数据库"
+msgid "There is no help database installed for this topic"
+msgstr "没有为该主题安装帮助数据库"
 
 #: lclstrconsts.rshelperror
 msgid "Help Error"
 msgstr "帮助错误"
 
 #: lclstrconsts.rshelphelpcontextnotfound
+#, object-pascal-format
 msgid "Help context %s not found."
-msgstr "未找到帮助上下文 %s."
+msgstr "帮助上下文%s未找到."
 
 #: lclstrconsts.rshelphelpcontextnotfoundindatabase
-msgid "Help context %s not found in Database %s%s%s."
-msgstr "没有找到 %s 的帮助内容在数据库 %s%s%s 中."
+#, object-pascal-format
+msgid "Help context %s not found in Database \"%s\"."
+msgstr "帮助上下文 %s 在数据库 \"%s\" 中未找到。"
 
 #: lclstrconsts.rshelphelpdatabasedidnotfoundaviewerforahelppageoftype
-msgid "Help Database %s%s%s did not found a viewer for a help page of type %s"
-msgstr "帮助数据库 %s%s%s 未找到浏览器可以阅读帮助页 %s 的类型"
+#, object-pascal-format
+msgid "Help Database \"%s\" did not find a viewer for a help page of type %s"
+msgstr "帮助数据库 \"%s\" 没有找到类型为 %s 的帮助页面的查看器"
 
 #: lclstrconsts.rshelphelpdatabasenotfound
-msgid "Help Database %s%s%s not found"
-msgstr "未找到帮助数据库 %s%s%s"
+#, object-pascal-format
+msgid "Help Database \"%s\" not found"
+msgstr "未找到帮助数据库 \"%s\""
+
+#: lclstrconsts.rshelphelpfordirectivenotfound
+#, object-pascal-format
+msgid "Help for directive \"%s\" not found."
+msgstr "未找到指令 \"%s\" 的帮助。"
+
+#: lclstrconsts.rshelphelpfordirectivenotfoundindatabase
+#, object-pascal-format
+msgid "Help for directive \"%s\" not found in Database \"%s\"."
+msgstr "未在数据库 \"%s\" 中找到指令 \"%s\" 的帮助。"
 
 #: lclstrconsts.rshelphelpkeywordnotfound
-msgid "Help keyword %s%s%s not found."
-msgstr "关键字 %s%s%s 未找到帮助."
+#, object-pascal-format
+msgid "Help keyword \"%s\" not found."
+msgstr "帮助关键字 \"%s\" 未找到。"
 
 #: lclstrconsts.rshelphelpkeywordnotfoundindatabase
-msgid "Help keyword %s%s%s not found in Database %s%s%s."
-msgstr "关键字 %s 的帮助在数据库 %s%s%s 中没有找到."
+#, object-pascal-format
+msgid "Help keyword \"%s\" not found in Database \"%s\"."
+msgstr "帮助关键字\"%s\"未找到在数据库\"%s\"."
 
 #: lclstrconsts.rshelphelpnodehasnohelpdatabase
-msgid "Help node %s%s%s has no Help Database"
-msgstr "帮助节点 %s%s%s 没有帮助数据库"
+#, object-pascal-format
+msgid "Help node \"%s\" has no Help Database"
+msgstr "帮助节点 \"%s\" 没有帮助数据库"
 
 #: lclstrconsts.rshelpnohelpfoundforsource
+#, object-pascal-format, fuzzy, badformat
 msgid "No help found for line %d, column %d of %s."
 msgstr "没有找到 %s 的行 %d, 列 %d 的 %s 的相关帮助."
 
 #: lclstrconsts.rshelpnohelpnodesavailable
-msgid "No help nodes available"
-msgstr "没有有效的帮助节点"
+msgid "No help entries available for this topic"
+msgstr "没有可用的帮助条目此主题"
 
 #: lclstrconsts.rshelpnotfound
-msgid "Help not found"
-msgstr "未找到帮助"
+msgid "No help found for this topic"
+msgstr "没有帮助找到对于这个主题(topic)"
 
 #: lclstrconsts.rshelpnotregistered
+#, object-pascal-format
 msgid "%s: Not registered"
 msgstr "%s: 没有注册"
 
@@ -702,16 +603,21 @@ msgid "Help Selector Error"
 msgstr "帮助选择器错误"
 
 #: lclstrconsts.rshelpthereisnoviewerforhelptype
-msgid "There is no viewer for help type %s%s%s"
-msgstr "帮助类型 %s%s%s 没有查看器"
+#, object-pascal-format
+msgid "There is no viewer for help type \"%s\""
+msgstr "没有用于帮助类型 \"%s\" 的查看器"
 
 #: lclstrconsts.rshelpviewererror
 msgid "Help Viewer Error"
 msgstr "帮助查看器错误"
 
 #: lclstrconsts.rshelpviewernotfound
-msgid "Help Viewer not found"
-msgstr "未找到帮助查看器"
+msgid "No viewer was found for this type of help content"
+msgstr "未找到此类帮助内容的查看器"
+
+#: lclstrconsts.rshidedetails
+msgid "Hide details"
+msgstr "隐藏详情"
 
 #: lclstrconsts.rshighlightcolorcaption
 msgid "Highlight"
@@ -723,15 +629,15 @@ msgstr "高亮文本"
 
 #: lclstrconsts.rshotlightcolorcaption
 msgid "Hot Light"
-msgstr "高光"
+msgstr "热光"
 
 #: lclstrconsts.rsicns
-msgid "Mac OS X Icon"
-msgstr "OSX 图标资源"
+msgid "macOS Icon Files"
+msgstr "macOS 图标文件"
 
 #: lclstrconsts.rsicon
-msgid "Icon"
-msgstr "图标"
+msgid "Icon Files"
+msgstr "图标文件"
 
 #: lclstrconsts.rsiconimageempty
 msgid "Icon image cannot be empty"
@@ -747,7 +653,7 @@ msgstr "不能改变图标图像的格式"
 
 #: lclstrconsts.rsiconimagesize
 msgid "Icon image must have the same size"
-msgstr "图标图像必须有同样的大小"
+msgstr "图标图像必须有相同的大小"
 
 #: lclstrconsts.rsiconimagesizechange
 msgid "Cannot change size of icon image"
@@ -755,7 +661,7 @@ msgstr "不能改变图标图像的大小"
 
 #: lclstrconsts.rsiconnocurrent
 msgid "Icon has no current image"
-msgstr "图标有不正确的图像"
+msgstr "图标没有当前的图像"
 
 #: lclstrconsts.rsinactivebordercolorcaption
 msgid "Inactive Border"
@@ -772,20 +678,27 @@ msgid "Inactive Caption"
 msgstr "非活动标题"
 
 #: lclstrconsts.rsindexoutofbounds
+#, object-pascal-format
 msgid "%s Index %d out of bounds 0 .. %d"
-msgstr "%s 索引 %d 超出范围 0 .. %d"
+msgstr "%s索引%d超出范围0..%d"
+
+#: lclstrconsts.rsindexoutofboundsminusone
+#, object-pascal-format
+msgid "%s Index %d out of bounds -1 .. %d"
+msgstr "%s 索引 %d 超出范围 -1 .. %d"
 
 #: lclstrconsts.rsindexoutofrange
+#, object-pascal-format
 msgid "Index Out of range Cell[Col=%d Row=%d]"
 msgstr "单元格索引超过范围[列=%d 行=%d]"
 
 #: lclstrconsts.rsinfobkcolorcaption
 msgid "Info Background"
-msgstr "info底色"
+msgstr "信息背景色"
 
 #: lclstrconsts.rsinfotextcolorcaption
 msgid "Info Text"
-msgstr "info文本"
+msgstr "信息文本色"
 
 #: lclstrconsts.rsinsertrecordhint
 msgctxt "lclstrconsts.rsinsertrecordhint"
@@ -793,16 +706,18 @@ msgid "Insert"
 msgstr "插入"
 
 #: lclstrconsts.rsinvaliddate
+#, object-pascal-format
 msgid "Invalid Date : %s"
 msgstr "无效日期: %s"
 
 #: lclstrconsts.rsinvaliddaterangehint
+#, object-pascal-format
 msgid "Invalid Date: %s. Must be between %s and %s"
-msgstr "无效日期: %s。 必须在 %s 和 %s 之间"
+msgstr "无效日期:%s.必须在%s和%s之间"
 
 #: lclstrconsts.rsinvalidformobjectstream
 msgid "invalid Form object stream"
-msgstr "无效窗体流对象"
+msgstr "无效窗体对象流"
 
 #: lclstrconsts.rsinvalidpropertyvalue
 msgid "Invalid property value"
@@ -813,36 +728,117 @@ msgid "Invalid stream format"
 msgstr "无效流格式"
 
 #: lclstrconsts.rsisalreadyassociatedwith
+#, object-pascal-format
 msgid "%s is already associated with %s"
-msgstr "%s 已经与 %s 相关联"
+msgstr "%s已经与%s相关联"
 
 #: lclstrconsts.rsjpeg
-msgid "Joint Picture Expert Group"
-msgstr "联合图片专家组"
+msgid "JPEG Files"
+msgstr "JPEG 文件"
 
 #: lclstrconsts.rslastrecordhint
 msgid "Last"
-msgstr "最后"
+msgstr "最后(Last)"
 
 #: lclstrconsts.rslimecolorcaption
 msgid "Lime"
-msgstr "橙"
+msgstr "青柠色"
 
 #: lclstrconsts.rslistindexexceedsbounds
+#, object-pascal-format
 msgid "List index exceeds bounds (%d)"
-msgstr "list 索引超过限制 (%d)"
+msgstr "列表索引超过限制 (%d)"
 
-#: lclstrconsts.rslistmustbeempty
-msgid "List must be empty"
-msgstr "列表必须为空"
+#: lclstrconsts.rsmacoscolordialogmbpick
+msgid "Pick"
+msgstr "采集"
+
+#: lclstrconsts.rsmacoseditmenu
+msgctxt "lclstrconsts.rsmacoseditmenu"
+msgid "Edit"
+msgstr "编辑"
+
+#: lclstrconsts.rsmacoseditmenucopy
+msgctxt "lclstrconsts.rsmacoseditmenucopy"
+msgid "Copy"
+msgstr "复制"
+
+#: lclstrconsts.rsmacoseditmenucut
+msgid "Cut"
+msgstr "剪切"
+
+#: lclstrconsts.rsmacoseditmenupaste
+msgctxt "lclstrconsts.rsmacoseditmenupaste"
+msgid "Paste"
+msgstr "粘贴"
+
+#: lclstrconsts.rsmacoseditmenuredo
+msgid "Redo"
+msgstr "重做"
+
+#: lclstrconsts.rsmacoseditmenuselectall
+msgid "Select All"
+msgstr "全选"
+
+#: lclstrconsts.rsmacoseditmenuundo
+msgid "Undo"
+msgstr "撤销"
+
+#: lclstrconsts.rsmacosfiledialogpackageswitchtips
+msgid "Treat File Packages (such as *.app files) as Directories to access their internal files"
+msgstr "将文件包（例如*.app文件）视为目录，允许访问文件包的内部文件"
+
+#: lclstrconsts.rsmacosfiledialogpackageswitchtitle
+msgid "Show File Package Contents"
+msgstr "显示包内容"
+
+#: lclstrconsts.rsmacosfileformat
+msgid "File Format:"
+msgstr "文件格式："
+
+#: lclstrconsts.rsmacosfontdialogmbselect
+msgid "Select"
+msgstr "选择"
+
+#: lclstrconsts.rsmacosmenuabout
+#, object-pascal-format
+msgid "About %s"
+msgstr "关于 %s"
+
+#: lclstrconsts.rsmacosmenuhide
+#, object-pascal-format
+msgid "Hide %s"
+msgstr "隐藏 %s"
+
+#: lclstrconsts.rsmacosmenuhideothers
+msgid "Hide Others"
+msgstr "隐藏其他"
+
+#: lclstrconsts.rsmacosmenupreferences
+msgid "Preferences..."
+msgstr "偏好设置..."
+
+#: lclstrconsts.rsmacosmenuquit
+#, object-pascal-format
+msgid "Quit %s"
+msgstr "退出 %s"
+
+#: lclstrconsts.rsmacosmenuservices
+msgid "Services"
+msgstr "服务"
+
+#: lclstrconsts.rsmacosmenushowall
+msgid "Show All"
+msgstr "全部显示"
 
 #: lclstrconsts.rsmarooncolorcaption
 msgid "Maroon"
-msgstr "栗"
+msgstr "褐红色"
 
+# 此处翻译为取消更合适，中止在这里表意不正确
 #: lclstrconsts.rsmbabort
 msgid "Abort"
-msgstr "中止"
+msgstr "放弃"
 
 #: lclstrconsts.rsmball
 msgid "&All"
@@ -903,11 +899,11 @@ msgstr "全部选是(&A)"
 
 #: lclstrconsts.rsmedgraycolorcaption
 msgid "Medium Gray"
-msgstr "中灰"
+msgstr "中灰色"
 
 #: lclstrconsts.rsmenubarcolorcaption
 msgid "Menu Bar"
-msgstr "菜单条"
+msgstr "菜单栏"
 
 #: lclstrconsts.rsmenucolorcaption
 msgctxt "lclstrconsts.rsmenucolorcaption"
@@ -924,11 +920,11 @@ msgstr "菜单文本"
 
 #: lclstrconsts.rsmodified
 msgid "  modified "
-msgstr " 已更改"
+msgstr "  已修改 "
 
 #: lclstrconsts.rsmoneygreencolorcaption
 msgid "Money Green"
-msgstr "钱青"
+msgstr "钱绿色"
 
 #: lclstrconsts.rsmtauthentication
 msgid "Authentication"
@@ -957,7 +953,7 @@ msgstr "警告"
 
 #: lclstrconsts.rsnavycolorcaption
 msgid "Navy"
-msgstr "深蓝"
+msgstr "深蓝色"
 
 #: lclstrconsts.rsnextrecordhint
 msgctxt "lclstrconsts.rsnextrecordhint"
@@ -974,160 +970,162 @@ msgstr "不是有效的网格文件"
 
 #: lclstrconsts.rsnowidgetset
 msgid "No widgetset object. Please check if the unit \"interfaces\" was added to the programs uses clause."
-msgstr "没有窗口部件集合对象，请检查单元 \"interfaces\" 是否已添加到程序的uses语句中。"
+msgstr "没有 widgetset 对象。请检查 \"interfaces\" 单元是否已添加到程序的 uses 子句中。"
 
 #: lclstrconsts.rsolivecolorcaption
 msgid "Olive"
-msgstr "橄榄"
+msgstr "橄榄绿色"
 
 #: lclstrconsts.rspickdate
 msgid "Select a date"
-msgstr "选择日期"
+msgstr "选择一个日期"
 
 #: lclstrconsts.rspixmap
-msgid "Pixmap"
-msgstr "位图"
-
-#: lclstrconsts.rsportablebitmap
-msgid "Portable BitMap"
-msgstr "便携黑白位图"
-
-#: lclstrconsts.rsportablegraymap
-msgid "Portable GrayMap"
-msgstr "便携灰度位图"
+msgid "Pixmap Files"
+msgstr "像素图文件"
 
 #: lclstrconsts.rsportablenetworkgraphic
-msgid "Portable Network Graphic"
-msgstr "便携网络图片(PNG)"
+msgid "PNG Files"
+msgstr "PNG 文件"
 
 #: lclstrconsts.rsportablepixmap
-msgid "Portable PixMap"
-msgstr "便携位图"
+msgid "Portable Pixmap Files"
+msgstr "便携式像素图文件"
 
 #: lclstrconsts.rspostrecordhint
 msgid "Post"
 msgstr "提交"
 
-#: lclstrconsts.rspressoktoignoreandriskdatacorruptionpresscanceltok
-msgid "%s%sPress OK to ignore and risk data corruption.%sPress Cancel to kill the program."
-msgstr "%s%s确定忽略但数据有遗失的风险。%s取消则终止程序."
+#: lclstrconsts.rspressoktoignoreandriskdatacorruptionpressaborttok
+#, object-pascal-format
+msgid "%s%sPress OK to ignore and risk data corruption.%sPress Abort to kill the program."
+msgstr "%s%s按确定以忽略并风险数据损坏。%s按中止以终止程序。"
 
 #: lclstrconsts.rspriorrecordhint
 msgctxt "lclstrconsts.rspriorrecordhint"
 msgid "Prior"
 msgstr "优先"
 
+#: lclstrconsts.rspromptonreplace
+msgid "Prompt on replace"
+msgstr "替换时提示"
+
 #: lclstrconsts.rspropertydoesnotexist
+#, object-pascal-format
 msgid "Property %s does not exist"
-msgstr "属性 %s 不存在"
+msgstr "属性%s不存在"
 
 #: lclstrconsts.rspurplecolorcaption
 msgid "Purple"
-msgstr "紫"
+msgstr "紫色"
+
+#: lclstrconsts.rsqtoptiondisableaccurateframe
+msgid "Disables fully accurate window frame under X11. This feature is implemented for Qt, Qt5 and Gtk2 interfaces and used mostly by GetWindowRect()."
+msgstr "禁用 X11 下的完全精确的窗口框架。此功能针对 Qt Qt5 和 Gtk2 接口实现，并主要用于 GetWindowRect()。"
 
 #: lclstrconsts.rsqtoptiondograb
-msgid "-dograb (only under X11), running under a debugger can cause an implicit -nograb, use -dograb to override. Need QT_DEBUG."
-msgstr "-dograb（仅在 X11 下），在调试器下运行可能会导致隐式 -nograb，使用 -dograb 重写。需要QT_DEBUG."
+msgid "Running under a debugger can cause an implicit -nograb, use -dograb to override. Works only under X11, needs QT_DEBUG."
+msgstr "在调试器下运行可能会导致隐式的 -nograb 使用 -dograb 进行覆盖。仅在 X11 下有效，需要 QT_DEBUG。"
 
 #: lclstrconsts.rsqtoptiongraphicsstyle
-msgid "-graphicssystem param, sets the backend to be used for on-screen widgets and QPixmaps. Available options are native, raster and opengl. OpenGL is still unstable."
-msgstr "-graphicssystem 参数，设置后端用于屏幕小部件和 QPixmaps。可用选项为本机、栅格和OpenGL。OpenGL 仍然不稳定。"
+msgid "Sets the backend to be used for on-screen widgets and QPixmaps. Available options are native, raster and opengl. OpenGL is still unstable."
+msgstr "设置用于屏幕小部件和 QPixmaps 的后端。可用选项有 native raster 和 opengl。OpenGL 仍然不稳定。"
 
 #: lclstrconsts.rsqtoptionnograb
-msgid "-nograb, tells Qt that it must never grab the mouse or the keyboard. Need QT_DEBUG."
-msgstr "-nograb，告知 Qt 不获取鼠标或键盘。需要QT_DEBUG"
+msgid "Tells Qt that it must never grab the mouse or the keyboard. Needs QT_DEBUG."
+msgstr "告诉 Qt 从不捕获鼠标或键盘。需要 QT_DEBUG。"
 
 #: lclstrconsts.rsqtoptionreverse
-msgid "-reverse, sets the application's layout direction to Qt::RightToLeft."
-msgstr "-reverse，将应用程序的布局方向设置为 Qt::RightToLeft。"
+msgid "Sets the application's layout direction to Qt::RightToLeft."
+msgstr "将应用程序的布局方向设置为 Qt :: RightToLeft。"
 
 #: lclstrconsts.rsqtoptionsession
-msgid "-session session, restores the application from an earlier session."
-msgstr "-session 会话，从较早的会话还原应用程序。"
+msgid "Restores the application from an earlier session."
+msgstr "从先前的会话中恢复应用程序。"
 
 #: lclstrconsts.rsqtoptionstyle
-msgid "-style style or -style=style, sets the application GUI style. Possible values are motif, windows, and platinum. If you compiled Qt with additional styles or have additional styles as plugins these will be available to the -style  command line option. NOTE: Not all styles are available on all platforms. If style param does not exist Qt will start an application with default common style (windows)."
-msgstr "-style style 或 -style=style, 设置应用程序 GUI 样式。可能的值是图案、窗口和铂金。如果您编译了具有其他样式的 Qt 或具有其他样式作为插件，这些样式将可用于 -style 命令行选项。注： 并非所有样式在所有平台上都可用。如果样式参数不存在，Qt 将启动具有默认公共样式（窗口）的应用程序。"
+msgid "Sets the application GUI style. Possible values are motif, windows, and platinum. If you compiled Qt with additional styles or have additional styles as plugins these will be available to the -style command line option. NOTE: Not all styles are available on all platforms. If style param does not exist Qt will start an application with default common style (windows)."
+msgstr "设置应用程序的 GUI 样式。可能的值有 motif、windows 和 platinum。如果你用额外的样式编译了 Qt 或者有额外的样式插件，这些将可用于 -style 命令行选项。注意：并非所有样式在所有平台上都可用。如果 style 参数不存在，Qt 将使用默认的通用样式（windows）启动应用程序。"
 
 #: lclstrconsts.rsqtoptionstylesheet
-msgid "-stylesheet stylesheet or -stylesheet=stylesheet, sets the application Style Sheet. The value must be a path to a file that contains the Style Sheet. Note: Relative URLs in the Style Sheet file are relative to the Style Sheet file's path."
-msgstr "-stylesheet stylesheet 或 -stylesheet=stylesheet, 设置应用程序样式表。该值必须包含样式表的文件的路径。注意：样式表文件中的相对 URL 与样式表文件的路径相关。"
+msgid "Sets the application Style Sheet. The value must be a path to a file that contains the Style Sheet. Note: Relative URLs in the Style Sheet file are relative to the Style Sheet file's path."
+msgstr "设置应用程序样式表。值必须是指向包含样式表的文件的路径。注意：样式表文件中的相对 URL 是相对于样式表文件的路径的。"
 
 #: lclstrconsts.rsqtoptionsync
-msgid "-sync (only under X11), switches to synchronous mode for debugging."
-msgstr "-sync（仅在 X11 下），切换到同步模式进行调试。"
+msgid "Switches to synchronous mode for debugging. Works only under X11."
+msgstr "切换到同步模式以进行调试。仅在 X11 下有效。"
 
 #: lclstrconsts.rsqtoptionwidgetcount
-msgid "-widgetcount, prints debug message at the end about number of widgets left undestroyed and maximum number of widgets existed at the same time."
-msgstr "-widgetcount，结束时打印调试消息，包括未销毁的小部件数量和同一时间存在的最大小部件数量。"
+msgid "Prints debug message at the end about number of widgets left undestroyed and maximum number of widgets existed at the same time."
+msgstr "在结束时打印关于未销毁的 widget 数量和同时存在的 widget 最大数量的调试信息。"
 
 #: lclstrconsts.rsqtoptionx11bgcolor
-msgid "-bg or -background color, sets the default background color and an application palette (light and dark shades are calculated)."
-msgstr "-bg 或 -background color，设置默认背景颜色和应用程序调色板（浅色和深色）。"
+msgid "Sets the default background color and an application palette (light and dark shades are calculated)."
+msgstr "设置默认背景色和应用程序调色板（会计算浅色和深色阴影）。"
 
 #: lclstrconsts.rsqtoptionx11btncolor
-msgid "-btn or -button color, sets the default button color."
-msgstr "-btn or -button color, 设置按钮默认颜色."
+msgid "Sets the default button color."
+msgstr "设置默认按钮颜色。"
 
 #: lclstrconsts.rsqtoptionx11cmap
-msgid "-cmap, causes the application to install a private color map on an 8-bit display."
-msgstr "-cmap，使应用程序在 8 位显示器上安装私有颜色映射。"
+msgid "Causes the application to install a private color map on an 8-bit display."
+msgstr "使应用程序在一个 8 位显示上安装一个私有颜色映射表。"
 
 #: lclstrconsts.rsqtoptionx11display
-msgid "-display display, sets the X display (default is $DISPLAY)."
-msgstr "-display display, 设置 X display (默认为 $DISPLAY)."
+msgid "Sets the X display. Default is $DISPLAY."
+msgstr "设置 X 显示。默认是 $DISPLAY。"
 
 #: lclstrconsts.rsqtoptionx11fgcolor
-msgid "-fg or -foreground color, sets the default foreground color."
-msgstr "-fg or -foreground color, 设置默认前景色."
+msgid "Sets the default foreground color."
+msgstr "设置默认前景颜色."
 
 #: lclstrconsts.rsqtoptionx11font
-msgid "-fn or -font font, defines the application font. The font should be specified using an X logical font description."
-msgstr "-fn or -font font, 定义应用程序字体。应使用 X 逻辑字体说明指定字体。"
+msgid "Defines the application font. The font should be specified using an X logical font description."
+msgstr "定义应用程序字体。字体应使用 X 逻辑字体描述来指定。"
 
 #: lclstrconsts.rsqtoptionx11geometry
-msgid "-geometry geometry, sets the client geometry of the first window that is shown."
-msgstr "-geometry geometry, 设置显示的第一个窗口的客户端几何形状。"
+msgid "Sets the client geometry of the first window that is shown."
+msgstr "设置第一个显示窗口的客户端几何形状。"
 
 #: lclstrconsts.rsqtoptionx11im
-msgid "-im, sets the input method server (equivalent to setting the XMODIFIERS environment variable)."
-msgstr "-im, 设置输入方法服务器（相当于设置 XMODIFIERS 环境变量）。"
+msgid "Sets the input method server (equivalent to setting the XMODIFIERS environment variable)."
+msgstr "设置输入法服务器（相当于设置 XMODIFIERS 环境变量）。"
 
 #: lclstrconsts.rsqtoptionx11inputstyle
-msgid "-inputstyle, defines how the input is inserted into the given widget, e.g. onTheSpot makes the input appear directly in the widget, while overTheSpot makes the input appear in a box floating over the widget and is not inserted until the editing is done."
-msgstr "-inputstyle, 定义输入如何插入到给定的小部件中，例如 onTheSpot 使输入直接显示在小部件中，而 overTheSpot 使输入显示在小部件上浮动的框中，直到编辑完成才插入。"
+msgid "Defines how the input is inserted into the given widget, e.g. onTheSpot makes the input appear directly in the widget, while overTheSpot makes the input appear in a box floating over the widget and is not inserted until the editing is done."
+msgstr "定义输入如何插入到给定的控件中，例如 onTheSpot 使输入直接出现在控件中，而 overTheSpot 使输入出现在浮动在控件上方的框中，并且在编辑完成后才会插入。"
 
 #: lclstrconsts.rsqtoptionx11name
-msgid "-name name, sets the application name."
-msgstr "-name name, 设置应用程序名称。"
+msgid "Sets the application name."
+msgstr "设置应用名称。"
 
 #: lclstrconsts.rsqtoptionx11ncols
-msgid "-ncols count, limits the number of colors allocated in the color cube on an 8-bit display, if the application is using the QApplication::ManyColor color specification. If count is 216 then a 6x6x6 color cube is used (i.e. 6 levels of red, 6 of green, and 6 of blue); for other values, a cube approximately proportional to a 2x3x1 cube is used."
-msgstr "-ncols count, 如果应用程序使用 QApplication::ManyColor 颜色规范，则限制在 8 位显示屏上分配的颜色多维数据集中分配的颜色数。如果计数为 216，则使用 6x6x6 颜色立方体（即 6 级红色、6 级绿色和 6 级蓝色）;对于其他值，使用与 2x3x1 多维数据集大致成正比的多维数据集。"
+msgid "Limits the number of colors allocated in the color cube on an 8-bit display, if the application is using the QApplication::ManyColor color specification. If count is 216 then a 6x6x6 color cube is used (i.e. 6 levels of red, 6 of green, and 6 of blue); for other values, a cube approximately proportional to a 2x3x1 cube is used."
+msgstr "在 8 位显示中限制颜色立方体中分配的颜色数量，如果应用程序使用了 QApplication::ManyColor 颜色规格。如果 count 是 216，则使用 6x6x6 的颜色立方体（即 6 级红色，6 级绿色和 6 级蓝色）；对于其他值，将使用大约与 2x3x1 立方体成比例的立方体。"
 
 #: lclstrconsts.rsqtoptionx11title
-msgid "-title title, sets the application title."
-msgstr "-title title, 设置应用程序标题。"
+msgid "Sets the application title."
+msgstr "设置应用标题。"
 
 #: lclstrconsts.rsqtoptionx11visual
-msgid "-visual TrueColor, forces the application to use a TrueColor visual on an 8-bit display."
-msgstr "-visual TrueColor, 强制应用程序在 8 位显示器上使用 TrueColor 视觉对象。"
+msgid "Forces the application to use a TrueColor visual on an 8-bit display."
+msgstr "强制应用程序在 8 位显示上使用 TrueColor 可视效果。"
 
 #: lclstrconsts.rsrasterimageendupdate
 msgid "Endupdate while no update in progress"
-msgstr "未进行更新时结束更新"
+msgstr "结束更新时没有正在进行的更新"
 
 #: lclstrconsts.rsrasterimagesaveinupdate
 msgid "Cannot save image while update in progress"
-msgstr "处理更新时候不能保存图片"
+msgstr "更新时候不能保存图片"
 
 #: lclstrconsts.rsrasterimageupdateall
 msgid "Cannot begin update all when canvas only update in progress"
-msgstr "当画布更新正在进行时，无法开始更新全部"
+msgstr "无法在仅画布更新时开始更新全部"
 
 #: lclstrconsts.rsredcolorcaption
 msgid "Red"
-msgstr "红"
+msgstr "红色"
 
 #: lclstrconsts.rsrefreshrecordshint
 msgid "Refresh"
@@ -1135,16 +1133,17 @@ msgstr "刷新"
 
 #: lclstrconsts.rsreplace
 msgid "Replace"
-msgstr "替换"
+msgstr "Replace"
 
 #: lclstrconsts.rsreplaceall
 msgid "Replace all"
 msgstr "替换所有"
 
 #: lclstrconsts.rsresourcenotfound
+#, object-pascal-format
 msgctxt "lclstrconsts.rsresourcenotfound"
 msgid "Resource %s not found"
-msgstr "未找到资源 %s"
+msgstr "资源%s未找到"
 
 #: lclstrconsts.rsscrollbarcolorcaption
 msgid "ScrollBar"
@@ -1162,41 +1161,72 @@ msgstr "选择颜色"
 msgid "Select a font"
 msgstr "选择字体"
 
+#: lclstrconsts.rsshowdetails
+msgid "Show details"
+msgstr "显示详细信息"
+
 #: lclstrconsts.rssilvercolorcaption
 msgid "Silver"
-msgstr "银"
+msgstr "银白色"
 
 #: lclstrconsts.rssize
 msgid "  size "
-msgstr "大小"
+msgstr "  大小 "
 
 #: lclstrconsts.rsskybluecolorcaption
 msgid "Sky Blue"
-msgstr "天蓝"
+msgstr "天蓝色"
+
+#: lclstrconsts.rstcustomtabcontrolaccessibilitydescription
+msgid "A control with tabs"
+msgstr "带有标签的控件"
 
 #: lclstrconsts.rstealcolorcaption
 msgid "Teal"
-msgstr "青"
+msgstr "蓝绿色"
 
 #: lclstrconsts.rstext
 msgid "Text"
 msgstr "文本"
 
+#: lclstrconsts.rstga
+msgid "TGA Image Files"
+msgstr "TGA 图像文件"
+
+#: lclstrconsts.rsthebuiltinurlisreadonlychangethebaseurlinstead
+msgid "The built-in URL is read only. Change the BaseURL instead."
+msgstr "内置的 URL 是只读的。请改为更改 BaseURL。"
+
 #: lclstrconsts.rstiff
-msgid "Tagged Image File Format"
-msgstr "标签图像文件格式"
+msgid "Tagged Image File Format Files"
+msgstr "标记图像文件格式"
+
+#: lclstrconsts.rstpanelaccessibilitydescription
+msgctxt "lclstrconsts.rstpanelaccessibilitydescription"
+msgid "Panel"
+msgstr "面板"
+
+#: lclstrconsts.rstsplitteraccessibilitydescription
+msgctxt "lclstrconsts.rstsplitteraccessibilitydescription"
+msgid "A grip to control how much size to give two parts of an area"
+msgstr "一个控制两个区域部分大小的握手点"
+
+#: lclstrconsts.rsttreeviewaccessibilitydescription
+msgctxt "lclstrconsts.rsttreeviewaccessibilitydescription"
+msgid "A tree of items"
+msgstr "一个项目(items)树"
 
 #: lclstrconsts.rsunabletoloaddefaultfont
 msgid "Unable to load default font"
-msgstr "无法装载默认字体"
+msgstr "不能加载默认字体"
 
 #: lclstrconsts.rsunknownerrorpleasereportthisbug
 msgid "Unknown Error, please report this bug"
-msgstr "未知错误, 请报告这个错误"
+msgstr "未知错误,请报告这个错误"
 
 #: lclstrconsts.rsunknownpictureextension
 msgid "Unknown picture extension"
-msgstr "未知图形文件后缀"
+msgstr "未知图片文件后缀"
 
 #: lclstrconsts.rsunknownpictureformat
 msgid "Unknown picture format"
@@ -1204,35 +1234,41 @@ msgstr "未知图片格式"
 
 #: lclstrconsts.rsunsupportedbitmapformat
 msgid "Unsupported bitmap format."
-msgstr "未支持的位图格式."
+msgstr "不支持位图格式."
 
 #: lclstrconsts.rsunsupportedclipboardformat
+#, object-pascal-format
 msgid "Unsupported clipboard format: %s"
-msgstr "未支持的剪贴板格式: %s"
+msgstr "不支持剪贴板格式: %s"
 
 #: lclstrconsts.rswarningunreleaseddcsdump
+#, object-pascal-format
 msgid " WARNING: There are %d unreleased DCs, a detailed dump follows:"
-msgstr "警告： 有 %d 未发布的 DC，详细转储如下："
+msgstr "警告：有 %d 个未释放的 DC，详细转储如下："
 
 #: lclstrconsts.rswarningunreleasedgdiobjectsdump
+#, object-pascal-format
 msgid " WARNING: There are %d unreleased GDIObjects, a detailed dump follows:"
-msgstr "警告： 有 %d 未发布的 GDI 对象，详细的转储如下："
+msgstr "警告：存在 %d 个未释放的 GDIObjects，详细信息如下："
 
 #: lclstrconsts.rswarningunreleasedmessagesinqueue
+#, object-pascal-format
 msgid " WARNING: There are %d messages left in the queue! I'll free them"
-msgstr "警告： 队列中还剩下 %d 消息！我会释放他们"
+msgstr " 警告：队列中还有 %d 条信息！我将释放它们"
 
 #: lclstrconsts.rswarningunreleasedtimerinfos
+#, object-pascal-format
 msgid " WARNING: There are %d TimerInfo structures left, I'll free them"
-msgstr "警告： 还剩下 %d TimerInfo 结构，我将释放它们"
+msgstr " 警告：还剩 %d 个 TimerInfo 结构，我将释放它们"
 
 #: lclstrconsts.rswarningunremovedpaintmessages
+#, object-pascal-format
 msgid " WARNING: There are %s unremoved LM_PAINT/LM_GtkPAINT message links left."
-msgstr "警告： 剩余 %s 未删除LM_PAINT/LM_GtkPAINT消息链接。"
+msgstr " 警告：队列中尚有 %s个未移除的LM_PAINT/LM_GtkPAINT消息。"
 
 #: lclstrconsts.rswhitecolorcaption
 msgid "White"
-msgstr "白"
+msgstr "白色"
 
 #: lclstrconsts.rswholewordsonly
 msgid "Whole words only"
@@ -1240,7 +1276,7 @@ msgstr "仅整个单词"
 
 #: lclstrconsts.rswin32error
 msgid "Error:"
-msgstr "错误:"
+msgstr "错误："
 
 #: lclstrconsts.rswin32warning
 msgid "Warning:"
@@ -1260,51 +1296,51 @@ msgstr "窗口文本"
 
 #: lclstrconsts.rsyellowcolorcaption
 msgid "Yellow"
-msgstr "黄"
+msgstr "黄色"
 
 #: lclstrconsts.scannotfocus
 msgid "Cannot focus a disabled or invisible window"
-msgstr "不能聚焦于无法聚焦或者不可见的窗口"
+msgstr "无法将焦点设置到已禁用或不可见的窗口"
 
 #: lclstrconsts.sduplicatemenus
 msgid "Duplicate menus"
-msgstr "重复的菜单"
+msgstr "重复菜单"
 
 #: lclstrconsts.sinvalidactioncreation
 msgid "Invalid action creation"
-msgstr "无效创建行为"
+msgstr "无效动作创建"
 
 #: lclstrconsts.sinvalidactionenumeration
 msgid "Invalid action enumeration"
-msgstr "无效列举行为"
+msgstr "无效动作详表(enumeration)"
 
 #: lclstrconsts.sinvalidactionregistration
 msgid "Invalid action registration"
-msgstr "无效的注册行为"
+msgstr "无效动作注册"
 
 #: lclstrconsts.sinvalidactionunregistration
 msgid "Invalid action unregistration"
-msgstr "无效的取消注册行为"
-
-#: lclstrconsts.sinvalidcharset
-msgid "The char set in mask \"%s\" is not valid!"
-msgstr "\"%s\" 指定的字符集无效！"
+msgstr "无效动作未注册"
 
 #: lclstrconsts.sinvalidimagesize
 msgid "Invalid image size"
-msgstr "无效图像大小"
+msgstr "无效图像的大小"
 
 #: lclstrconsts.sinvalidindex
 msgid "Invalid ImageList Index"
-msgstr "无效 ImageList 索引"
+msgstr "无效图像列表索引"
+
+#: lclstrconsts.smaskeditnomatch
+msgid "The current text does not match the specified mask."
+msgstr "当前文本不符合指定的掩码。"
 
 #: lclstrconsts.smenuindexerror
 msgid "Menu index out of range"
-msgstr "菜单索引超过范围"
+msgstr "菜单索引超出范围"
 
 #: lclstrconsts.smenuitemisnil
 msgid "MenuItem is nil"
-msgstr "MenuItem 为 nil"
+msgstr "MenuItem是nil(空)"
 
 #: lclstrconsts.smenunotfound
 msgid "Sub-menu is not in menu"
@@ -1329,12 +1365,12 @@ msgstr "Del"
 #: lclstrconsts.smkcdown
 msgctxt "lclstrconsts.smkcdown"
 msgid "Down"
-msgstr "下"
+msgstr "Down"
 
 #: lclstrconsts.smkcend
 msgctxt "lclstrconsts.smkcend"
 msgid "End"
-msgstr "末尾"
+msgstr "End"
 
 #: lclstrconsts.smkcenter
 msgid "Enter"
@@ -1347,7 +1383,7 @@ msgstr "Esc"
 #: lclstrconsts.smkchome
 msgctxt "lclstrconsts.smkchome"
 msgid "Home"
-msgstr "主页"
+msgstr "Home"
 
 #: lclstrconsts.smkcins
 msgid "Ins"
@@ -1356,7 +1392,7 @@ msgstr "Ins"
 #: lclstrconsts.smkcleft
 msgctxt "lclstrconsts.smkcleft"
 msgid "Left"
-msgstr "左"
+msgstr "Left"
 
 #: lclstrconsts.smkcmeta
 msgid "Meta+"
@@ -1373,7 +1409,7 @@ msgstr "PgUp"
 #: lclstrconsts.smkcright
 msgctxt "lclstrconsts.smkcright"
 msgid "Right"
-msgstr "右"
+msgstr "Right"
 
 #: lclstrconsts.smkcshift
 msgid "Shift+"
@@ -1386,49 +1422,126 @@ msgstr "Space"
 #: lclstrconsts.smkctab
 msgctxt "lclstrconsts.smkctab"
 msgid "Tab"
-msgstr "制表"
+msgstr "Tab"
 
 #: lclstrconsts.smkcup
 msgctxt "lclstrconsts.smkcup"
 msgid "Up"
-msgstr "上"
-
-#: lclstrconsts.snomdiform
-msgid "No MDI form present."
-msgstr "没有 MDI 窗体出现."
+msgstr "Up"
 
 #: lclstrconsts.snotimers
 msgid "No timers available"
 msgstr "无有效计时器"
 
+#: lclstrconsts.sparentrequired
+#, object-pascal-format
+msgid "Control \"%s\" has no parent window."
+msgstr "控件 \"%s\" 没有父窗口。"
+
 #: lclstrconsts.sparexpected
+#, object-pascal-format
 msgid "Wrong token type: %s expected"
-msgstr "错误的标识符类型：期望 %s"
+msgstr "错误的标记类型：预期为 %s"
 
 #: lclstrconsts.sparinvalidfloat
+#, object-pascal-format
 msgid "Invalid floating point number: %s"
-msgstr "无效的浮点数：%s"
+msgstr "无效的浮点数: %s"
 
 #: lclstrconsts.sparinvalidinteger
+#, object-pascal-format
 msgid "Invalid integer number: %s"
-msgstr "无效的整数：%s"
+msgstr "无效的整数数: %s"
 
 #: lclstrconsts.sparlocinfo
-msgid " (at %d,%d, stream offset %.8x)"
-msgstr "(在 %d,%d, 流偏移 %.8x)"
+#, object-pascal-format
+msgid " (at %d,%d, stream offset %d)"
+msgstr "（在 %d,%d，流偏移 %d）"
 
 #: lclstrconsts.sparunterminatedbinvalue
 msgid "Unterminated byte value"
-msgstr "未结束的字节值"
+msgstr "未终止的字节值"
 
 #: lclstrconsts.sparunterminatedstring
 msgid "Unterminated string"
-msgstr "未结束的字符串"
+msgstr "未终止的字符串"
 
 #: lclstrconsts.sparwrongtokensymbol
+#, object-pascal-format
 msgid "Wrong token symbol: %s expected but %s found"
-msgstr "错误的标识符：期望 %s 但是找到了 %s"
+msgstr "错误的标记符号：期望 %s 但找到 %s"
 
 #: lclstrconsts.sparwrongtokentype
+#, object-pascal-format
 msgid "Wrong token type: %s expected but %s found"
-msgstr "错误的标识符类型：期望 %s 但是找到了 %s"
+msgstr "错误的标记类型：期望 %s 但找到 %s"
+
+#: lclstrconsts.sshellctrlsbytes
+#, object-pascal-format
+msgid "%s bytes"
+msgstr "%s字节"
+
+#: lclstrconsts.sshellctrlsinvalidpath
+#, object-pascal-format
+msgctxt "lclstrconsts.sshellctrlsinvalidpath"
+msgid ""
+"Invalid pathname:\n"
+"\"%s\""
+msgstr ""
+"无效路径名:\n"
+"“%s”"
+
+#: lclstrconsts.sshellctrlsinvalidpathrelative
+#, object-pascal-format
+msgid ""
+"Invalid relative pathname:\n"
+"\"%s\"\n"
+"in relation to rootpath:\n"
+"\"%s\""
+msgstr ""
+"无效的相对路径:\n"
+"\"%s\"\n"
+"相对应的根路径:\n"
+"“%s”"
+
+#: lclstrconsts.sshellctrlsinvalidroot
+#, object-pascal-format
+msgctxt "lclstrconsts.sshellctrlsinvalidroot"
+msgid ""
+"Invalid pathname:\n"
+"\"%s\""
+msgstr ""
+"无效路径:\n"
+"“%s”"
+
+#: lclstrconsts.sshellctrlskb
+#, object-pascal-format
+msgid "%s kB"
+msgstr "%s kB"
+
+#: lclstrconsts.sshellctrlsmb
+#, object-pascal-format
+msgid "%s MB"
+msgstr "%s MB"
+
+#: lclstrconsts.sshellctrlsname
+msgid "Name"
+msgstr "名称"
+
+#: lclstrconsts.sshellctrlsselecteditemdoesnotexists
+#, object-pascal-format
+msgid ""
+"The selected item does not exist on disk:\n"
+"\"%s\""
+msgstr ""
+"所选择项目在磁盘中不存在:\n"
+"\"%s\""
+
+#: lclstrconsts.sshellctrlssize
+msgid "Size"
+msgstr "大小"
+
+#: lclstrconsts.sshellctrlstype
+msgid "Type"
+msgstr "类型"
+

@@ -21,10 +21,24 @@
     <i18n>
       <EnableI18N Value="True"/>
       <OutDir Value="release\bin\i18n"/>
-      <ExcludedOriginals Count="3">
+      <ExcludedOriginals Count="17">
         <Item1 Value="rsPreview"/>
         <Item2 Value="rsOK"/>
         <Item3 Value="rsCancel"/>
+        <Item4 Value="."/>
+        <Item5 Value="-"/>
+        <Item6 Value="9999x9999"/>
+        <Item7 Value="100%"/>
+        <Item8 Value="%"/>
+        <Item9 Value="32"/>
+        <Item10 Value="0"/>
+        <Item11 Value="50"/>
+        <Item12 Value="100"/>
+        <Item13 Value="a"/>
+        <Item14 Value="b"/>
+        <Item15 Value="n1"/>
+        <Item16 Value="n2"/>
+        <Item17 Value="n3"/>
       </ExcludedOriginals>
     </i18n>
     <VersionInfo>
