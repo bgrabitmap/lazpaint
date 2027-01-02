@@ -96,11 +96,6 @@ msgstr "Смесване"
 msgid "Category of blend operation"
 msgstr "Категория на смесването"
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr "."
-
 #: tfblendop.label_kritaover.caption
 msgctxt "TFBLENDOP.LABEL_KRITAOVER.CAPTION"
 msgid "Krita"
@@ -161,12 +156,6 @@ msgstr "Обзор за изображения"
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
 msgstr "Използване на тази папка при пускане на приложението"
-
-#: tfbrowseimages.label_status.caption
-#, fuzzy
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
-msgstr "."
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
 msgid "Create folder or container"
@@ -318,59 +307,6 @@ msgctxt "TFFILTERFUNCTION.CHECKBOX_GSBA.CAPTION"
 msgid "Corrected hue and lightness"
 msgstr "Поправени отенък и яркост"
 
-#: tffilterfunction.label_aequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_bequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr "."
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr "Променливи:"
@@ -445,26 +381,6 @@ msgstr "Премахване на неотметнатите изображен�
 #: tfimagelist.pmunchecknonexistent.caption
 msgid "Uncheck nonexistent files"
 msgstr "Размятане на несъществуващите изображения"
-
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "TFIMAGELIST.STRINGGRID1.COLUMNS[1].TITLE.CAPTION"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "TFIMAGELIST.STRINGGRID1.COLUMNS[2].TITLE.CAPTION"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "TFIMAGELIST.STRINGGRID1.COLUMNS[3].TITLE.CAPTION"
-msgid "-"
-msgstr "-"
 
 #: tfimagelist.tbaddfiles.hint
 msgid "Add images to list"
@@ -553,7 +469,6 @@ msgid "Remove current brush"
 msgstr "Премахване на текущата четка"
 
 #: tfmain.button_donate.caption
-#, fuzzy
 msgctxt "tfmain.button_donate.caption"
 msgid "Donate..."
 msgstr "Дарение..."
@@ -1130,27 +1045,13 @@ msgctxt "TFMAIN.LABEL_BRUSH.CAPTION"
 msgid "Brush"
 msgstr "Четка"
 
-#: tfmain.label_coordinates.caption
-msgid "9999x9999"
-msgstr "9999x9999"
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr "Координати"
 
-#: tfmain.label_currentdiff.caption
-msgctxt "TFMAIN.LABEL_CURRENTDIFF.CAPTION"
-msgid "100%"
-msgstr "100%"
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
 msgstr "Цветова разлика"
-
-#: tfmain.label_currentzoom.caption
-msgctxt "TFMAIN.LABEL_CURRENTZOOM.CAPTION"
-msgid "%"
-msgstr "%"
 
 #: tfmain.label_currentzoom.hint
 msgid "Current zoom"
@@ -1240,7 +1141,6 @@ msgid "Duplicate selected layer"
 msgstr "Повтаряне на избрания слой"
 
 #: tfmain.layerexport.hint
-#, fuzzy
 msgctxt "tfmain.layerexport.hint"
 msgid "Export..."
 msgstr "Изнасяне..."
@@ -2077,10 +1977,6 @@ msgctxt "TFNEWIMAGE.CAPTION"
 msgid "New image"
 msgstr "Ново изображение"
 
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr "32"
-
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
 msgstr "Дълбочина на битовете:"
@@ -2133,7 +2029,6 @@ msgid "No tex."
 msgstr "Без текстура"
 
 #: tfobject3d.button_ok.caption
-#, fuzzy
 msgctxt "tfobject3d.button_ok.caption"
 msgid "OK"
 msgstr "Добре"
@@ -2345,12 +2240,6 @@ msgctxt "tfpreviewdialog.caption"
 msgid "Preview"
 msgstr "Преглед"
 
-#: tfpreviewdialog.lstatus.caption
-#, fuzzy
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr "Настройка..."
@@ -2373,12 +2262,6 @@ msgctxt "tfprint.checkbox_ratio.caption"
 msgid "Keep aspect ratio"
 msgstr "Запазване на съотношението"
 
-#: tfprint.combobox_orientation.text
-#, fuzzy
-msgctxt "tfprint.combobox_orientation.text"
-msgid "0"
-msgstr "0"
-
 #: tfprint.groupbox_imagesize.caption
 msgid "Image size"
 msgstr "Размер на изображението"
@@ -2390,16 +2273,6 @@ msgstr "Полета"
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
 msgstr "Долно:"
-
-#: tfprint.label_dpix.caption
-msgctxt "tfprint.label_dpix.caption"
-msgid "."
-msgstr "."
-
-#: tfprint.label_dpiy.caption
-msgctxt "tfprint.label_dpiy.caption"
-msgid "."
-msgstr "."
 
 #: tfprint.label_height.caption
 msgid "Height:"
@@ -2421,12 +2294,6 @@ msgstr "П.у. и хартия:"
 msgid "Right:"
 msgstr "Дясно:"
 
-#: tfprint.label_selectedprinterandpaper.caption
-#, fuzzy
-msgctxt "tfprint.label_selectedprinterandpaper.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.label_top.caption
 msgid "Top:"
 msgstr "Горно:"
@@ -2442,11 +2309,6 @@ msgstr "Въпрос"
 #: tfquestion.checkbox_rememberchoice.caption
 msgid "Remember this choice"
 msgstr "Запомняне на избора"
-
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
-msgstr "."
 
 #: tfradialblur.caption
 msgctxt "TFRADIALBLUR.CAPTION"
@@ -2532,19 +2394,6 @@ msgstr "Без загуба"
 msgid "Quality:"
 msgstr "Качество:"
 
-#: tfsaveoption.label_0.caption
-msgctxt "tfsaveoption.label_0.caption"
-msgid "0"
-msgstr "0"
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr "100"
-
-#: tfsaveoption.label_50.caption
-msgid "50"
-msgstr "50"
-
 #: tfsaveoption.label_colordepth.caption
 msgid "Color depth:"
 msgstr "Цветна дълбочина:"
@@ -2611,33 +2460,12 @@ msgctxt "tfsuperformula.caption"
 msgid "Superformula"
 msgstr "Суперформула"
 
-#: tfsuperformula.label_a.caption
-msgid "a"
-msgstr ""
-
-#: tfsuperformula.label_b.caption
-msgid "b"
-msgstr ""
-
 #: tfsuperformula.label_backcolor.caption
 msgctxt "tfsuperformula.label_backcolor.caption"
 msgid "Back color"
 msgstr "Подцветка"
 
-#: tfsuperformula.label_n1.caption
-msgid "n1"
-msgstr ""
-
-#: tfsuperformula.label_n2.caption
-msgid "n2"
-msgstr ""
-
-#: tfsuperformula.label_n3.caption
-msgid "n3"
-msgstr ""
-
 #: tfsuperformula.label_pencolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_pencolor.caption"
 msgid "Pen color"
 msgstr "Цвят на молива"
@@ -2647,7 +2475,6 @@ msgid "Rational"
 msgstr "Рационално"
 
 #: tfsuperformula.label_size.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_size.caption"
 msgid "Size"
 msgstr "Размер"
@@ -2661,7 +2488,6 @@ msgid "Spike overlap"
 msgstr "Припокриване на шипове"
 
 #: tfsuperformula.label_width.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_width.caption"
 msgid "Width"
 msgstr "Ширина"
@@ -2739,7 +2565,6 @@ msgid "Autodetect"
 msgstr "Самоопределяне"
 
 #: uresourcestrings.rsback
-#, fuzzy
 msgctxt "uresourcestrings.rsback"
 msgid "Back"
 msgstr "Подцв."
@@ -3442,11 +3267,6 @@ msgstr "Възможности на палитрата"
 msgctxt "uresourcestrings.rspen"
 msgid "Pen"
 msgstr "Молив"
-
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
-msgstr "%"
 
 #: uresourcestrings.rsportait
 msgid "Portrait"

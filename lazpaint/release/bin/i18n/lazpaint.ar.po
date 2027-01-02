@@ -94,11 +94,6 @@ msgctxt "tfblendop.label_blendopcategory.caption"
 msgid "Category of blend operation"
 msgstr "فئة عملية المزج"
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr "."
-
 #: tfblendop.label_kritaover.caption
 msgctxt "tfblendop.label_kritaover.caption"
 msgid "Krita"
@@ -160,11 +155,6 @@ msgstr "تصفح الصور"
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
 msgstr "استخدام هذا الدليل عند بدء التشغيل"
-
-#: tfbrowseimages.label_status.caption
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
-msgstr "."
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
 msgid "Create folder or container"
@@ -318,59 +308,6 @@ msgctxt "tffilterfunction.checkbox_gsba.caption"
 msgid "Corrected hue and lightness"
 msgstr "تصحيح درجة اللون و الخفة"
 
-#: tffilterfunction.label_aequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_bequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr "."
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr "."
@@ -445,26 +382,6 @@ msgstr "حذف الصور الغير معينة"
 #: tfimagelist.pmunchecknonexistent.caption
 msgid "Uncheck nonexistent files"
 msgstr "إزالة تعيين الملفات الغير موجودة"
-
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[1].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[2].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[3].title.caption"
-msgid "-"
-msgstr "-"
 
 #: tfimagelist.tbaddfiles.hint
 msgid "Add images to list"
@@ -555,7 +472,6 @@ msgid "Remove current brush"
 msgstr "إزالة الفرشاة الحالية"
 
 #: tfmain.button_donate.caption
-#, fuzzy
 msgctxt "tfmain.button_donate.caption"
 msgid "Donate..."
 msgstr "تبرع..."
@@ -681,7 +597,6 @@ msgid "Select all"
 msgstr "تحديد الكل"
 
 #: tfmain.editselectall.hint
-#, fuzzy
 msgctxt "tfmain.editselectall.hint"
 msgid "Select all"
 msgstr "تحديد الكل"
@@ -1133,29 +1048,13 @@ msgctxt "tfmain.label_brush.caption"
 msgid "Brush"
 msgstr "فرشاة"
 
-#: tfmain.label_coordinates.caption
-#, fuzzy
-#| msgid "99999x99999"
-msgid "9999x9999"
-msgstr "99999x99999"
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr "إحداثيات"
 
-#: tfmain.label_currentdiff.caption
-msgctxt "TFMAIN.LABEL_CURRENTDIFF.CAPTION"
-msgid "100%"
-msgstr "100%"
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
 msgstr "فرق الألوان"
-
-#: tfmain.label_currentzoom.caption
-msgctxt "TFMAIN.LABEL_CURRENTZOOM.CAPTION"
-msgid "%"
-msgstr "%"
 
 #: tfmain.label_currentzoom.hint
 msgid "Current zoom"
@@ -1370,7 +1269,6 @@ msgid "Render"
 msgstr "تصيير"
 
 #: tfmain.menuscript.caption
-#, fuzzy
 msgctxt "tfmain.menuscript.caption"
 msgid "Script"
 msgstr "سكريبت"
@@ -1743,7 +1641,6 @@ msgid "Curve"
 msgstr "منحنى"
 
 #: tfmain.toolspline.hint
-#, fuzzy
 msgctxt "tfmain.toolspline.hint"
 msgid "Curve"
 msgstr "منحنى"
@@ -2090,10 +1987,6 @@ msgctxt "tfnewimage.caption"
 msgid "New image"
 msgstr "صورة جديدة"
 
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr "32"
-
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
 msgstr "عمق البت:"
@@ -2357,11 +2250,6 @@ msgctxt "tfpreviewdialog.caption"
 msgid "Preview"
 msgstr "معاينة"
 
-#: tfpreviewdialog.lstatus.caption
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr "تكوين..."
@@ -2384,11 +2272,6 @@ msgctxt "tfprint.checkbox_ratio.caption"
 msgid "Keep aspect ratio"
 msgstr "إبقاء نسبة الجانب"
 
-#: tfprint.combobox_orientation.text
-msgctxt "tfprint.combobox_orientation.text"
-msgid "0"
-msgstr "0"
-
 #: tfprint.groupbox_imagesize.caption
 msgid "Image size"
 msgstr "حجم الصورة"
@@ -2400,16 +2283,6 @@ msgstr "هوامش"
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
 msgstr "أسفل"
-
-#: tfprint.label_dpix.caption
-msgctxt "tfprint.label_dpix.caption"
-msgid "."
-msgstr "."
-
-#: tfprint.label_dpiy.caption
-msgctxt "tfprint.label_dpiy.caption"
-msgid "."
-msgstr "."
 
 #: tfprint.label_height.caption
 msgid "Height:"
@@ -2431,12 +2304,6 @@ msgstr "طابعات و اوراق"
 msgid "Right:"
 msgstr "اليمين:"
 
-#: tfprint.label_selectedprinterandpaper.caption
-#, fuzzy
-msgctxt "tfprint.label_selectedprinterandpaper.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.label_top.caption
 msgid "Top:"
 msgstr "الأعلى"
@@ -2452,11 +2319,6 @@ msgstr "سؤال"
 #: tfquestion.checkbox_rememberchoice.caption
 msgid "Remember this choice"
 msgstr "تذكر هذا الاختيار"
-
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
-msgstr "."
 
 #: tfradialblur.caption
 msgctxt "tfradialblur.caption"
@@ -2542,19 +2404,6 @@ msgstr "بدون فقدان"
 msgid "Quality:"
 msgstr "الجودة:"
 
-#: tfsaveoption.label_0.caption
-msgctxt "tfsaveoption.label_0.caption"
-msgid "0"
-msgstr "0"
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr "100"
-
-#: tfsaveoption.label_50.caption
-msgid "50"
-msgstr "50"
-
 #: tfsaveoption.label_colordepth.caption
 msgid "Color depth:"
 msgstr "عمق الألوان:"
@@ -2621,34 +2470,12 @@ msgctxt "tfsuperformula.caption"
 msgid "Superformula"
 msgstr "الصيغة الفائقة"
 
-#: tfsuperformula.label_a.caption
-msgid "a"
-msgstr ""
-
-#: tfsuperformula.label_b.caption
-msgid "b"
-msgstr ""
-
 #: tfsuperformula.label_backcolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_backcolor.caption"
 msgid "Back color"
 msgstr "لون الخلفية"
 
-#: tfsuperformula.label_n1.caption
-msgid "n1"
-msgstr ""
-
-#: tfsuperformula.label_n2.caption
-msgid "n2"
-msgstr ""
-
-#: tfsuperformula.label_n3.caption
-msgid "n3"
-msgstr ""
-
 #: tfsuperformula.label_pencolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_pencolor.caption"
 msgid "Pen color"
 msgstr "لون القلم"
@@ -2658,7 +2485,6 @@ msgid "Rational"
 msgstr "رقم منطقي"
 
 #: tfsuperformula.label_size.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_size.caption"
 msgid "Size"
 msgstr "حجم"
@@ -2672,7 +2498,6 @@ msgid "Spike overlap"
 msgstr "تداخل سبايك"
 
 #: tfsuperformula.label_width.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_width.caption"
 msgid "Width"
 msgstr "عرض"
@@ -2750,7 +2575,6 @@ msgid "Autodetect"
 msgstr "كشف تلقائي"
 
 #: uresourcestrings.rsback
-#, fuzzy
 msgctxt "uresourcestrings.rsback"
 msgid "Back"
 msgstr "رجوع"
@@ -3406,7 +3230,6 @@ msgid "№"
 msgstr "№"
 
 #: uresourcestrings.rsok
-#, fuzzy
 msgctxt "uresourcestrings.rsok"
 msgid "OK"
 msgstr "موافق"
@@ -3459,11 +3282,6 @@ msgstr "خيارات لوحة الألوان"
 msgctxt "uresourcestrings.rspen"
 msgid "Pen"
 msgstr "قلم"
-
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
-msgstr "%"
 
 #: uresourcestrings.rsportait
 msgid "Portrait"
@@ -3646,7 +3464,6 @@ msgid "Are you sure you would like to run this script? The following modules use
 msgstr "هل أنت متأكد أنك تريد تشغيل هذا البرنامج النصي؟ قد تكون الوحدات التالية المستخدمة في هذا البرنامج النصي غير آمنة: %1"
 
 #: uresourcestrings.rstextoutline
-#, fuzzy
 msgctxt "uresourcestrings.rstextoutline"
 msgid "Text outline"
 msgstr "خط خارج النص"

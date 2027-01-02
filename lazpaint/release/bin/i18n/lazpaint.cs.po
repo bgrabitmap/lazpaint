@@ -89,11 +89,6 @@ msgstr "Operace míchání"
 msgid "Category of blend operation"
 msgstr "Kategorie operace mísení"
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr "."
-
 #: tfblendop.label_kritaover.caption
 msgid "Krita"
 msgstr "Krita"
@@ -149,11 +144,6 @@ msgstr "Procházet obrázky"
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
 msgstr "Použít tento adresář při startu"
-
-#: tfbrowseimages.label_status.caption
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
-msgstr "."
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
 msgid "Create folder or container"
@@ -297,56 +287,6 @@ msgctxt "tffilterfunction.checkbox_gsba.caption"
 msgid "Corrected hue and lightness"
 msgstr "Opravený odstín a světlost"
 
-#: tffilterfunction.label_aequals.caption
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_bequals.caption
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lequals.caption
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr "."
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr "Proměnné :"
@@ -421,26 +361,6 @@ msgstr "Odstranit nezaškrtnuté soubory"
 #: tfimagelist.pmunchecknonexistent.caption
 msgid "Uncheck nonexistent files"
 msgstr "Odškrtnout neexistující soubory"
-
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[1].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[2].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[3].title.caption"
-msgid "-"
-msgstr "-"
 
 #: tfimagelist.tbaddfiles.hint
 msgid "Add images to list"
@@ -1080,26 +1000,13 @@ msgctxt "tfmain.label_brush.caption"
 msgid "Brush"
 msgstr "Štětec"
 
-#: tfmain.label_coordinates.caption
-msgid "9999x9999"
-msgstr "9999x9999"
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr "Souřadnice"
 
-#: tfmain.label_currentdiff.caption
-msgid "100%"
-msgstr "100%"
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
 msgstr "Rozdíl barvy"
-
-#: tfmain.label_currentzoom.caption
-msgctxt "tfmain.label_currentzoom.caption"
-msgid "%"
-msgstr "%"
 
 #: tfmain.label_currentzoom.hint
 msgid "Current zoom"
@@ -1948,10 +1855,6 @@ msgctxt "tfnewimage.caption"
 msgid "New image"
 msgstr "Nový obrázek"
 
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr "32"
-
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
 msgstr "Bitová hloubka :"
@@ -2205,11 +2108,6 @@ msgctxt "tfpreviewdialog.caption"
 msgid "Preview"
 msgstr "Náhled"
 
-#: tfpreviewdialog.lstatus.caption
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr "Nastavit..."
@@ -2232,12 +2130,6 @@ msgctxt "tfprint.checkbox_ratio.caption"
 msgid "Keep aspect ratio"
 msgstr "Udržovat poměr"
 
-#: tfprint.combobox_orientation.text
-#, fuzzy
-msgctxt "tfprint.combobox_orientation.text"
-msgid "0"
-msgstr "0"
-
 #: tfprint.groupbox_imagesize.caption
 msgid "Image size"
 msgstr "Velikost obrázku"
@@ -2249,16 +2141,6 @@ msgstr "Okraje"
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
 msgstr "Dole:"
-
-#: tfprint.label_dpix.caption
-msgctxt "tfprint.label_dpix.caption"
-msgid "."
-msgstr "."
-
-#: tfprint.label_dpiy.caption
-msgctxt "tfprint.label_dpiy.caption"
-msgid "."
-msgstr "."
 
 #: tfprint.label_height.caption
 msgid "Height:"
@@ -2280,12 +2162,6 @@ msgstr "Tiskárna a papír:"
 msgid "Right:"
 msgstr "Vpravo:"
 
-#: tfprint.label_selectedprinterandpaper.caption
-#, fuzzy
-msgctxt "tfprint.label_selectedprinterandpaper.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.label_top.caption
 msgid "Top:"
 msgstr "Nahoře:"
@@ -2301,11 +2177,6 @@ msgstr "Otázka"
 #: tfquestion.checkbox_rememberchoice.caption
 msgid "Remember this choice"
 msgstr "Pamatovat si tuto volbu"
-
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
-msgstr "."
 
 #: tfradialblur.caption
 msgctxt "tfradialblur.caption"
@@ -2390,19 +2261,6 @@ msgstr "Bezztrátový"
 msgid "Quality:"
 msgstr "Kvalita:"
 
-#: tfsaveoption.label_0.caption
-msgctxt "tfsaveoption.label_0.caption"
-msgid "0"
-msgstr "0"
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr "100"
-
-#: tfsaveoption.label_50.caption
-msgid "50"
-msgstr "50"
-
 #: tfsaveoption.label_colordepth.caption
 msgid "Color depth:"
 msgstr "Barevná hloubka:"
@@ -2466,34 +2324,12 @@ msgstr "Barevnost"
 msgid "Superformula"
 msgstr "Superformule"
 
-#: tfsuperformula.label_a.caption
-msgid "a"
-msgstr ""
-
-#: tfsuperformula.label_b.caption
-msgid "b"
-msgstr ""
-
 #: tfsuperformula.label_backcolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_backcolor.caption"
 msgid "Back color"
 msgstr "Barva pozadí"
 
-#: tfsuperformula.label_n1.caption
-msgid "n1"
-msgstr ""
-
-#: tfsuperformula.label_n2.caption
-msgid "n2"
-msgstr ""
-
-#: tfsuperformula.label_n3.caption
-msgid "n3"
-msgstr ""
-
 #: tfsuperformula.label_pencolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_pencolor.caption"
 msgid "Pen color"
 msgstr "Barva pera"
@@ -2503,7 +2339,6 @@ msgid "Rational"
 msgstr "Racionální"
 
 #: tfsuperformula.label_size.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_size.caption"
 msgid "Size"
 msgstr "Velikost"
@@ -2517,7 +2352,6 @@ msgid "Spike overlap"
 msgstr "Překrytí hrotů"
 
 #: tfsuperformula.label_width.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_width.caption"
 msgid "Width"
 msgstr "Šířka"
@@ -3241,7 +3075,6 @@ msgid "№"
 msgstr "Č."
 
 #: uresourcestrings.rsok
-#, fuzzy
 msgctxt "uresourcestrings.rsok"
 msgid "OK"
 msgstr "OK"
@@ -3295,11 +3128,6 @@ msgctxt "uresourcestrings.rspen"
 msgid "Pen"
 msgstr "Pero"
 
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
-msgstr "%"
-
 #: uresourcestrings.rsportait
 msgid "Portrait"
 msgstr "Na výšku"
@@ -3313,7 +3141,6 @@ msgid "Preset name"
 msgstr "Jméno předvolby"
 
 #: uresourcestrings.rspreview
-#, fuzzy
 msgctxt "uresourcestrings.rspreview"
 msgid "Preview"
 msgstr "Náhled"

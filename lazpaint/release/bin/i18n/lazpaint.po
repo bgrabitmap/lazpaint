@@ -95,11 +95,6 @@ msgctxt "tfblendop.label_blendopcategory.caption"
 msgid "Category of blend operation"
 msgstr ""
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr ""
-
 #: tfblendop.label_kritaover.caption
 msgctxt "tfblendop.label_kritaover.caption"
 msgid "Krita"
@@ -160,11 +155,6 @@ msgstr ""
 
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
-msgstr ""
-
-#: tfbrowseimages.label_status.caption
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
 msgstr ""
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
@@ -369,56 +359,6 @@ msgctxt "tffilterfunction.checkbox_gsba.caption"
 msgid "Corrected hue and lightness"
 msgstr ""
 
-#: tffilterfunction.label_aequals.caption
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_bequals.caption
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_lequals.caption
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr ""
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr ""
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr ""
@@ -484,26 +424,6 @@ msgstr ""
 
 #: tfimagelist.pmunchecknonexistent.caption
 msgid "Uncheck nonexistent files"
-msgstr ""
-
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr ""
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[1].title.caption"
-msgid "-"
-msgstr ""
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[2].title.caption"
-msgid "-"
-msgstr ""
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[3].title.caption"
-msgid "-"
 msgstr ""
 
 #: tfimagelist.tbaddfiles.hint
@@ -1146,26 +1066,12 @@ msgctxt "tfmain.label_brush.caption"
 msgid "Brush"
 msgstr ""
 
-#: tfmain.label_coordinates.caption
-msgid "9999x9999"
-msgstr ""
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr ""
 
-#: tfmain.label_currentdiff.caption
-msgctxt "TFMAIN.LABEL_CURRENTDIFF.CAPTION"
-msgid "100%"
-msgstr ""
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
-msgstr ""
-
-#: tfmain.label_currentzoom.caption
-msgctxt "TFMAIN.LABEL_CURRENTZOOM.CAPTION"
-msgid "%"
 msgstr ""
 
 #: tfmain.label_currentzoom.hint
@@ -2111,10 +2017,6 @@ msgctxt "tfnewimage.caption"
 msgid "New image"
 msgstr ""
 
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr ""
-
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
 msgstr ""
@@ -2423,11 +2325,6 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: tfpreviewdialog.lstatus.caption
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr ""
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr ""
@@ -2460,16 +2357,6 @@ msgstr ""
 
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
-msgstr ""
-
-#: tfprint.label_dpix.caption
-msgctxt "tfprint.label_dpix.caption"
-msgid "."
-msgstr ""
-
-#: tfprint.label_dpiy.caption
-msgctxt "tfprint.label_dpiy.caption"
-msgid "."
 msgstr ""
 
 #: tfprint.label_height.caption
@@ -2506,11 +2393,6 @@ msgstr ""
 
 #: tfquestion.checkbox_rememberchoice.caption
 msgid "Remember this choice"
-msgstr ""
-
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
 msgstr ""
 
 #: tfradialblur.button_cancel.caption
@@ -2615,18 +2497,6 @@ msgstr ""
 
 #: tfsaveoption.label1.caption
 msgid "Quality:"
-msgstr ""
-
-#: tfsaveoption.label_0.caption
-msgid "0"
-msgstr ""
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr ""
-
-#: tfsaveoption.label_50.caption
-msgid "50"
 msgstr ""
 
 #: tfsaveoption.label_colordepth.caption
@@ -3428,11 +3298,6 @@ msgstr ""
 #: uresourcestrings.rspen
 msgctxt "uresourcestrings.rspen"
 msgid "Pen"
-msgstr ""
-
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
 msgstr ""
 
 #: uresourcestrings.rsportait

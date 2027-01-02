@@ -86,11 +86,6 @@ msgctxt "TFBLENDOP.LABEL_BLENDOPCATEGORY.CAPTION"
 msgid "Category of blend operation"
 msgstr "Yhdistämisoperaation kategoria"
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr "."
-
 #: tfblendop.label_kritaover.caption
 msgctxt "TFBLENDOP.LABEL_KRITAOVER.CAPTION"
 msgid "Krita"
@@ -152,11 +147,6 @@ msgstr "Selaa kuvia"
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
 msgstr "Käytä tätä hakemistoa käynnistyksessä"
-
-#: tfbrowseimages.label_status.caption
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
-msgstr "."
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
 msgid "Create folder or container"
@@ -310,56 +300,6 @@ msgctxt "TFFILTERFUNCTION.CHECKBOX_GSBA.CAPTION"
 msgid "Corrected hue and lightness"
 msgstr "Korjattu sävy ja kirkkaus"
 
-#: tffilterfunction.label_aequals.caption
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_bequals.caption
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lequals.caption
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr "."
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr "Muuttujat :"
@@ -435,26 +375,6 @@ msgstr "Poista valitsemattomat kuvat"
 msgid "Uncheck nonexistent files"
 msgstr "Poista valinnat olemattomista tiedostoista"
 
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "TFIMAGELIST.STRINGGRID1.COLUMNS[1].TITLE.CAPTION"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "TFIMAGELIST.STRINGGRID1.COLUMNS[2].TITLE.CAPTION"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "TFIMAGELIST.STRINGGRID1.COLUMNS[3].TITLE.CAPTION"
-msgid "-"
-msgstr "-"
-
 #: tfimagelist.tbaddfiles.hint
 msgid "Add images to list"
 msgstr "Lisää kuvat luetteloon"
@@ -520,7 +440,6 @@ msgid "Uncheck all files for processing"
 msgstr "Poista kaikkien tiedostojen valinnat käsittelyä varten"
 
 #: tflayerstack.caption
-#, fuzzy
 msgctxt "TFLAYERSTACK.CAPTION"
 msgid "Layers"
 msgstr "Kerrokset"
@@ -670,7 +589,6 @@ msgid "Select all"
 msgstr "Valitse kaikki"
 
 #: tfmain.editselectall.hint
-#, fuzzy
 msgctxt "tfmain.editselectall.hint"
 msgid "Select all"
 msgstr "Valitse kaikki"
@@ -962,7 +880,6 @@ msgid "Smooth"
 msgstr "Pehmennä"
 
 #: tfmain.filtersphere.caption
-#, fuzzy
 msgctxt "TFMAIN.FILTERSPHERE.CAPTION"
 msgid "Sphere"
 msgstr "Pyöreähkö projektio"
@@ -1123,34 +1040,19 @@ msgctxt "TFMAIN.LABEL_BRUSH.CAPTION"
 msgid "Brush"
 msgstr "Suti"
 
-#: tfmain.label_coordinates.caption
-msgid "9999x9999"
-msgstr "9999x9999"
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr "Koordinaatit"
 
-#: tfmain.label_currentdiff.caption
-msgctxt "TFMAIN.LABEL_CURRENTDIFF.CAPTION"
-msgid "100%"
-msgstr "100%"
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
 msgstr "Värieron"
-
-#: tfmain.label_currentzoom.caption
-msgctxt "TFMAIN.LABEL_CURRENTZOOM.CAPTION"
-msgid "%"
-msgstr "%"
 
 #: tfmain.label_currentzoom.hint
 msgid "Current zoom"
 msgstr "Käytössä oleva suurennus"
 
 #: tfmain.label_curve.caption
-#, fuzzy
 msgctxt "TFMAIN.LABEL_CURVE.CAPTION"
 msgid "Curve"
 msgstr "Muodokas"
@@ -1161,7 +1063,6 @@ msgid "Erase"
 msgstr "Pyyhi"
 
 #: tfmain.label_grid.caption
-#, fuzzy
 msgctxt "TFMAIN.LABEL_GRID.CAPTION"
 msgid "Grid"
 msgstr "Ruudukko"
@@ -1370,7 +1271,6 @@ msgid "Select"
 msgstr "Valitse"
 
 #: tfmain.menushowpalette.caption
-#, fuzzy
 msgctxt "TFMAIN.MENUSHOWPALETTE.CAPTION"
 msgid "Show palette"
 msgstr "Näytä paletti"
@@ -1732,7 +1632,6 @@ msgid "Curve"
 msgstr "Muodokas"
 
 #: tfmain.toolspline.hint
-#, fuzzy
 msgctxt "tfmain.toolspline.hint"
 msgid "Curve"
 msgstr "Muodokas"
@@ -2008,7 +1907,6 @@ msgid "Set workspace color..."
 msgstr "Aseta työtilan väri..."
 
 #: tfmain.viewzoomfit.caption
-#, fuzzy
 msgctxt "tfmain.viewzoomfit.caption"
 msgid "Zoom fit"
 msgstr "Sovita"
@@ -2079,10 +1977,6 @@ msgstr "OK"
 msgctxt "TFNEWIMAGE.CAPTION"
 msgid "New image"
 msgstr "Uusi kuva"
-
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr "32"
 
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
@@ -2278,7 +2172,6 @@ msgid "G"
 msgstr "G"
 
 #: tfphongfilter.radio_maplightness.caption
-#, fuzzy
 msgctxt "TFPHONGFILTER.RADIO_MAPLIGHTNESS.CAPTION"
 msgid "Lightness"
 msgstr "Valoisuus"
@@ -2348,11 +2241,6 @@ msgctxt "tfpreviewdialog.caption"
 msgid "Preview"
 msgstr "Esikatselu"
 
-#: tfpreviewdialog.lstatus.caption
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr "Muokkaa asetuksia"
@@ -2375,11 +2263,6 @@ msgctxt "TFPRINT.CHECKBOX_RATIO.CAPTION"
 msgid "Keep aspect ratio"
 msgstr "Säilytä kuvasuhde"
 
-#: tfprint.combobox_orientation.text
-msgctxt "tfprint.combobox_orientation.text"
-msgid "0"
-msgstr "0"
-
 #: tfprint.groupbox_imagesize.caption
 msgid "Image size"
 msgstr "Kuvan koko"
@@ -2391,16 +2274,6 @@ msgstr "Marginaalit"
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
 msgstr "Alaosa:"
-
-#: tfprint.label_dpix.caption
-msgctxt "TFPRINT.LABEL_DPIX.CAPTION"
-msgid "."
-msgstr "."
-
-#: tfprint.label_dpiy.caption
-msgctxt "TFPRINT.LABEL_DPIY.CAPTION"
-msgid "."
-msgstr "."
 
 #: tfprint.label_height.caption
 msgid "Height:"
@@ -2422,11 +2295,6 @@ msgstr "Tulostin ja paperikoko"
 msgid "Right:"
 msgstr "Oikea reuna:"
 
-#: tfprint.label_selectedprinterandpaper.caption
-msgctxt "tfprint.label_selectedprinterandpaper.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.label_top.caption
 msgid "Top:"
 msgstr "Yläreuna:"
@@ -2443,18 +2311,12 @@ msgstr "Kysymys"
 msgid "Remember this choice"
 msgstr "Muista tämä valinta"
 
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
-msgstr "."
-
 #: tfradialblur.caption
 msgctxt "TFRADIALBLUR.CAPTION"
 msgid "Radial blur"
 msgstr "Säteittäinen sumennus"
 
 #: tfradialblur.label_radius.caption
-#, fuzzy
 msgctxt "TFRADIALBLUR.LABEL_RADIUS.CAPTION"
 msgid "Radius :"
 msgstr "Säde :"
@@ -2533,19 +2395,6 @@ msgstr "Häviötön"
 msgid "Quality:"
 msgstr "Laatu:"
 
-#: tfsaveoption.label_0.caption
-msgctxt "tfsaveoption.label_0.caption"
-msgid "0"
-msgstr "0"
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr "100"
-
-#: tfsaveoption.label_50.caption
-msgid "50"
-msgstr "50"
-
 #: tfsaveoption.label_colordepth.caption
 msgid "Color depth:"
 msgstr "Värisyvyys:"
@@ -2611,34 +2460,12 @@ msgstr "Kylläisyys"
 msgid "Superformula"
 msgstr "Superkaava"
 
-#: tfsuperformula.label_a.caption
-msgid "a"
-msgstr ""
-
-#: tfsuperformula.label_b.caption
-msgid "b"
-msgstr ""
-
 #: tfsuperformula.label_backcolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_backcolor.caption"
 msgid "Back color"
 msgstr "Taustan väri"
 
-#: tfsuperformula.label_n1.caption
-msgid "n1"
-msgstr ""
-
-#: tfsuperformula.label_n2.caption
-msgid "n2"
-msgstr ""
-
-#: tfsuperformula.label_n3.caption
-msgid "n3"
-msgstr ""
-
 #: tfsuperformula.label_pencolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_pencolor.caption"
 msgid "Pen color"
 msgstr "Kynän väri"
@@ -2648,7 +2475,6 @@ msgid "Rational"
 msgstr "Rationaalinen"
 
 #: tfsuperformula.label_size.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_size.caption"
 msgid "Size"
 msgstr "Koko"
@@ -2662,7 +2488,6 @@ msgid "Spike overlap"
 msgstr "Piikkien päällekkäisyys"
 
 #: tfsuperformula.label_width.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_width.caption"
 msgid "Width"
 msgstr "Leveys"
@@ -2740,7 +2565,6 @@ msgid "Autodetect"
 msgstr "Automaattinen tunnistus"
 
 #: uresourcestrings.rsback
-#, fuzzy
 msgctxt "uresourcestrings.rsback"
 msgid "Back"
 msgstr "Tausta"
@@ -3043,14 +2867,13 @@ msgstr "Tiedostojärjestelmä"
 
 #: uresourcestrings.rsfiletype
 msgid "Type"
-msgstr ""
+msgstr "Tyyppi"
 
 #: uresourcestrings.rsfixeddrive
 msgid "Fixed"
 msgstr "Kiinteä"
 
 #: uresourcestrings.rsflattenimage
-#, fuzzy
 msgctxt "uresourcestrings.rsflattenimage"
 msgid "Flatten image"
 msgstr "Yhdistä kerrokset"
@@ -3137,7 +2960,6 @@ msgid "Icon size"
 msgstr "Ikonin koko"
 
 #: uresourcestrings.rsimage
-#, fuzzy
 msgctxt "uresourcestrings.rsimage"
 msgid "Image"
 msgstr "Kuva"
@@ -3447,15 +3269,9 @@ msgid "Palette options"
 msgstr "Palettiasetukset"
 
 #: uresourcestrings.rspen
-#, fuzzy
 msgctxt "uresourcestrings.rspen"
 msgid "Pen"
 msgstr "Kynä"
-
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
-msgstr "%"
 
 #: uresourcestrings.rsportait
 msgid "Portrait"
@@ -3516,7 +3332,6 @@ msgid "Remove color from palette"
 msgstr "Poista väri väripaletista"
 
 #: uresourcestrings.rsrender
-#, fuzzy
 msgctxt "uresourcestrings.rsrender"
 msgid "Render"
 msgstr "Muodosta"
@@ -3639,7 +3454,6 @@ msgid "Are you sure you would like to run this script? The following modules use
 msgstr "Haluatko varmasti suorittaa tämän komentosarjan? Seuraavat moduulit, joita tämä komentosarja käyttää, voivat olla turvattomia: %1"
 
 #: uresourcestrings.rstextoutline
-#, fuzzy
 msgctxt "uresourcestrings.rstextoutline"
 msgid "Text outline"
 msgstr "Kirjaimen reunus"
@@ -3742,13 +3556,11 @@ msgid "Yes"
 msgstr "Kyllä"
 
 #: uresourcestrings.rszoomlayerstackin
-#, fuzzy
 msgctxt "uresourcestrings.rszoomlayerstackin"
 msgid "Zoom layer stack in"
 msgstr "Suurenna kerrospinoa"
 
 #: uresourcestrings.rszoomlayerstackout
-#, fuzzy
 msgctxt "uresourcestrings.rszoomlayerstackout"
 msgid "Zoom layer stack out"
 msgstr "Pienennä kerrospinoa"

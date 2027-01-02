@@ -102,11 +102,6 @@ msgctxt "tfblendop.label_blendopcategory.caption"
 msgid "Category of blend operation"
 msgstr "Sapludināšanas veids"
 
-#: tfblendop.label_blendopvalue.caption
-msgctxt "tfblendop.label_blendopvalue.caption"
-msgid "."
-msgstr "."
-
 #: tfblendop.label_kritaover.caption
 msgctxt "tfblendop.label_kritaover.caption"
 msgid "Krita"
@@ -168,11 +163,6 @@ msgstr "Caurskatīt attēlus"
 #: tfbrowseimages.checkbox_usedirectoryonstartup.caption
 msgid "Use this directory on startup"
 msgstr "Sākotnēji lieto šo direktoriju"
-
-#: tfbrowseimages.label_status.caption
-msgctxt "tfbrowseimages.label_status.caption"
-msgid "."
-msgstr "."
 
 #: tfbrowseimages.toolbutton_createfolderorcontainer.hint
 msgid "Create folder or container"
@@ -326,59 +316,6 @@ msgctxt "tffilterfunction.checkbox_gsba.caption"
 msgid "Corrected hue and lightness"
 msgstr "Izlabot nokrāsu un gaišumu"
 
-#: tffilterfunction.label_aequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_aequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_alphaequals.caption
-msgctxt "tffilterfunction.label_alphaequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_bequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_bequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_blueequals.caption
-msgctxt "tffilterfunction.label_blueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_greenequals.caption
-msgctxt "tffilterfunction.label_greenequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_hueequals.caption
-msgctxt "tffilterfunction.label_hueequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lequals.caption
-#, fuzzy
-msgctxt "tffilterfunction.label_lequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_lightnessequals.caption
-msgctxt "tffilterfunction.label_lightnessequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_redequals.caption
-msgctxt "tffilterfunction.label_redequals.caption"
-msgid "."
-msgstr "."
-
-#: tffilterfunction.label_saturationequals.caption
-msgctxt "tffilterfunction.label_saturationequals.caption"
-msgid "."
-msgstr "."
-
 #: tffilterfunction.label_variables.caption
 msgid "Variables :"
 msgstr "Mainīgie:"
@@ -453,26 +390,6 @@ msgstr "Izņemt neatzīmētus attēlus"
 #: tfimagelist.pmunchecknonexistent.caption
 msgid "Uncheck nonexistent files"
 msgstr "Izņemt atzīmējumu neesošiem failiem"
-
-#: tfimagelist.stringgrid1.columns[0].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[0].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[1].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[1].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[2].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[2].title.caption"
-msgid "-"
-msgstr "-"
-
-#: tfimagelist.stringgrid1.columns[3].title.caption
-msgctxt "tfimagelist.stringgrid1.columns[3].title.caption"
-msgid "-"
-msgstr "-"
 
 #: tfimagelist.tbaddfiles.hint
 msgid "Add images to list"
@@ -563,7 +480,6 @@ msgid "Remove current brush"
 msgstr "Izmest doto otu"
 
 #: tfmain.button_donate.caption
-#, fuzzy
 msgctxt "tfmain.button_donate.caption"
 msgid "Donate..."
 msgstr "Ziedot ..."
@@ -1140,27 +1056,13 @@ msgctxt "tfmain.label_brush.caption"
 msgid "Brush"
 msgstr "Ota"
 
-#: tfmain.label_coordinates.caption
-msgid "9999x9999"
-msgstr "99999x99999"
-
 #: tfmain.label_coordinates.hint
 msgid "Coordinates"
 msgstr "Koordinātas"
 
-#: tfmain.label_currentdiff.caption
-msgctxt "TFMAIN.LABEL_CURRENTDIFF.CAPTION"
-msgid "100%"
-msgstr "100%"
-
 #: tfmain.label_currentdiff.hint
 msgid "Color difference"
 msgstr "Krāsu atšķirība"
-
-#: tfmain.label_currentzoom.caption
-msgctxt "TFMAIN.LABEL_CURRENTZOOM.CAPTION"
-msgid "%"
-msgstr "%"
 
 #: tfmain.label_currentzoom.hint
 msgid "Current zoom"
@@ -1250,7 +1152,6 @@ msgid "Duplicate selected layer"
 msgstr "Izveidot dotā slāņa kopiju"
 
 #: tfmain.layerexport.hint
-#, fuzzy
 msgctxt "tfmain.layerexport.hint"
 msgid "Export..."
 msgstr "Eksportēt ..."
@@ -2094,10 +1995,6 @@ msgctxt "tfnewimage.caption"
 msgid "New image"
 msgstr "Jauns attēls"
 
-#: tfnewimage.combobox_bitdepth.text
-msgid "32"
-msgstr "32"
-
 #: tfnewimage.label_bitdepth.caption
 msgid "Bit depth :"
 msgstr "Dziļums bitos:"
@@ -2155,7 +2052,6 @@ msgid "OK"
 msgstr "Labi"
 
 #: tfobject3d.caption
-#, fuzzy
 msgid "3D object"
 msgstr "3D veidojums"
 
@@ -2362,11 +2258,6 @@ msgctxt "tfpreviewdialog.caption"
 msgid "Preview"
 msgstr "Priekšskatījums"
 
-#: tfpreviewdialog.lstatus.caption
-msgctxt "tfpreviewdialog.lstatus.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.button_configureprinter.caption
 msgid "Configure..."
 msgstr "Iestatījumi ..."
@@ -2389,12 +2280,6 @@ msgctxt "tfprint.checkbox_ratio.caption"
 msgid "Keep aspect ratio"
 msgstr "Saglabāt attiecību"
 
-#: tfprint.combobox_orientation.text
-#, fuzzy
-msgctxt "tfprint.combobox_orientation.text"
-msgid "0"
-msgstr "0"
-
 #: tfprint.groupbox_imagesize.caption
 msgid "Image size"
 msgstr "Attēla izmērs"
@@ -2406,16 +2291,6 @@ msgstr "Malas"
 #: tfprint.label_bottom.caption
 msgid "Bottom:"
 msgstr "Apakšā:"
-
-#: tfprint.label_dpix.caption
-msgctxt "tfprint.label_dpix.caption"
-msgid "."
-msgstr "."
-
-#: tfprint.label_dpiy.caption
-msgctxt "tfprint.label_dpiy.caption"
-msgid "."
-msgstr "."
 
 #: tfprint.label_height.caption
 msgid "Height:"
@@ -2437,12 +2312,6 @@ msgstr "Drukas iekārta un papīrs:"
 msgid "Right:"
 msgstr "Labā pusē:"
 
-#: tfprint.label_selectedprinterandpaper.caption
-#, fuzzy
-msgctxt "tfprint.label_selectedprinterandpaper.caption"
-msgid "."
-msgstr "."
-
 #: tfprint.label_top.caption
 msgid "Top:"
 msgstr "Augšā:"
@@ -2458,11 +2327,6 @@ msgstr "Jautājums"
 #: tfquestion.checkbox_rememberchoice.caption
 msgid "Remember this choice"
 msgstr "Atcerēties izvēlēto"
-
-#: tfquestion.label_message.caption
-msgctxt "tfquestion.label_message.caption"
-msgid "."
-msgstr "."
 
 #: tfradialblur.caption
 msgctxt "tfradialblur.caption"
@@ -2548,19 +2412,6 @@ msgstr "Bez zudumiem"
 msgid "Quality:"
 msgstr "Kvalitāte:"
 
-#: tfsaveoption.label_0.caption
-msgctxt "tfsaveoption.label_0.caption"
-msgid "0"
-msgstr "0"
-
-#: tfsaveoption.label_1.caption
-msgid "100"
-msgstr "100"
-
-#: tfsaveoption.label_50.caption
-msgid "50"
-msgstr "50"
-
 #: tfsaveoption.label_colordepth.caption
 msgid "Color depth:"
 msgstr "Krasu dziļums:"
@@ -2626,34 +2477,12 @@ msgstr "Piesātinājums"
 msgid "Superformula"
 msgstr "Superformulė"
 
-#: tfsuperformula.label_a.caption
-msgid "a"
-msgstr ""
-
-#: tfsuperformula.label_b.caption
-msgid "b"
-msgstr ""
-
 #: tfsuperformula.label_backcolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_backcolor.caption"
 msgid "Back color"
 msgstr "Pamatnes krāsa"
 
-#: tfsuperformula.label_n1.caption
-msgid "n1"
-msgstr ""
-
-#: tfsuperformula.label_n2.caption
-msgid "n2"
-msgstr ""
-
-#: tfsuperformula.label_n3.caption
-msgid "n3"
-msgstr ""
-
 #: tfsuperformula.label_pencolor.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_pencolor.caption"
 msgid "Pen color"
 msgstr "Otas krāsa"
@@ -2663,7 +2492,6 @@ msgid "Rational"
 msgstr "Racionalus"
 
 #: tfsuperformula.label_size.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_size.caption"
 msgid "Size"
 msgstr "Izmērs"
@@ -2677,7 +2505,6 @@ msgid "Spike overlap"
 msgstr "Spyglių sutapimas"
 
 #: tfsuperformula.label_width.caption
-#, fuzzy
 msgctxt "tfsuperformula.label_width.caption"
 msgid "Width"
 msgstr "Platums"
@@ -2755,7 +2582,6 @@ msgid "Autodetect"
 msgstr "Pašnoteikts"
 
 #: uresourcestrings.rsback
-#, fuzzy
 msgctxt "uresourcestrings.rsback"
 msgid "Back"
 msgstr "Pildījums"
@@ -2930,7 +2756,6 @@ msgid "Dither layer using palette"
 msgstr "Tonēt izmantojot paletes krāsas"
 
 #: uresourcestrings.rsdonate
-#, fuzzy
 msgctxt "uresourcestrings.rsdonate"
 msgid "Donate..."
 msgstr "Ziedot ..."
@@ -3074,7 +2899,6 @@ msgid "Fixed"
 msgstr "Nemainīgs"
 
 #: uresourcestrings.rsflattenimage
-#, fuzzy
 msgctxt "uresourcestrings.rsflattenimage"
 msgid "Flatten image"
 msgstr "Apvienot visus slāņus"
@@ -3162,7 +2986,6 @@ msgid "Icon size"
 msgstr "Ikonas izmērs"
 
 #: uresourcestrings.rsimage
-#, fuzzy
 msgctxt "uresourcestrings.rsimage"
 msgid "Image"
 msgstr "Attēls"
@@ -3431,7 +3254,6 @@ msgid "№"
 msgstr "Nr. "
 
 #: uresourcestrings.rsok
-#, fuzzy
 msgctxt "uresourcestrings.rsok"
 msgid "OK"
 msgstr "Labi"
@@ -3482,15 +3304,9 @@ msgid "Palette options"
 msgstr "Paletes iestatījumi"
 
 #: uresourcestrings.rspen
-#, fuzzy
 msgctxt "uresourcestrings.rspen"
 msgid "Pen"
 msgstr "Līnija"
-
-#: uresourcestrings.rspercent
-msgctxt "uresourcestrings.rspercent"
-msgid "%"
-msgstr "%"
 
 #: uresourcestrings.rsportait
 msgid "Portrait"
@@ -3505,7 +3321,6 @@ msgid "Preset name"
 msgstr "Iestatījumu vārds"
 
 #: uresourcestrings.rspreview
-#, fuzzy
 msgctxt "uresourcestrings.rspreview"
 msgid "Preview"
 msgstr "Priekšskatījums"
@@ -3552,7 +3367,6 @@ msgid "Remove color from palette"
 msgstr "Izņemt krāsu no paletes"
 
 #: uresourcestrings.rsrender
-#, fuzzy
 msgctxt "uresourcestrings.rsrender"
 msgid "Render"
 msgstr "Atveidot"
@@ -3635,8 +3449,6 @@ msgid "Select blend operation"
 msgstr "Izvēlies sapludināšanu"
 
 #: uresourcestrings.rsshift
-#, fuzzy
-#| msgid "Shift"
 msgctxt "uresourcestrings.rsShift"
 msgid "SHIFT"
 msgstr "Shift"
@@ -3680,7 +3492,6 @@ msgid "Are you sure you would like to run this script? The following modules use
 msgstr "Vai esat pārliecināts, ka vēlaties palaist šo skriptu? Šī skripta izmantotie moduļi var būt nedroši: %1"
 
 #: uresourcestrings.rstextoutline
-#, fuzzy
 msgctxt "uresourcestrings.rstextoutline"
 msgid "Text outline"
 msgstr "Burtu apmale"

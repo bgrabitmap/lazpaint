@@ -1,40 +1,49 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: Lazarus LCL\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2010-07-27 17:12+0100\n"
+"PO-Revision-Date: 2018-11-13 10:36+0100\n"
 "Last-Translator: Chronos <robie@centrum.cz>\n"
-"Language-Team: \n"
+"Language-Team: Czech <vaclav@valicek.name>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-Language: Czech\n"
+"Language: cs\n"
+"X-Generator: Poedit 2.2\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: lclstrconsts.hhshelpbrowsernotexecutable
-msgid "Browser %s%s%s not executable."
-msgstr "Prohlížeč %s%s%s není spustitelný."
+#, object-pascal-format
+msgid "Browser \"%s\" not executable."
+msgstr "Prohlížeč \"%s\" není spustitelný."
 
 #: lclstrconsts.hhshelpbrowsernotfound
-msgid "Browser %s%s%s not found."
-msgstr "Prohlížeč %s%s%s nenalezen."
+#, object-pascal-format
+msgid "Browser \"%s\" not found."
+msgstr "Prohlížeč \"%s\" nenalezen."
 
 #: lclstrconsts.hhshelperrorwhileexecuting
-msgid "Error while executing %s%s%s:%s%s"
-msgstr "Chyba během spouštění %s%s%s:%s%s"
+#, object-pascal-format
+msgid "Error while executing \"%s\":%s%s"
+msgstr "Chyba během spouštění \"%s\":%s%s"
 
 #: lclstrconsts.hhshelpnohtmlbrowserfound
 msgid "Unable to find a HTML browser."
 msgstr "Nepodařilo se nalézt HTML prohlížeč."
 
-#: lclstrconsts.hhshelpnohtmlbrowserfoundpleasedefineoneinhelpconfigurehe
-msgid "No HTML Browser found.%sPlease define one in Environment -> Options -> Help -> Help Options"
-msgstr "Nenalezen HTML prohlížeč.%sProsím určete nějaký v Prostředí -> Volby -> Nápověda -> Volby nápovědy"
+#: lclstrconsts.hhshelpnohtmlbrowserfoundpleasedefineone
+#, object-pascal-format
+msgid "No HTML Browser found.%sPlease define one in Tools -> Options -> Help -> Help Options"
+msgstr "HTML prohlížeč nenalezen%sProsím nastav jeden v Nástroje -> Volby -> Nápověda -> Volby Nápovědy"
 
 #: lclstrconsts.hhshelpthehelpdatabasewasunabletofindfile
-msgid "The help database %s%s%s was unable to find file %s%s%s."
-msgstr "Databáze nápovědy %s%s%s nemůže najít soubor %s%s%s."
+#, object-pascal-format
+msgid "The help database \"%s\" was unable to find file \"%s\"."
+msgstr "Databáze nápovědy \"%s\" nemůže najít soubor \"%s\"."
 
 #: lclstrconsts.hhshelpthemacrosinbrowserparamswillbereplacedbytheurl
+#, object-pascal-format
 msgid "The macro %s in BrowserParams will be replaced by the URL."
 msgstr "Makro %s v BrowserParams bude nahrazeno URL."
 
@@ -46,211 +55,36 @@ msgstr "Alt"
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: lclstrconsts.ifsvk_accept
-msgid "Accept"
-msgstr "Přijmout"
-
-#: lclstrconsts.ifsvk_apps
-msgid "application key"
-msgstr "aplikační klávesa"
-
-#: lclstrconsts.ifsvk_back
-msgid "Backspace"
-msgstr "Backspace"
-
-#: lclstrconsts.ifsvk_cancel
-msgctxt "lclstrconsts.ifsvk_cancel"
-msgid "Cancel"
-msgstr "Zrušit"
-
-#: lclstrconsts.ifsvk_capital
-msgid "Capital"
-msgstr "Velké písmena"
-
-#: lclstrconsts.ifsvk_clear
-msgid "Clear"
-msgstr "Vyčistit"
-
-#: lclstrconsts.ifsvk_control
-msgid "Control"
-msgstr "Ovládání"
-
-#: lclstrconsts.ifsvk_convert
-msgid "Convert"
-msgstr "Převést"
-
-#: lclstrconsts.ifsvk_delete
-msgctxt "lclstrconsts.ifsvk_delete"
-msgid "Delete"
-msgstr "Smazat"
-
-#: lclstrconsts.ifsvk_down
-msgctxt "lclstrconsts.ifsvk_down"
-msgid "Down"
-msgstr "Dolů"
-
-#: lclstrconsts.ifsvk_end
-msgctxt "lclstrconsts.ifsvk_end"
-msgid "End"
-msgstr "Konec"
-
-#: lclstrconsts.ifsvk_escape
-msgid "Escape"
-msgstr "Escape"
-
-#: lclstrconsts.ifsvk_execute
-msgid "Execute"
-msgstr "Vykonat"
-
-#: lclstrconsts.ifsvk_final
-msgid "Final"
-msgstr "Konečný"
-
-#: lclstrconsts.ifsvk_hanja
-msgid "Hanja"
-msgstr "Hanja"
+#: lclstrconsts.ifsvk_cmd
+msgid "Cmd"
+msgstr "Cmd"
 
 #: lclstrconsts.ifsvk_help
+msgctxt "lclstrconsts.ifsvk_help"
 msgid "Help"
 msgstr "Nápověda"
 
-#: lclstrconsts.ifsvk_home
-msgctxt "lclstrconsts.ifsvk_home"
-msgid "Home"
-msgstr "Domů"
-
-#: lclstrconsts.ifsvk_insert
-msgctxt "lclstrconsts.ifsvk_insert"
-msgid "Insert"
-msgstr "Vložit"
-
-#: lclstrconsts.ifsvk_junja
-msgid "Junja"
-msgstr "Junja"
-
-#: lclstrconsts.ifsvk_kana
-msgid "Kana"
-msgstr "Kana"
-
-#: lclstrconsts.ifsvk_lbutton
-msgid "Mouse Button Left"
-msgstr "Levé tlačítko myši"
-
-#: lclstrconsts.ifsvk_left
-msgctxt "lclstrconsts.ifsvk_left"
-msgid "Left"
-msgstr "Doleva"
-
-#: lclstrconsts.ifsvk_lwin
-msgid "left windows key"
-msgstr "levá klávesa windows"
-
-#: lclstrconsts.ifsvk_mbutton
-msgid "Mouse Button Middle"
-msgstr "Prostřední tlačítko myši"
-
-#: lclstrconsts.ifsvk_menu
-msgctxt "lclstrconsts.ifsvk_menu"
-msgid "Menu"
-msgstr "Nabídka"
-
-#: lclstrconsts.ifsvk_modechange
-msgid "Mode Change"
-msgstr "Změna režimu"
-
-#: lclstrconsts.ifsvk_next
-msgctxt "lclstrconsts.ifsvk_next"
-msgid "Next"
-msgstr "Další"
-
-#: lclstrconsts.ifsvk_nonconvert
-msgid "Nonconvert"
-msgstr "Nepřevedeitelné"
-
-#: lclstrconsts.ifsvk_numlock
-msgid "Numlock"
-msgstr "Numlock"
-
-#: lclstrconsts.ifsvk_numpad
-msgid "Numpad %d"
-msgstr "Numerická klávesa %d"
-
-#: lclstrconsts.ifsvk_pause
-msgid "Pause key"
-msgstr "Klávesa pouza"
-
-#: lclstrconsts.ifsvk_print
-msgid "Print"
-msgstr "Tisknout"
-
-#: lclstrconsts.ifsvk_prior
-msgctxt "lclstrconsts.ifsvk_prior"
-msgid "Prior"
-msgstr "Předchozí"
-
-#: lclstrconsts.ifsvk_rbutton
-msgid "Mouse Button Right"
-msgstr "Pravé tlačítko myši"
-
-#: lclstrconsts.ifsvk_return
-msgid "Return"
-msgstr "Návrat"
-
-#: lclstrconsts.ifsvk_right
-msgctxt "lclstrconsts.ifsvk_right"
-msgid "Right"
-msgstr "Doprava"
-
-#: lclstrconsts.ifsvk_rwin
-msgid "right windows key"
-msgstr "pravá klávesa windows"
-
-#: lclstrconsts.ifsvk_scroll
-msgid "Scroll"
-msgstr "Posouvat"
-
-#: lclstrconsts.ifsvk_select
-msgid "Select"
-msgstr "Vybrat"
+#: lclstrconsts.ifsvk_meta
+msgid "Meta"
+msgstr "Meta"
 
 #: lclstrconsts.ifsvk_shift
 msgid "Shift"
 msgstr "Shift"
 
-#: lclstrconsts.ifsvk_snapshot
-msgid "Snapshot"
-msgstr "Snímek"
-
-#: lclstrconsts.ifsvk_space
-msgid "Space key"
-msgstr "Mezerník"
-
-#: lclstrconsts.ifsvk_tab
-msgctxt "lclstrconsts.ifsvk_tab"
-msgid "Tab"
-msgstr "Tab"
+#: lclstrconsts.ifsvk_super
+msgid "Super"
+msgstr "Super"
 
 #: lclstrconsts.ifsvk_unknown
 msgid "Unknown"
 msgstr "Neznámé"
 
-#: lclstrconsts.ifsvk_up
-msgctxt "lclstrconsts.ifsvk_up"
-msgid "Up"
-msgstr "Nahoru"
-
-#: lclstrconsts.liscannotexecute
-msgid "can not execute %s"
-msgstr "nelze spustit %s"
-
 #: lclstrconsts.lislclresourcesnotfound
+#, object-pascal-format
 msgctxt "lclstrconsts.lislclresourcesnotfound"
 msgid "Resource %s not found"
 msgstr "Zdroj %s nenalezen"
-
-#: lclstrconsts.lisprogramfilenotfound
-msgid "program file not found %s"
-msgstr "soubor programu %s nenalezen "
 
 #: lclstrconsts.rs3ddkshadowcolorcaption
 msgid "3D Dark Shadow"
@@ -261,7 +95,6 @@ msgid "3D Light"
 msgstr "3D světlo"
 
 #: lclstrconsts.rsacontrolcannothaveitselfasparent
-#| msgid "A control can't have itself as parent"
 msgid "A control can't have itself as a parent"
 msgstr "Prvek nemůže mít sebe jako rodiče"
 
@@ -274,6 +107,7 @@ msgid "Active Caption"
 msgstr "Aktivní titulek"
 
 #: lclstrconsts.rsallfiles
+#, object-pascal-format
 msgid "All files (%s)|%s|%s"
 msgstr "Všechny soubory (%s)|%s|%s"
 
@@ -285,6 +119,11 @@ msgstr "Pracovní prostředí aplikace"
 msgid "Aqua"
 msgstr "Vodní"
 
+#: lclstrconsts.rsascannothaveasparent
+#, object-pascal-format
+msgid "Class %s cannot have %s as parent."
+msgstr "Třída %s nemůže mít jako rodiče %s."
+
 #: lclstrconsts.rsbackgroundcolorcaption
 msgid "Desktop"
 msgstr "Plocha"
@@ -294,7 +133,9 @@ msgid "Backward"
 msgstr "Nazpět"
 
 #: lclstrconsts.rsbitmaps
-msgid "Bitmaps"
+#, fuzzy
+#| msgid "Bitmaps"
+msgid "Bitmap Files"
 msgstr "Bitové mapy"
 
 #: lclstrconsts.rsblackcolorcaption
@@ -351,28 +192,43 @@ msgid "Case sensitive"
 msgstr "Rozlišovat velká/malá"
 
 #: lclstrconsts.rscontrolclasscantcontainchildclass
+#, object-pascal-format
 msgid "Control of class '%s' can't have control of class '%s' as a child"
 msgstr "Prvek třídy '%s' nemůže mít prvek třídy '%s' jako dítě"
 
-#: lclstrconsts.rscontrolhasnoparentwindow
-msgid "Control '%s' has no parent window"
-msgstr "Prvek '%s' nemá rodičovské okno"
+#: lclstrconsts.rscontrolhasnoparentformorframe
+#, object-pascal-format
+msgid "Control '%s' has no parent form or frame"
+msgstr "Prvek '%s' nemá rodičovský formulář nebo rámec"
+
+#: lclstrconsts.rscontrolisnotaparent
+#, object-pascal-format
+msgid "'%s' is not a parent of '%s'"
+msgstr "\"%s\" není předchůdcem \"%s\""
 
 #: lclstrconsts.rscreamcolorcaption
 msgid "Cream"
 msgstr "Krémová"
 
-#: lclstrconsts.rscreatinggdbcatchableerror
-msgid "Creating gdb catchable error:"
-msgstr "Vytvářím chytatelnou chybu gdb:"
-
 #: lclstrconsts.rscursor
-msgid "Cursor"
+#, fuzzy
+#| msgid "Cursor"
+msgid "Cursor Files"
 msgstr "Ukazatel"
 
 #: lclstrconsts.rscustomcolorcaption
 msgid "Custom ..."
 msgstr "Vlastní..."
+
+#: lclstrconsts.rsdatetoolarge
+#, object-pascal-format
+msgid "Date cannot be past %s"
+msgstr ""
+
+#: lclstrconsts.rsdatetoosmall
+#, object-pascal-format
+msgid "Date cannot be before %s"
+msgstr ""
 
 #: lclstrconsts.rsdefaultcolorcaption
 msgid "Default"
@@ -399,15 +255,22 @@ msgstr "Adresář"
 msgid "&Directory"
 msgstr "&Adresář"
 
-#: lclstrconsts.rsdocking
-msgid "Docking"
-msgstr "Ukotvení"
+#: lclstrconsts.rsdocopy
+msgctxt "lclstrconsts.rsdocopy"
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: lclstrconsts.rsdopaste
+msgctxt "lclstrconsts.rsdopaste"
+msgid "Paste"
+msgstr "Vložit"
 
 #: lclstrconsts.rsduplicateiconformat
 msgid "Duplicate icon format."
-msgstr "Zdvojený formát ikony."
+msgstr "Duplicitní formát ikony."
 
 #: lclstrconsts.rseditrecordhint
+msgctxt "lclstrconsts.rseditrecordhint"
 msgid "Edit"
 msgstr "Upravit"
 
@@ -421,20 +284,14 @@ msgid "Error"
 msgstr "Chyba"
 
 #: lclstrconsts.rserrorcreatingdevicecontext
+#, object-pascal-format
 msgid "Error creating device context for %s.%s"
 msgstr "Chyba vytváření kontextu zařízení %s.%s"
 
-#: lclstrconsts.rserrorinlcl
-msgid "ERROR in LCL: "
-msgstr "CHYBA v LCL:"
-
 #: lclstrconsts.rserroroccurredinataddressframe
+#, object-pascal-format
 msgid "Error occurred in %s at %sAddress %s%s Frame %s"
 msgstr "Nastala chyba v %s na %sAdresa %s%s Rámec %s"
-
-#: lclstrconsts.rserrorreadingproperty
-msgid "Error reading %s%s%s: %s"
-msgstr "Chyba čtení %s%s%s: %s"
 
 #: lclstrconsts.rserrorwhilesavingbitmap
 msgid "Error while saving bitmap."
@@ -449,10 +306,12 @@ msgid "Directory must exist"
 msgstr "Adresář musí existovat"
 
 #: lclstrconsts.rsfddirectorynotexist
+#, object-pascal-format
 msgid "The directory \"%s\" does not exist."
 msgstr "Adresář \"%s\" neexistuje."
 
 #: lclstrconsts.rsfdfilealreadyexists
+#, object-pascal-format
 msgid "The file \"%s\" already exists. Overwrite ?"
 msgstr "Soubor \"%s\" již existuje. Přepsat ?"
 
@@ -461,10 +320,12 @@ msgid "File must exist"
 msgstr "Soubor musí existovat"
 
 #: lclstrconsts.rsfdfilenotexist
+#, object-pascal-format
 msgid "The file \"%s\" does not exist."
 msgstr "Soubor \"%s\" neexistuje."
 
 #: lclstrconsts.rsfdfilereadonly
+#, object-pascal-format
 msgid "The file \"%s\" is not writable."
 msgstr "Soubor \"%s\" není zapisovatelný."
 
@@ -489,6 +350,7 @@ msgid "Path must exist"
 msgstr "Cesta musí existovat"
 
 #: lclstrconsts.rsfdpathnoexist
+#, object-pascal-format
 msgid "The path \"%s\" does not exist."
 msgstr "Cesta \"%s\" neexistuje."
 
@@ -497,12 +359,18 @@ msgid "Select Directory"
 msgstr "Vybrat adresář"
 
 #: lclstrconsts.rsfileinfofilenotfound
+#, object-pascal-format
 msgid "(file not found: \"%s\")"
 msgstr "(soubor nenalezen: \"%s\")"
 
 #: lclstrconsts.rsfileinformation
 msgid "File information"
 msgstr "Informace o souboru"
+
+#: lclstrconsts.rsfilter
+msgctxt "lclstrconsts.rsfilter"
+msgid "(filter)"
+msgstr "(filtr)"
 
 #: lclstrconsts.rsfind
 msgid "Find"
@@ -517,18 +385,24 @@ msgid "First"
 msgstr "První"
 
 #: lclstrconsts.rsfixedcolstoobig
-msgid "FixedCols can't be >= ColCount"
-msgstr "FixedCols nemůže být >= ColCount"
+msgid "FixedCols can't be > ColCount"
+msgstr "FixedCols nemůže být > ColCount"
 
 #: lclstrconsts.rsfixedrowstoobig
-msgid "FixedRows can't be >= RowCount"
-msgstr "FixedRows nemůže být >= RowCount"
+msgid "FixedRows can't be > RowCount"
+msgstr "FixedRows nemůže být > RowCount"
 
 #: lclstrconsts.rsformcolorcaption
 msgid "Form"
 msgstr "Formulář"
 
+#: lclstrconsts.rsformresourcesnotfoundforresourcelessformscreatenew
+#, object-pascal-format
+msgid "Form resource %s not found. For resourceless forms CreateNew constructor must be used. See the global variable RequireDerivedFormResource."
+msgstr "Zdroj formuláře %s nenalezen. Pro formuláře bez zdroje musí být použit konstruktor CreateNew. Podívejte se na globální proměnnou RequireDerivedFormResource."
+
 #: lclstrconsts.rsformstreamingerror
+#, object-pascal-format
 msgid "Form streaming \"%s\" error: %s"
 msgstr "Chyba zřetězení \"%s\" chyba: %s"
 
@@ -541,28 +415,36 @@ msgid "Fuchsia"
 msgstr "Fuksiová"
 
 #: lclstrconsts.rsgdkoptiondebug
-msgid "--gdk-debug flags     Turn on specific GDK trace/debug messages."
-msgstr ""
+#, fuzzy
+#| msgid "--gdk-debug flags     Turn on specific GDK trace/debug messages."
+msgid "Turn on specific GDK trace/debug messages."
+msgstr "--gdk-debug flags     Zapnout specifické ladící/sledovací zprávy GDK."
 
 #: lclstrconsts.rsgdkoptionnodebug
-msgid "--gdk-no-debug flags  Turn off specific GDK trace/debug messages."
-msgstr ""
+#, fuzzy
+#| msgid "--gdk-no-debug flags  Turn off specific GDK trace/debug messages."
+msgid "Turn off specific GDK trace/debug messages."
+msgstr "--gdk-no-debug flags  Vypnout specifické ladící/sledovací zprávy GDK."
 
 #: lclstrconsts.rsgif
-msgid "Graphics Interchange Format"
+#, fuzzy
+#| msgid "Graphics Interchange Format"
+msgid "Graphics Interchange Format Files"
 msgstr "Graphics Interchange Format"
 
 #: lclstrconsts.rsgoptionfatalwarnings
-msgid "--g-fatal-warnings    Warnings and errors generated by Gtk+/GDK will halt the application."
-msgstr ""
+#, fuzzy
+#| msgid "--g-fatal-warnings    Warnings and errors generated by Gtk+/GDK will halt the application."
+msgid "Warnings and errors generated by Gtk+/GDK will halt the application."
+msgstr "--g-fatal-warnings    Varování a chyby generované Gtk+/GDK ukončí aplikaci."
 
 #: lclstrconsts.rsgradientactivecaptioncolorcaption
 msgid "Gradient Active Caption"
-msgstr ""
+msgstr "Gradient Aktivního popisku"
 
 #: lclstrconsts.rsgradientinactivecaptioncolorcaption
 msgid "Gradient Inactive Caption"
-msgstr ""
+msgstr "Gradient Neaktivního Popisku"
 
 #: lclstrconsts.rsgraphic
 msgid "Graphic"
@@ -580,9 +462,17 @@ msgstr "Šedý text"
 msgid "Green"
 msgstr "Zelená"
 
-#: lclstrconsts.rsgridfiledoesnotexists
-msgid "Grid file doesn't exists"
+#: lclstrconsts.rsgridfiledoesnotexist
+msgid "Grid file doesn't exist"
 msgstr "Soubor mřížky neexistuje"
+
+#: lclstrconsts.rsgridhasnocols
+msgid "Cannot insert rows into a grid when it has no columns"
+msgstr "Nelze vložit řádky do mřížky, když nemá sloupce"
+
+#: lclstrconsts.rsgridhasnorows
+msgid "Cannot insert columns into a grid when it has no rows"
+msgstr "Nelze vložit sloupce do mřížky, když nemá řádky"
 
 #: lclstrconsts.rsgridindexoutofrange
 msgid "Grid index out of range."
@@ -590,7 +480,7 @@ msgstr "Index mřížky mimo rozsah."
 
 #: lclstrconsts.rsgroupindexcannotbelessthanprevious
 msgid "GroupIndex cannot be less than a previous menu item's GroupIndex"
-msgstr "GroupIndex nemůže být menší než předchozí GroupIndex položky menu"
+msgstr "GroupIndex nemůže být menší než předchozí GroupIndex položky nabídky"
 
 #: lclstrconsts.rsgtkfilter
 msgid "Filter:"
@@ -601,51 +491,75 @@ msgid "History:"
 msgstr "Historie:"
 
 #: lclstrconsts.rsgtkoptionclass
-msgid "--class classname     Following Xt conventions, the class of a program is the program name with the initial character capitalized. For example, the classname for gimp is \"Gimp\". If --class is specified, the class of the program will be set to \"classname\"."
-msgstr ""
+#, fuzzy
+#| msgid "--class classname     Following Xt conventions, the class of a program is the program name with the initial character capitalized. For example, the classname for gimp is \"Gimp\". If --class is specified, the class of the program will be set to \"classname\"."
+msgid "Following Xt conventions, the class of a program is the program name with the initial character capitalized. For example, the classname for gimp is \"Gimp\". If --class is specified, the class of the program will be set to \"classname\"."
+msgstr "--class classname     Následujíce Xt konvence, třída programu je název programu s prvním písmenkem velkým. Například, \"classname\" pro gimp je \"Gimp\". Pokud specifikujeme parametr --class, třída programu bude \"classname\""
 
 #: lclstrconsts.rsgtkoptiondebug
-msgid "--gtk-debug flags     Turn on specific Gtk+ trace/debug messages."
-msgstr ""
+#, fuzzy
+#| msgid "--gtk-debug flags     Turn on specific Gtk+ trace/debug messages."
+msgid "Turn on specific Gtk+ trace/debug messages."
+msgstr "--gtk-debug flags     Zapnout specifické ladící/sledovací zprávy Gtk+"
 
 #: lclstrconsts.rsgtkoptiondisplay
-msgid "--display h:s:d       Connect to the specified X server, where \"h\" is the hostname, \"s\" is the server number (usually 0), and \"d\" is the display number (typically omitted). If --display is not specified, the DISPLAY environment variable is used."
-msgstr ""
+#, fuzzy
+#| msgid "--display h:s:d       Connect to the specified X server, where \"h\" is the hostname, \"s\" is the server number (usually 0), and \"d\" is the display number (typically omitted). If --display is not specified, the DISPLAY environment variable is used."
+msgid "Connect to the specified X server, where \"h\" is the hostname, \"s\" is the server number (usually 0), and \"d\" is the display number (typically omitted). If --display is not specified, the DISPLAY environment variable is used."
+msgstr "--display h:s:d       Připojit k zadanému X serveru, kde \"h\" je jméno hosta, \"s\" je číslo serveru (většinou 0), a \"d\" je číslo displeje (většinou se nezadává). Pokud nezadáme --display, použije se obsah proměnné DISPLAY z prostředí."
 
 #: lclstrconsts.rsgtkoptionmodule
-msgid "--gtk-module module   Load the specified module at startup."
-msgstr ""
+#, fuzzy
+#| msgid "--gtk-module module   Load the specified module at startup."
+msgid "Load the specified module at startup."
+msgstr "--gtk-module module   Načíst zadaný modul při startu."
 
 #: lclstrconsts.rsgtkoptionname
-msgid "--name programe       Set program name to \"progname\". If not specified, program name will be set to ParamStrUTF8(0)."
-msgstr ""
+#, fuzzy
+#| msgid "--name programe       Set program name to \"progname\". If not specified, program name will be set to ParamStrUTF8(0)."
+msgid "Set program name to \"progname\". If not specified, program name will be set to ParamStrUTF8(0)."
+msgstr "--name programe       Nastaví jméno programu na \"progname\". Pokud se nezadá, použije se ParamStrUTF8(0)."
 
 #: lclstrconsts.rsgtkoptionnodebug
-msgid "--gtk-no-debug flags  Turn off specific Gtk+ trace/debug messages."
-msgstr ""
+#, fuzzy
+#| msgid "--gtk-no-debug flags  Turn off specific Gtk+ trace/debug messages."
+msgid "Turn off specific Gtk+ trace/debug messages."
+msgstr "--gtk-no-debug flags  Vypnout zadané ladící/sledovací zprávy Gtk+."
 
 #: lclstrconsts.rsgtkoptionnotransient
-msgid "--lcl-no-transient    Do not set transient order for modal forms"
-msgstr ""
+#, fuzzy
+#| msgid "--lcl-no-transient    Do not set transient order for modal forms"
+msgid "Do not set transient order for modal forms."
+msgstr "--lcl-no-transient    Nenastavovat přechodné pořadí pro modální formuláře."
 
 #: lclstrconsts.rsgtkoptionnoxshm
-msgid "--no-xshm             Disable use of the X Shared Memory Extension."
-msgstr ""
+#, fuzzy
+#| msgid "--no-xshm             Disable use of the X Shared Memory Extension."
+msgid "Disable use of the X Shared Memory Extension."
+msgstr "--no-xshm             Vypnout použití rozšíření X Shared Memory Extension."
 
 #: lclstrconsts.rsgtkoptionsync
-msgid "--sync                Call XSynchronize (display, True) after the Xserver connection has been established. This makes debugging X protocol errors easier, because X request buffering will be disabled and X errors will be received immediately after the protocol request that generated the error has been processed by the X server."
-msgstr ""
+#, fuzzy
+#| msgid "--sync                Call XSynchronize (display, True) after the Xserver connection has been established. This makes debugging X protocol errors easier, because X request buffering will be disabled and X errors will be received immediately after the protocol request that generated the error has been processed by the X server."
+msgid "Call XSynchronize (display, True) after the Xserver connection has been established. This makes debugging X protocol errors easier, because X request buffering will be disabled and X errors will be received immediately after the protocol request that generated the error has been processed by the X server."
+msgstr "--sync                Volat XSynchronize (displej, True) po stabilizaci připojení k X Serveru. Toto dělá ladění chyb X protokolu jednodušší, protože kešování X žádostí bude vypnuto a chyby X budou doručeny okamžitě po žádosti, která vyvolala chybu."
+
+#: lclstrconsts.rshelp
+msgctxt "lclstrconsts.rshelp"
+msgid "Help"
+msgstr "Nápověda"
 
 #: lclstrconsts.rshelpalreadyregistered
+#, object-pascal-format
 msgid "%s: Already registered"
 msgstr "%s: Již zaregistrováno"
 
 #: lclstrconsts.rshelpcontextnotfound
-msgid "Help Context not found"
-msgstr "Kontext nápovědy nenalezen"
+msgid "A help database was found for this topic, but this topic was not found"
+msgstr "Databáze pro téma nalezena ale téma v databázi ne"
 
 #: lclstrconsts.rshelpdatabasenotfound
-msgid "Help Database not found"
+msgid "There is no help database installed for this topic"
 msgstr "Databáze nápovědy nenalezena"
 
 #: lclstrconsts.rshelperror
@@ -653,46 +567,65 @@ msgid "Help Error"
 msgstr "Chyba nápovědy"
 
 #: lclstrconsts.rshelphelpcontextnotfound
+#, object-pascal-format
 msgid "Help context %s not found."
 msgstr "Kontext nápovědy %s nenalezen."
 
 #: lclstrconsts.rshelphelpcontextnotfoundindatabase
-msgid "Help context %s not found in Database %s%s%s."
-msgstr "Kontext nápovědy %s nenalezen v databázi %s%s%s."
+#, object-pascal-format
+msgid "Help context %s not found in Database \"%s\"."
+msgstr "Kontext nápovědy %s nenalezen v databázi \"%s\"."
 
 #: lclstrconsts.rshelphelpdatabasedidnotfoundaviewerforahelppageoftype
-msgid "Help Database %s%s%s did not found a viewer for a help page of type %s"
-msgstr "Databáze nápovědy %s%s%s nenalezla prohlížeč pro stránku nápovědy typu %s"
+#, object-pascal-format
+msgid "Help Database \"%s\" did not find a viewer for a help page of type %s"
+msgstr "Databáze nápovědy \"%s\" nenalezla prohlížeč pro stránku nápovědy typu %s"
 
 #: lclstrconsts.rshelphelpdatabasenotfound
-msgid "Help Database %s%s%s not found"
-msgstr "Databáze nápovědy %s%s%s nenalezena"
+#, object-pascal-format
+msgid "Help Database \"%s\" not found"
+msgstr "Databáze nápovědy \"%s\" nenalezena"
+
+#: lclstrconsts.rshelphelpfordirectivenotfound
+#, object-pascal-format
+msgid "Help for directive \"%s\" not found."
+msgstr "Nápověda pro direktivu \"%s\" nenalezena"
+
+#: lclstrconsts.rshelphelpfordirectivenotfoundindatabase
+#, object-pascal-format
+msgid "Help for directive \"%s\" not found in Database \"%s\"."
+msgstr "Nápověda pro direktivu \"%s\" nenalezena v databázi \"%s\"."
 
 #: lclstrconsts.rshelphelpkeywordnotfound
-msgid "Help keyword %s%s%s not found."
-msgstr "Klíčové slovo %s%s%s nenalezeno."
+#, object-pascal-format
+msgid "Help keyword \"%s\" not found."
+msgstr "Klíčové slovo \"%s\" nenalezeno."
 
 #: lclstrconsts.rshelphelpkeywordnotfoundindatabase
-msgid "Help keyword %s%s%s not found in Database %s%s%s."
-msgstr "Klíčové slovo %s%s%s nebylo nalezeno v Databázi %s%s%s"
+#, object-pascal-format
+msgid "Help keyword \"%s\" not found in Database \"%s\"."
+msgstr "Klíčové slovo \"%s\" nebylo nalezeno v Databázi \"%s\""
 
 #: lclstrconsts.rshelphelpnodehasnohelpdatabase
-msgid "Help node %s%s%s has no Help Database"
-msgstr "Uzel nápovědy %s%s%s nemá Databázi nápovědy"
+#, object-pascal-format
+msgid "Help node \"%s\" has no Help Database"
+msgstr "Uzel nápovědy \"%s\" nemá Databázi nápovědy"
 
 #: lclstrconsts.rshelpnohelpfoundforsource
+#, object-pascal-format
 msgid "No help found for line %d, column %d of %s."
 msgstr "Nápověda nenalezena pro řádek %d, sloupce %d pro %s."
 
 #: lclstrconsts.rshelpnohelpnodesavailable
-msgid "No help nodes available"
+msgid "No help entries available for this topic"
 msgstr "Uzly nápovědy nejsou dostupné"
 
 #: lclstrconsts.rshelpnotfound
-msgid "Help not found"
-msgstr "Nápověda nenalezena"
+msgid "No help found for this topic"
+msgstr "Nápověda pro téma nenalezena"
 
 #: lclstrconsts.rshelpnotregistered
+#, object-pascal-format
 msgid "%s: Not registered"
 msgstr "%s: Neregistrováno"
 
@@ -701,16 +634,21 @@ msgid "Help Selector Error"
 msgstr "Chyba výběru nápovědy"
 
 #: lclstrconsts.rshelpthereisnoviewerforhelptype
-msgid "There is no viewer for help type %s%s%s"
-msgstr "Pro typ %s%s%s není prohlížeč"
+#, object-pascal-format
+msgid "There is no viewer for help type \"%s\""
+msgstr "Pro typ \"%s\" není prohlížeč"
 
 #: lclstrconsts.rshelpviewererror
 msgid "Help Viewer Error"
 msgstr "Chyba prohlížeče nápovědy"
 
 #: lclstrconsts.rshelpviewernotfound
-msgid "Help Viewer not found"
-msgstr "Prohlížeč nápovědy nenalezen"
+msgid "No viewer was found for this type of help content"
+msgstr "Prohlížeč nápovědy nenalezen pro tento typ"
+
+#: lclstrconsts.rshidedetails
+msgid "Hide details"
+msgstr ""
 
 #: lclstrconsts.rshighlightcolorcaption
 msgid "Highlight"
@@ -722,14 +660,18 @@ msgstr "Zvýrazněný text"
 
 #: lclstrconsts.rshotlightcolorcaption
 msgid "Hot Light"
-msgstr ""
+msgstr "Hot Light"
 
 #: lclstrconsts.rsicns
-msgid "Mac OS X Icon"
-msgstr "Zdroj ikony OSX"
+#, fuzzy
+#| msgid "Mac OS X Icon"
+msgid "macOS Icon Files"
+msgstr "Zdroj ikony OS X"
 
 #: lclstrconsts.rsicon
-msgid "Icon"
+#, fuzzy
+#| msgid "Icon"
+msgid "Icon Files"
 msgstr "Ikona"
 
 #: lclstrconsts.rsiconimageempty
@@ -771,10 +713,17 @@ msgid "Inactive Caption"
 msgstr "Neaktivní titulek"
 
 #: lclstrconsts.rsindexoutofbounds
+#, object-pascal-format
 msgid "%s Index %d out of bounds 0 .. %d"
 msgstr "%s Index %d mimo rozsahy 0 .. %d"
 
+#: lclstrconsts.rsindexoutofboundsminusone
+#, object-pascal-format
+msgid "%s Index %d out of bounds -1 .. %d"
+msgstr ""
+
 #: lclstrconsts.rsindexoutofrange
+#, object-pascal-format
 msgid "Index Out of range Cell[Col=%d Row=%d]"
 msgstr "Index mimo rozsah Buňka[Sloupec=%d Řádek=%d]"
 
@@ -792,10 +741,12 @@ msgid "Insert"
 msgstr "Vložit"
 
 #: lclstrconsts.rsinvaliddate
+#, object-pascal-format
 msgid "Invalid Date : %s"
 msgstr "Neplatný Datum: %s"
 
 #: lclstrconsts.rsinvaliddaterangehint
+#, object-pascal-format
 msgid "Invalid Date: %s. Must be between %s and %s"
 msgstr "Neplatný datum: %s. Musí být mezi %s a %s"
 
@@ -812,11 +763,14 @@ msgid "Invalid stream format"
 msgstr "Neplatný formát proudu"
 
 #: lclstrconsts.rsisalreadyassociatedwith
+#, object-pascal-format
 msgid "%s is already associated with %s"
 msgstr "%s již je přidružen k %s"
 
 #: lclstrconsts.rsjpeg
-msgid "Joint Picture Expert Group"
+#, fuzzy
+#| msgid "Joint Picture Expert Group"
+msgid "JPEG Files"
 msgstr "Joint Picture Expert Group"
 
 #: lclstrconsts.rslastrecordhint
@@ -828,12 +782,91 @@ msgid "Lime"
 msgstr "Citrusová"
 
 #: lclstrconsts.rslistindexexceedsbounds
+#, object-pascal-format
 msgid "List index exceeds bounds (%d)"
 msgstr "Index seznamu překročil meze (%d)"
 
-#: lclstrconsts.rslistmustbeempty
-msgid "List must be empty"
-msgstr "Seznam musí být prázdný"
+#: lclstrconsts.rsmacoscolordialogmbpick
+msgid "Pick"
+msgstr ""
+
+#: lclstrconsts.rsmacoseditmenu
+msgctxt "lclstrconsts.rsmacoseditmenu"
+msgid "Edit"
+msgstr "Upravit"
+
+#: lclstrconsts.rsmacoseditmenucopy
+msgctxt "lclstrconsts.rsmacoseditmenucopy"
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: lclstrconsts.rsmacoseditmenucut
+msgid "Cut"
+msgstr "Vyjmout"
+
+#: lclstrconsts.rsmacoseditmenupaste
+msgctxt "lclstrconsts.rsmacoseditmenupaste"
+msgid "Paste"
+msgstr "Vložit"
+
+#: lclstrconsts.rsmacoseditmenuredo
+msgid "Redo"
+msgstr "Krok vpřed"
+
+#: lclstrconsts.rsmacoseditmenuselectall
+msgid "Select All"
+msgstr "Vybrat vše"
+
+#: lclstrconsts.rsmacoseditmenuundo
+msgid "Undo"
+msgstr "Krok zpět"
+
+#: lclstrconsts.rsmacosfiledialogpackageswitchtips
+msgid "Treat File Packages (such as *.app files) as Directories to access their internal files"
+msgstr ""
+
+#: lclstrconsts.rsmacosfiledialogpackageswitchtitle
+msgid "Show File Package Contents"
+msgstr ""
+
+#: lclstrconsts.rsmacosfileformat
+msgid "File Format:"
+msgstr ""
+
+#: lclstrconsts.rsmacosfontdialogmbselect
+msgid "Select"
+msgstr ""
+
+#: lclstrconsts.rsmacosmenuabout
+#, object-pascal-format
+msgid "About %s"
+msgstr "O aplikaci %s"
+
+#: lclstrconsts.rsmacosmenuhide
+#, object-pascal-format
+msgid "Hide %s"
+msgstr "Skrýt %s"
+
+#: lclstrconsts.rsmacosmenuhideothers
+msgid "Hide Others"
+msgstr "Skrýt ostatní"
+
+#: lclstrconsts.rsmacosmenupreferences
+msgid "Preferences..."
+msgstr "Předvolby..."
+
+#: lclstrconsts.rsmacosmenuquit
+#, object-pascal-format
+msgid "Quit %s"
+msgstr "Ukončit %s"
+
+#: lclstrconsts.rsmacosmenuservices
+msgid "Services"
+msgstr "Služby"
+
+#: lclstrconsts.rsmacosmenushowall
+msgid "Show All"
+msgstr "Ukázat vše"
 
 #: lclstrconsts.rsmarooncolorcaption
 msgid "Maroon"
@@ -898,7 +931,7 @@ msgstr "&Ano"
 
 #: lclstrconsts.rsmbyestoall
 msgid "Yes to &All"
-msgstr "Ano všem"
+msgstr "Ano &všem"
 
 #: lclstrconsts.rsmedgraycolorcaption
 msgid "Medium Gray"
@@ -906,7 +939,7 @@ msgstr "Středně šedá"
 
 #: lclstrconsts.rsmenubarcolorcaption
 msgid "Menu Bar"
-msgstr "Lišta menu"
+msgstr "Lišta nabídky"
 
 #: lclstrconsts.rsmenucolorcaption
 msgctxt "lclstrconsts.rsmenucolorcaption"
@@ -915,11 +948,11 @@ msgstr "Nabídka"
 
 #: lclstrconsts.rsmenuhighlightcolorcaption
 msgid "Menu Highlight"
-msgstr "Zvýraznění menu"
+msgstr "Zvýraznění nabídky"
 
 #: lclstrconsts.rsmenutextcolorcaption
 msgid "Menu Text"
-msgstr "Text menu"
+msgstr "Text nabídky"
 
 #: lclstrconsts.rsmodified
 msgid "  modified "
@@ -984,39 +1017,43 @@ msgid "Select a date"
 msgstr "Vybrat datum"
 
 #: lclstrconsts.rspixmap
-msgid "Pixmap"
+#, fuzzy
+#| msgid "Pixmap"
+msgid "Pixmap Files"
 msgstr "Pixmapa"
 
-#: lclstrconsts.rsportablebitmap
-msgid "Portable BitMap"
-msgstr "Přenosná BitMapa"
-
-#: lclstrconsts.rsportablegraymap
-msgid "Portable GrayMap"
-msgstr "Přenositelná MapaŠedi"
-
 #: lclstrconsts.rsportablenetworkgraphic
-msgid "Portable Network Graphic"
+#, fuzzy
+#| msgid "Portable Network Graphic"
+msgid "PNG Files"
 msgstr "Portable Network Graphic"
 
 #: lclstrconsts.rsportablepixmap
-msgid "Portable PixMap"
+#, fuzzy
+#| msgid "Portable PixMap"
+msgid "Portable Pixmap Files"
 msgstr "Přenositelná PixMapa"
 
 #: lclstrconsts.rspostrecordhint
 msgid "Post"
 msgstr "Odeslat"
 
-#: lclstrconsts.rspressoktoignoreandriskdatacorruptionpresscanceltok
-msgid "%s%sPress OK to ignore and risk data corruption.%sPress Cancel to kill the program."
-msgstr "%s%sStiskněte OK k ignorování a riskování poškození dat.%sStiskněte Zrušit k zabití programu."
+#: lclstrconsts.rspressoktoignoreandriskdatacorruptionpressaborttok
+#, object-pascal-format
+msgid "%s%sPress OK to ignore and risk data corruption.%sPress Abort to kill the program."
+msgstr "%s%sStiskněte OK pro ignorování a riskování poškození dat.%sStiskněte Přerušit pro zabití programu."
 
 #: lclstrconsts.rspriorrecordhint
 msgctxt "lclstrconsts.rspriorrecordhint"
 msgid "Prior"
 msgstr "Předchozí"
 
+#: lclstrconsts.rspromptonreplace
+msgid "Prompt on replace"
+msgstr "Dotázat se před nahrazením"
+
 #: lclstrconsts.rspropertydoesnotexist
+#, object-pascal-format
 msgid "Property %s does not exist"
 msgstr "Vlastnost %s neexistuje"
 
@@ -1024,93 +1061,141 @@ msgstr "Vlastnost %s neexistuje"
 msgid "Purple"
 msgstr "Fialová"
 
-#: lclstrconsts.rsqtoptiondograb
-msgid "-dograb (only under X11), running under a debugger can cause an implicit -nograb, use -dograb to override. Need QT_DEBUG."
+#: lclstrconsts.rsqtoptiondisableaccurateframe
+msgid "Disables fully accurate window frame under X11. This feature is implemented for Qt, Qt5 and Gtk2 interfaces and used mostly by GetWindowRect()."
 msgstr ""
+
+#: lclstrconsts.rsqtoptiondograb
+#, fuzzy
+#| msgid "-dograb (only under X11), running under a debugger can cause an implicit -nograb, use -dograb to override. Need QT_DEBUG."
+msgid "Running under a debugger can cause an implicit -nograb, use -dograb to override. Works only under X11, needs QT_DEBUG."
+msgstr "-dograb (pouze pod X11), běh v ladiče může vyústit v implicitní --nograb, použijte -dograb k přepisu. Potřebujete QT_DEBUG."
 
 #: lclstrconsts.rsqtoptiongraphicsstyle
-msgid "-graphicssystem param, sets the backend to be used for on-screen widgets and QPixmaps. Available options are native, raster and opengl. OpenGL is still unstable."
-msgstr ""
+#, fuzzy
+#| msgid "-graphicssystem param, sets the backend to be used for on-screen widgets and QPixmaps. Available options are native, raster and opengl. OpenGL is still unstable."
+msgid "Sets the backend to be used for on-screen widgets and QPixmaps. Available options are native, raster and opengl. OpenGL is still unstable."
+msgstr "-graphicssystem param, nastaví backend k použití pro widgety a QPixmaps na obrazovce. Dostupné volby jsou native, raster a opengl. OpenGL je stále nestabilní."
 
 #: lclstrconsts.rsqtoptionnograb
-msgid "-nograb, tells Qt that it must never grab the mouse or the keyboard. Need QT_DEBUG."
-msgstr ""
+#, fuzzy
+#| msgid "-nograb, tells Qt that it must never grab the mouse or the keyboard. Need QT_DEBUG."
+msgid "Tells Qt that it must never grab the mouse or the keyboard. Needs QT_DEBUG."
+msgstr "-nograb říká Qt že nemá nikdy zabírat klávesnici a myš. Potřebujete QT_DEBUG."
 
 #: lclstrconsts.rsqtoptionreverse
-msgid "-reverse, sets the application's layout direction to Qt::RightToLeft."
-msgstr ""
+#, fuzzy
+#| msgid "-reverse, sets the application's layout direction to Qt::RightToLeft."
+msgid "Sets the application's layout direction to Qt::RightToLeft."
+msgstr "-reverse, nastavuje směr rozložení aplikace na Qt::RightToLeft."
 
 #: lclstrconsts.rsqtoptionsession
-msgid "-session session, restores the application from an earlier session."
-msgstr ""
+#, fuzzy
+#| msgid "-session session, restores the application from an earlier session."
+msgid "Restores the application from an earlier session."
+msgstr "-session session - obnovuje aplikaci z dřívějšího sezení"
 
 #: lclstrconsts.rsqtoptionstyle
-msgid "-style style or -style=style, sets the application GUI style. Possible values are motif, windows, and platinum. If you compiled Qt with additional styles or have additional styles as plugins these will be available to the -style  command line option. NOTE: Not all styles are available on all platforms. If style param does not exist Qt will start an application with default common style (windows)."
-msgstr ""
+#, fuzzy
+#| msgid "-style style or -style=style, sets the application GUI style. Possible values are motif, windows, and platinum. If you compiled Qt with additional styles or have additional styles as plugins these will be available to the -style  command line option. NOTE: Not all styles are available on all platforms. If style param does not exist Qt will start an application with default common style (windows)."
+msgid "Sets the application GUI style. Possible values are motif, windows, and platinum. If you compiled Qt with additional styles or have additional styles as plugins these will be available to the -style command line option. NOTE: Not all styles are available on all platforms. If style param does not exist Qt will start an application with default common style (windows)."
+msgstr "-style style nebo -style=style - nastavuje GUI styl aplikace. Možné hodnoty jsou motif, windows a platinum. Pokud jste kompiloval Qt s přidanými styly nebo máte přidané styly jako pluginy, potom budou též dostupné jako volba pro tento parametr. POZOR: Ne všechny styly jsou dostupné na všech platformách - pokud styl neexistuje, Qt spustí aplikaci s vlastním výchozím stylem (windows)."
 
 #: lclstrconsts.rsqtoptionstylesheet
-msgid "-stylesheet stylesheet or -stylesheet=stylesheet, sets the application Style Sheet. The value must be a path to a file that contains the Style Sheet. Note: Relative URLs in the Style Sheet file are relative to the Style Sheet file's path."
-msgstr ""
+#, fuzzy
+#| msgid "-stylesheet stylesheet or -stylesheet=stylesheet, sets the application Style Sheet. The value must be a path to a file that contains the Style Sheet. Note: Relative URLs in the Style Sheet file are relative to the Style Sheet file's path."
+msgid "Sets the application Style Sheet. The value must be a path to a file that contains the Style Sheet. Note: Relative URLs in the Style Sheet file are relative to the Style Sheet file's path."
+msgstr "-stylesheet stylesheet nebo -stylesheet=stylesheet - nastavuje styl aplikace. Hodnota musí být cesta k souboru obsahujícímu Style Sheet. POZOR: Relativní cesty v URL v souboru jsou relativní vůči cestě k souboru."
 
 #: lclstrconsts.rsqtoptionsync
-msgid "-sync (only under X11), switches to synchronous mode for debugging."
-msgstr ""
+#, fuzzy
+#| msgid "-sync (only under X11), switches to synchronous mode for debugging."
+msgid "Switches to synchronous mode for debugging. Works only under X11."
+msgstr "-sync (pouze pod X11) - přepíná do synchronního režimu pro ladění."
 
 #: lclstrconsts.rsqtoptionwidgetcount
-msgid "-widgetcount, prints debug message at the end about number of widgets left undestroyed and maximum number of widgets existed at the same time."
-msgstr ""
+#, fuzzy
+#| msgid "-widgetcount, prints debug message at the end about number of widgets left undestroyed and maximum number of widgets existed at the same time."
+msgid "Prints debug message at the end about number of widgets left undestroyed and maximum number of widgets existed at the same time."
+msgstr "-widgetcount - vypíše na konci ladící zprávu o počtu nezrušených widgetů a o maximálním počtu widgetů existujícím současně."
 
 #: lclstrconsts.rsqtoptionx11bgcolor
-msgid "-bg or -background color, sets the default background color and an application palette (light and dark shades are calculated)."
-msgstr ""
+#, fuzzy
+#| msgid "-bg or -background color, sets the default background color and an application palette (light and dark shades are calculated)."
+msgid "Sets the default background color and an application palette (light and dark shades are calculated)."
+msgstr "-bg nebo -background color - nastavuje výchozí barvu pozadí a paletu aplikace (světlé a tmavé stíny jsou dopočítány)"
 
 #: lclstrconsts.rsqtoptionx11btncolor
-msgid "-btn or -button color, sets the default button color."
-msgstr ""
+#, fuzzy
+#| msgid "-btn or -button color, sets the default button color."
+msgid "Sets the default button color."
+msgstr "-btn nebo -button color - nastavuje výchozí barvu tlačítek."
 
 #: lclstrconsts.rsqtoptionx11cmap
-msgid "-cmap, causes the application to install a private color map on an 8-bit display."
-msgstr ""
+#, fuzzy
+#| msgid "-cmap, causes the application to install a private color map on an 8-bit display."
+msgid "Causes the application to install a private color map on an 8-bit display."
+msgstr "-cmap - způsobuje, že si aplikace nainstaluje soukromou mapu barev na 8-mi bitovém displeji."
 
 #: lclstrconsts.rsqtoptionx11display
-msgid "-display display, sets the X display (default is $DISPLAY)."
-msgstr ""
+#, fuzzy
+#| msgid "-display display, sets the X display (default is $DISPLAY)."
+msgid "Sets the X display. Default is $DISPLAY."
+msgstr "-display display - nastavuje X display (výchozí je $DISPLAY)."
 
 #: lclstrconsts.rsqtoptionx11fgcolor
-msgid "-fg or -foreground color, sets the default foreground color."
-msgstr ""
+#, fuzzy
+#| msgid "-fg or -foreground color, sets the default foreground color."
+msgid "Sets the default foreground color."
+msgstr "-fg nebo -foreground color - nastavuje výchozí barvu popředí."
 
 #: lclstrconsts.rsqtoptionx11font
-msgid "-fn or -font font, defines the application font. The font should be specified using an X logical font description."
-msgstr ""
+#, fuzzy
+#| msgid "-fn or -font font, defines the application font. The font should be specified using an X logical font description."
+msgid "Defines the application font. The font should be specified using an X logical font description."
+msgstr "-fn nebo -font font - definuje písmo aplikace. Písmo by mělo být určenon X logickým popisem písma."
 
 #: lclstrconsts.rsqtoptionx11geometry
-msgid "-geometry geometry, sets the client geometry of the first window that is shown."
-msgstr ""
+#, fuzzy
+#| msgid "-geometry geometry, sets the client geometry of the first window that is shown."
+msgid "Sets the client geometry of the first window that is shown."
+msgstr "-geometry geometry - nastavuje klientskou geometrii prvního zobrazeného okna."
 
 #: lclstrconsts.rsqtoptionx11im
-msgid "-im, sets the input method server (equivalent to setting the XMODIFIERS environment variable)."
-msgstr ""
+#, fuzzy
+#| msgid "-im, sets the input method server (equivalent to setting the XMODIFIERS environment variable)."
+msgid "Sets the input method server (equivalent to setting the XMODIFIERS environment variable)."
+msgstr "-im - nastavuje server metody vstupu (ekvivalent nastavení proměnné prostředí XMODIFIERS)."
 
 #: lclstrconsts.rsqtoptionx11inputstyle
-msgid "-inputstyle, defines how the input is inserted into the given widget, e.g. onTheSpot makes the input appear directly in the widget, while overTheSpot makes the input appear in a box floating over the widget and is not inserted until the editing is done."
-msgstr ""
+#, fuzzy
+#| msgid "-inputstyle, defines how the input is inserted into the given widget, e.g. onTheSpot makes the input appear directly in the widget, while overTheSpot makes the input appear in a box floating over the widget and is not inserted until the editing is done."
+msgid "Defines how the input is inserted into the given widget, e.g. onTheSpot makes the input appear directly in the widget, while overTheSpot makes the input appear in a box floating over the widget and is not inserted until the editing is done."
+msgstr "-inputstyle - definuje jakten NVIDIA Shield zamlouvat. Brzo o něm \"uslyšíte\" i v našem pořadu. Nedávno tam vyšel Portal, teď legenda  je vstup vkládán do daného widgetu, například onTheSpot způsobuje, že se vstup objevuje přímo ve widgetu, zatímco overTheSpot způsobuje, že se vstup objeví v rámu plovoucím nad widgetem a je vložen až po dokončení editace."
 
 #: lclstrconsts.rsqtoptionx11name
-msgid "-name name, sets the application name."
-msgstr ""
+#, fuzzy
+#| msgid "-name name, sets the application name."
+msgid "Sets the application name."
+msgstr "-name name - nastavuje jméno aplikace"
 
 #: lclstrconsts.rsqtoptionx11ncols
-msgid "-ncols count, limits the number of colors allocated in the color cube on an 8-bit display, if the application is using the QApplication::ManyColor color specification. If count is 216 then a 6x6x6 color cube is used (i.e. 6 levels of red, 6 of green, and 6 of blue); for other values, a cube approximately proportional to a 2x3x1 cube is used."
-msgstr ""
+#, fuzzy
+#| msgid "-ncols count, limits the number of colors allocated in the color cube on an 8-bit display, if the application is using the QApplication::ManyColor color specification. If count is 216 then a 6x6x6 color cube is used (i.e. 6 levels of red, 6 of green, and 6 of blue); for other values, a cube approximately proportional to a 2x3x1 cube is used."
+msgid "Limits the number of colors allocated in the color cube on an 8-bit display, if the application is using the QApplication::ManyColor color specification. If count is 216 then a 6x6x6 color cube is used (i.e. 6 levels of red, 6 of green, and 6 of blue); for other values, a cube approximately proportional to a 2x3x1 cube is used."
+msgstr "-ncols count - omezuje počet barev alokovaných v barevné krychli na 8-mi bitovém displeji pokud aplikace využívá specifikaci QApplication::ManyColor . Pokud je počet barev 216, pak je použita krychle 6x6x6 barev (6 stupňů červené, 6 zelené a 6 modré); pro ostatní případy je použita krychle zhruba v poměru 2x3x1."
 
 #: lclstrconsts.rsqtoptionx11title
-msgid "-title title, sets the application title."
-msgstr ""
+#, fuzzy
+#| msgid "-title title, sets the application title."
+msgid "Sets the application title."
+msgstr "-title titulek, nastavuje titulek aplikace"
 
 #: lclstrconsts.rsqtoptionx11visual
-msgid "-visual TrueColor, forces the application to use a TrueColor visual on an 8-bit display."
-msgstr ""
+#, fuzzy
+#| msgid "-visual TrueColor, forces the application to use a TrueColor visual on an 8-bit display."
+msgid "Forces the application to use a TrueColor visual on an 8-bit display."
+msgstr "-visual TrueColor - donutí použít vzhled TrueColor na 8-mi bitovém displeji."
 
 #: lclstrconsts.rsrasterimageendupdate
 msgid "Endupdate while no update in progress"
@@ -1141,6 +1226,7 @@ msgid "Replace all"
 msgstr "Nahradit vše"
 
 #: lclstrconsts.rsresourcenotfound
+#, object-pascal-format
 msgctxt "lclstrconsts.rsresourcenotfound"
 msgid "Resource %s not found"
 msgstr "Zdroj %s nenalezen"
@@ -1161,6 +1247,10 @@ msgstr "Zvolte barvu"
 msgid "Select a font"
 msgstr "Zvolte písmo"
 
+#: lclstrconsts.rsshowdetails
+msgid "Show details"
+msgstr ""
+
 #: lclstrconsts.rssilvercolorcaption
 msgid "Silver"
 msgstr "Stříbrná"
@@ -1173,6 +1263,10 @@ msgstr "  velikost "
 msgid "Sky Blue"
 msgstr "Nebeská modrá"
 
+#: lclstrconsts.rstcustomtabcontrolaccessibilitydescription
+msgid "A control with tabs"
+msgstr "Ovládací prvek s panely"
+
 #: lclstrconsts.rstealcolorcaption
 msgid "Teal"
 msgstr "Hluboká zelenomodrá"
@@ -1181,9 +1275,34 @@ msgstr "Hluboká zelenomodrá"
 msgid "Text"
 msgstr "Text"
 
+#: lclstrconsts.rstga
+msgid "TGA Image Files"
+msgstr ""
+
+#: lclstrconsts.rsthebuiltinurlisreadonlychangethebaseurlinstead
+msgid "The built-in URL is read only. Change the BaseURL instead."
+msgstr "Vestavěné URL je pouze pro čtení. Místo toho změnte BaseURL."
+
 #: lclstrconsts.rstiff
-msgid "Tagged Image File Format"
+#, fuzzy
+#| msgid "Tagged Image File Format"
+msgid "Tagged Image File Format Files"
 msgstr "Označkovaný obrazový formát souboru"
+
+#: lclstrconsts.rstpanelaccessibilitydescription
+msgctxt "lclstrconsts.rstpanelaccessibilitydescription"
+msgid "Panel"
+msgstr "Panel"
+
+#: lclstrconsts.rstsplitteraccessibilitydescription
+msgctxt "lclstrconsts.rstsplitteraccessibilitydescription"
+msgid "A grip to control how much size to give two parts of an area"
+msgstr "Rukojeť k ovládání místa, které zabírají dvě části oblasti"
+
+#: lclstrconsts.rsttreeviewaccessibilitydescription
+msgctxt "lclstrconsts.rsttreeviewaccessibilitydescription"
+msgid "A tree of items"
+msgstr "Strom položek"
 
 #: lclstrconsts.rsunabletoloaddefaultfont
 msgid "Unable to load default font"
@@ -1191,7 +1310,7 @@ msgstr "Nelze načíst výchozí písmo"
 
 #: lclstrconsts.rsunknownerrorpleasereportthisbug
 msgid "Unknown Error, please report this bug"
-msgstr "Neznámá chyba, prosíme nahlašte tuto chybu"
+msgstr "Neznámá chyba, prosím nahlašte tuto chybu"
 
 #: lclstrconsts.rsunknownpictureextension
 msgid "Unknown picture extension"
@@ -1206,26 +1325,32 @@ msgid "Unsupported bitmap format."
 msgstr "Nepodporovaný formát bitmapy."
 
 #: lclstrconsts.rsunsupportedclipboardformat
+#, object-pascal-format
 msgid "Unsupported clipboard format: %s"
 msgstr "Nepodporovaný formát schránky: %s"
 
 #: lclstrconsts.rswarningunreleaseddcsdump
+#, object-pascal-format
 msgid " WARNING: There are %d unreleased DCs, a detailed dump follows:"
 msgstr "VAROVÁNÍ: Existuje %d neuvolněných DC, následuje podrobný popis:"
 
 #: lclstrconsts.rswarningunreleasedgdiobjectsdump
+#, object-pascal-format
 msgid " WARNING: There are %d unreleased GDIObjects, a detailed dump follows:"
 msgstr "VAROVÁNÍ: Existuje %d neuvolněných GDIObjects, následuje podrobný popis:"
 
 #: lclstrconsts.rswarningunreleasedmessagesinqueue
+#, object-pascal-format
 msgid " WARNING: There are %d messages left in the queue! I'll free them"
 msgstr " VAROVÁNÍ: Ve frontě zbývá %d zpráv! Vyprázdním je."
 
 #: lclstrconsts.rswarningunreleasedtimerinfos
+#, object-pascal-format
 msgid " WARNING: There are %d TimerInfo structures left, I'll free them"
 msgstr "VAROVÁNÍ: Zbývá %d TimerInfo struktur, Uvolním je"
 
 #: lclstrconsts.rswarningunremovedpaintmessages
+#, object-pascal-format
 msgid " WARNING: There are %s unremoved LM_PAINT/LM_GtkPAINT message links left."
 msgstr "VAROVÁNÍ: Zbývá %s neodstraněných LM_PAINT/LM_GtkPAINT odkazů zpráv."
 
@@ -1267,7 +1392,7 @@ msgstr "Nelze zaktivnit zakázané nebo neviditelné okno"
 
 #: lclstrconsts.sduplicatemenus
 msgid "Duplicate menus"
-msgstr "Zdvojené menu"
+msgstr "Zdvojit nabídku"
 
 #: lclstrconsts.sinvalidactioncreation
 msgid "Invalid action creation"
@@ -1285,10 +1410,6 @@ msgstr "Neplatná registrační akce"
 msgid "Invalid action unregistration"
 msgstr "Neplatná odregistrační akce"
 
-#: lclstrconsts.sinvalidcharset
-msgid "The char set in mask \"%s\" is not valid!"
-msgstr "Znaková sada v masce \"%s\" není platná!"
-
 #: lclstrconsts.sinvalidimagesize
 msgid "Invalid image size"
 msgstr "Neplatná velikost obrázku"
@@ -1297,17 +1418,21 @@ msgstr "Neplatná velikost obrázku"
 msgid "Invalid ImageList Index"
 msgstr "Neplatný index ImageList"
 
+#: lclstrconsts.smaskeditnomatch
+msgid "The current text does not match the specified mask."
+msgstr "Současný text neodpovídá specifikované masce"
+
 #: lclstrconsts.smenuindexerror
 msgid "Menu index out of range"
-msgstr "Index menu mimo rozsah"
+msgstr "Index nabídky mimo rozsah"
 
 #: lclstrconsts.smenuitemisnil
 msgid "MenuItem is nil"
-msgstr "Položka menu je nil"
+msgstr "Položka nabídky je nil"
 
 #: lclstrconsts.smenunotfound
 msgid "Sub-menu is not in menu"
-msgstr "Podmenu není v menu"
+msgstr "Podnabídka není v nabídce"
 
 #: lclstrconsts.smkcalt
 msgid "Alt+"
@@ -1392,29 +1517,34 @@ msgctxt "lclstrconsts.smkcup"
 msgid "Up"
 msgstr "Nahoru"
 
-#: lclstrconsts.snomdiform
-msgid "No MDI form present."
-msgstr "Nepřítomno žádné MDI okno."
-
 #: lclstrconsts.snotimers
 msgid "No timers available"
 msgstr "Nedostupné žádné časovače"
 
+#: lclstrconsts.sparentrequired
+#, object-pascal-format
+msgid "Control \"%s\" has no parent window."
+msgstr "Prvek \"%s\" nemá rodičovské okno."
+
 #: lclstrconsts.sparexpected
+#, object-pascal-format
 msgid "Wrong token type: %s expected"
 msgstr "Nesprávný typ symbolu: očekáváno %s"
 
 #: lclstrconsts.sparinvalidfloat
+#, object-pascal-format
 msgid "Invalid floating point number: %s"
 msgstr "Neplatné desetinné číslo: %s"
 
 #: lclstrconsts.sparinvalidinteger
+#, object-pascal-format
 msgid "Invalid integer number: %s"
 msgstr "Neplatné celé číslo: %s"
 
 #: lclstrconsts.sparlocinfo
-msgid " (at %d,%d, stream offset %.8x)"
-msgstr " (u %d,%d, posun proudu %.8x)"
+#, object-pascal-format
+msgid " (at %d,%d, stream offset %d)"
+msgstr " (u %d,%d, posun proudu %d)"
 
 #: lclstrconsts.sparunterminatedbinvalue
 msgid "Unterminated byte value"
@@ -1425,10 +1555,95 @@ msgid "Unterminated string"
 msgstr "Neukončený řetězec"
 
 #: lclstrconsts.sparwrongtokensymbol
+#, object-pascal-format
 msgid "Wrong token symbol: %s expected but %s found"
 msgstr "Nesprávný symbol: Očekáváno %s, ale nalezeno %s"
 
 #: lclstrconsts.sparwrongtokentype
+#, object-pascal-format
 msgid "Wrong token type: %s expected but %s found"
 msgstr "Nesprávný typ symbolu: Očekáváno %s, ale nalezeno %s"
+
+#: lclstrconsts.sshellctrlsbytes
+#, object-pascal-format
+msgid "%s bytes"
+msgstr "%s bajtů"
+
+#: lclstrconsts.sshellctrlsinvalidpath
+#, object-pascal-format, fuzzy
+#| msgid ""
+#| "Invalid pathname:\n"
+#| "\"%s\"\n"
+msgctxt "lclstrconsts.sshellctrlsinvalidpath"
+msgid ""
+"Invalid pathname:\n"
+"\"%s\""
+msgstr ""
+"Neplatná cesta:\n"
+"\"%s\"\n"
+
+#: lclstrconsts.sshellctrlsinvalidpathrelative
+#, object-pascal-format, fuzzy
+#| msgid ""
+#| "Invalid relative pathname:\n"
+#| "\"%s\"\n"
+#| "in relation to rootpath:\n"
+#| "\"%s\"\n"
+msgid ""
+"Invalid relative pathname:\n"
+"\"%s\"\n"
+"in relation to rootpath:\n"
+"\"%s\""
+msgstr ""
+"Neplatná relativní cesta:\n"
+"\"%s\"\n"
+"v relaci k kořenové cestě:\n"
+"\"%s\"\n"
+
+#: lclstrconsts.sshellctrlsinvalidroot
+#, object-pascal-format, fuzzy
+#| msgid ""
+#| "Invalid pathname:\n"
+#| "\"%s\"\n"
+msgctxt "lclstrconsts.sshellctrlsinvalidroot"
+msgid ""
+"Invalid pathname:\n"
+"\"%s\""
+msgstr ""
+"Neplatná cesta:\n"
+"\"%s\"\n"
+
+#: lclstrconsts.sshellctrlskb
+#, object-pascal-format
+msgid "%s kB"
+msgstr "%s kB"
+
+#: lclstrconsts.sshellctrlsmb
+#, object-pascal-format
+msgid "%s MB"
+msgstr "%s MB"
+
+#: lclstrconsts.sshellctrlsname
+msgid "Name"
+msgstr "Jméno"
+
+#: lclstrconsts.sshellctrlsselecteditemdoesnotexists
+#, object-pascal-format, fuzzy
+#| msgid ""
+#| "The selected item does not exist on disk:\n"
+#| "\"%s\"\n"
+msgid ""
+"The selected item does not exist on disk:\n"
+"\"%s\""
+msgstr ""
+"Vybraná položka neexistuje na disku:\n"
+"\"%s\"\n"
+
+#: lclstrconsts.sshellctrlssize
+msgid "Size"
+msgstr "Velikost"
+
+#: lclstrconsts.sshellctrlstype
+msgid "Type"
+msgstr "Typ"
 
