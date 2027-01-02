@@ -292,17 +292,60 @@ begin
   AIcon.InvalidateBitmap;
 end;
 
+type
+  TIconDarkness = (idUnknown, idNormal, idBlack);
+
+  { Remembers which icons of an image list are black. It is owned by the image
+    list, so it is freed with it. }
+  TIconDarknessCache = class(TComponent)
+  private
+    FItems: array of TIconDarkness;
+    function GetItem(AIndex: integer): TIconDarkness;
+    procedure SetItem(AIndex: integer; AValue: TIconDarkness);
+  public
+    class function Get(AImages: TCustomImageList): TIconDarknessCache;
+    property Items[AIndex: integer]: TIconDarkness read GetItem write SetItem; default;
+  end;
+
+function TIconDarknessCache.GetItem(AIndex: integer): TIconDarkness;
+begin
+  if AIndex < length(FItems) then
+    result := FItems[AIndex]
+  else
+    result := idUnknown;
+end;
+
+procedure TIconDarknessCache.SetItem(AIndex: integer; AValue: TIconDarkness);
+begin
+  // new items are set to zero, which is idUnknown
+  if AIndex >= length(FItems) then setlength(FItems, AIndex+1);
+  FItems[AIndex] := AValue;
+end;
+
+class function TIconDarknessCache.Get(AImages: TCustomImageList): TIconDarknessCache;
+var
+  i: integer;
+begin
+  for i := 0 to AImages.ComponentCount-1 do
+    if AImages.Components[i] is TIconDarknessCache then
+      exit(TIconDarknessCache(AImages.Components[i]));
+  result := TIconDarknessCache.Create(AImages);
+end;
+
 { Draws the icon with light colors if it would not be visible on a dark
   background. Returns false if it needs to be drawn normally. }
 function DrawLightenedIcon(ACanvas: TCanvas; X, Y: integer; AImages: TCustomImageList;
   AIndex: integer; APixelsPerInch: integer; AScaleFactor: double; AEnabled: boolean): boolean;
 var
+  cache: TIconDarknessCache;
   res: TScaledImageListResolution;
   bmp: TBitmap;
   icon: TBGRABitmap;
 begin
   result := false;
   if (AIndex < 0) or (AIndex >= AImages.Count) then exit;
+  cache := TIconDarknessCache.Get(AImages);
+  if cache[AIndex] = idNormal then exit;
   res := AImages.ResolutionForPPI[0, APixelsPerInch, AScaleFactor];
   bmp := TBitmap.Create;
   icon := nil;
@@ -311,10 +354,12 @@ begin
     icon := TBGRABitmap.Create(bmp);
     if LightenBlackIcon(icon) then
     begin
+      cache[AIndex] := idBlack;
       if not AEnabled then icon.ApplyGlobalOpacity(96);
       icon.Draw(ACanvas, RectWithSize(X, Y, AImages.Width, AImages.Height), false);
       result := true;
-    end;
+    end else
+      cache[AIndex] := idNormal;
   finally
     icon.Free;
     bmp.Free;
