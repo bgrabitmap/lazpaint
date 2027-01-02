@@ -189,6 +189,9 @@ type
 
   TToolManager = class
   private
+    FHighlighter: boolean;
+    FBeforeHighlightColor: TBGRAPixel;
+    FBeforeHighlightWidth: single;
     FConfigProvider: IConfigProvider;
     FOnQueryColorTarget: TOnQueryColorTargetHandler;
     FShouldExitTool: boolean;
@@ -472,6 +475,8 @@ type
     destructor Destroy; override;
     procedure LoadFromConfig;
     procedure SaveToConfig;
+    procedure SetHighlighter(AValue: boolean);
+    property Highlighter: boolean read FHighlighter;
     procedure ReloadBrushes;
     procedure SaveBrushes;
     function ApplyPressure(AColor: TBGRAPixel): TBGRAPixel;
@@ -3096,10 +3101,32 @@ begin
   PhongShapeKind := Config.DefaultToolShapeType;
 end;
 
+procedure TToolManager.SetHighlighter(AValue: boolean);
+begin
+  if AValue = FHighlighter then exit;
+  if AValue then
+  begin
+    if not SetCurrentToolType(ptPen) then exit;
+    FBeforeHighlightColor := ForeColor;
+    FBeforeHighlightWidth := FNormalPenWidth;
+    FHighlighter := true;
+    ForeColor := BGRA(255,240,0,255);
+    PenWidth := 20;
+  end else
+  begin
+    FHighlighter := false;
+    ForeColor := FBeforeHighlightColor;
+    FNormalPenWidth := FBeforeHighlightWidth;
+    ToolUpdate;
+    if Assigned(FOnPenWidthChanged) then FOnPenWidthChanged(self);
+  end;
+end;
+
 procedure TToolManager.SaveToConfig;
 var
   Config: TLazPaintConfig;
 begin
+  SetHighlighter(false);
   if Assigned(FConfigProvider) then
     Config := FConfigProvider.GetConfig
   else
@@ -3245,6 +3272,7 @@ end;
 
 procedure TToolManager.InternalSetCurrentToolType(tool: TPaintToolType);
 begin
+  if FHighlighter and not (tool in [ptPen, ptHand, ptColorPicker]) then SetHighlighter(false);
   if (tool <> FCurrentToolType) or (FCurrentTool=nil) then
   begin
     FreeAndNil(FCurrentTool);

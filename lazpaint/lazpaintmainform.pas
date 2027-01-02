@@ -26,6 +26,10 @@ type
   { TFMain }
 
   TFMain = class(TForm)
+  private
+    FQuickCropAction: TAction;
+    FHighlighterAction: TAction;
+  published
     FileCheckScriptsSecure: TAction;
     RenderHypocycloid: TAction;
     RenderSuperformula: TAction;
@@ -874,6 +878,11 @@ type
     procedure CallScriptFunction(AName:string); overload;
     procedure CallScriptFunction(AParams:TVariableSet); overload;
     procedure ZoomFitIfTooBig;
+    procedure SetHighlighterIcon;
+    procedure HighlighterExecute(Sender: TObject);
+    procedure UpdateHighlighterButton;
+    procedure SetQuickCropIcon;
+    procedure QuickCropExecute(Sender: TObject);
     function RunToolCommand(AToolCommand: TToolCommand): boolean;
     procedure UpdateSelectionHighlightMode;
     property Scripting: TScriptContext read GetScriptContext;
@@ -1264,6 +1273,14 @@ begin
     Layout.DockedToolBoxAddButton(ToolHand);
     Layout.DockedToolBoxAddButton(ToolColorPicker);
     Layout.DockedToolBoxAddButton(ToolPen);
+    FHighlighterAction := TAction.Create(self);
+    FHighlighterAction.Hint := rsHighlighter;
+    FHighlighterAction.OnExecute := @HighlighterExecute;
+    Layout.DockedToolBoxAddButton(FHighlighterAction);
+    FQuickCropAction := TAction.Create(self);
+    FQuickCropAction.Hint := rsQuickCrop;
+    FQuickCropAction.OnExecute := @QuickCropExecute;
+    Layout.DockedToolBoxAddButton(FQuickCropAction);
     Layout.DockedToolBoxAddGroup([ToolBrush, ToolClone]);
     Layout.DockedToolBoxAddButton(ToolEraser);
     Layout.DockedToolBoxAddGroup([ToolFloodfill, ToolGradient]);
@@ -1287,6 +1304,9 @@ begin
     Layout.DockedToolBoxAddButton(EditDeselect);
 
     Layout.DockedToolBoxSetImages(LazPaintInstance.Icons[Config.DefaultIconSize(DoScaleX(20,OriginalDPI))]);
+    SetQuickCropIcon;
+    SetHighlighterIcon;
+    Layout.DockedToolBoxToolBar.ShowHint := true;
   end;
 
   LazPaintInstance.ColorToFChooseColor;
@@ -1903,6 +1923,8 @@ procedure TFMain.ToolAnyExecute(Sender: TObject);
 var toolName: string;
     params: TVariableSet;
 begin
+  // clicking the pen button leaves highlighter mode
+  if Sender = ToolPen then ToolManager.SetHighlighter(false);
   if Sender is TAction then
   begin
     toolName := (Sender as TAction).Name;
@@ -1914,6 +1936,7 @@ begin
     params.AddBoolean('FromGUI', true);
     CallScriptFunction(params);
     params.Free;
+    UpdateHighlighterButton;
   end;
 end;
 
@@ -4251,6 +4274,61 @@ procedure TFMain.OnQueryExitToolHandler(sender: TLazPaintImage);
 begin
   if ToolManager.ToolSleeping then exit;
   ChooseTool(ptHand);
+end;
+
+procedure TFMain.SetQuickCropIcon;
+var
+  images: TImageList;
+  bmp: TBGRABitmap;
+  k: single;
+begin
+  images := TImageList(Layout.DockedToolBoxToolBar.Images);
+  bmp := TBGRABitmap.Create(images.Width, images.Height);
+  k := images.Width/20;
+  bmp.DrawLineAntialias(5*k,1*k, 5*k,15*k, BGRABlack, 2*k);
+  bmp.DrawLineAntialias(5*k,15*k, 19*k,15*k, BGRABlack, 2*k);
+  bmp.DrawLineAntialias(1*k,5*k, 15*k,5*k, BGRABlack, 2*k);
+  bmp.DrawLineAntialias(15*k,5*k, 15*k,19*k, BGRABlack, 2*k);
+  FQuickCropAction.ImageIndex := images.Add(bmp.Bitmap, nil);
+  bmp.Free;
+end;
+
+procedure TFMain.QuickCropExecute(Sender: TObject);
+begin
+  if Image.SelectionMaskEmpty then
+    ToolSelectRect.Execute
+  else
+    Scripting.CallScriptFunction('ImageCrop');
+end;
+
+procedure TFMain.SetHighlighterIcon;
+var
+  images: TImageList;
+  bmp: TBGRABitmap;
+  k: single;
+begin
+  images := TImageList(Layout.DockedToolBoxToolBar.Images);
+  bmp := TBGRABitmap.Create(images.Width, images.Height);
+  k := images.Width/20;
+  bmp.FillRect(Rect(round(2*k),round(15*k),round(18*k),round(19*k)), BGRA(255,230,0), dmSet);
+  bmp.DrawLineAntialias(7*k,11*k, 16*k,2*k, BGRA(60,60,60), 6*k);
+  bmp.DrawLineAntialias(7*k,11*k, 15*k,3*k, BGRA(255,210,0), 3.5*k);
+  bmp.DrawLineAntialias(4*k,14*k, 6*k,12*k, BGRA(230,190,0), 4*k);
+  FHighlighterAction.ImageIndex := images.Add(bmp.Bitmap, nil);
+  bmp.Free;
+end;
+
+procedure TFMain.HighlighterExecute(Sender: TObject);
+begin
+  ToolManager.SetHighlighter(not ToolManager.Highlighter);
+  UpdateToolBar;
+  UpdateHighlighterButton;
+end;
+
+procedure TFMain.UpdateHighlighterButton;
+begin
+  if Assigned(FHighlighterAction) then
+    FHighlighterAction.Checked := ToolManager.Highlighter;
 end;
 
 procedure TFMain.ZoomFitIfTooBig;
