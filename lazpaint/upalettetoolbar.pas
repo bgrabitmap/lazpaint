@@ -355,7 +355,7 @@ begin
   if Assigned(FMenuButton.Glyph) and not FMenuButton.Glyph.Empty and
     (FMenuButton.GlyphScale = glyphScale) then exit;
   glyphBmp := TBitmap.Create;
-  size := DoScaleY(FPaletteItemHeight*3 div 5, OriginalDPI, Screen.PixelsPerInch * UGraph.CanvasScale);
+  size := round(FPaletteItemHeight*UGraph.CanvasScale*3/5);
   if not odd(size) then size += 1;
   glyphBmp.Width := size;
   glyphBmp.Height := size;
@@ -645,16 +645,16 @@ function TPaletteToolbar.GetPanelPalette: TBGRAVirtualScreen;
 begin
   if not Assigned(FPanelPalette) then
   begin
+    // the icon size from the configuration is already in screen pixels
+    FPaletteItemWidth := DoScaleX(24, OriginalDPI);
     if Assigned(LazPaintInstance) then
-      FPaletteItemWidth := LazPaintInstance.Config.DefaultIconSize(24)
-    else
-      FPaletteItemWidth := 24;
+      FPaletteItemWidth := LazPaintInstance.Config.DefaultIconSize(FPaletteItemWidth);
     FPaletteItemHeight := FPaletteItemWidth*2 div 3;
     FPaletteAlphaWidth := FPaletteItemWidth div 3;
 
     FPanelPalette := TBGRAVirtualScreen.Create(nil);
     FPanelPalette.Anchors:= [akTop,akRight,akBottom];
-    FPanelPalette.Width := DoScaleX(FPaletteItemWidth, OriginalDPI)+VolatileScrollBarSize;
+    FPanelPalette.Width := FPaletteItemWidth+VolatileScrollBarSize;
     FPanelPalette.Visible := false;
     FPanelPalette.OnRedraw := @RepaintPalette;
     FPanelPalette.OnMouseDown:=@PanelMouseDown;
@@ -671,10 +671,10 @@ begin
     FMenuButton.Cursor := crArrow;
     DarkThemeInstance.Apply(FMenuButton, DarkTheme);
     FMenuButton.DropDownArrow := true;
-    FMenuButton.DropDownArrowSize := DoScaleY(FPaletteItemHeight div 2, OriginalDPI);
+    FMenuButton.DropDownArrowSize := FPaletteItemHeight div 2;
     FMenuButton.DropDownStyle := bdsCommon;
     FMenuButton.Caption := '';
-    FMenuButton.SetBounds(2,2,FPanelPalette.Width-4, DoScaleY(FPaletteItemHeight*4 div 3, OriginalDPI));
+    FMenuButton.SetBounds(2,2,FPanelPalette.Width-4, FPaletteItemHeight*4 div 3);
     FMenuButton.OnMouseDown:=@MenuButtonDown;
     FMenuButton.Hint := rsPaletteOptions;
     FPanelPalette.InsertControl(FMenuButton);
@@ -913,8 +913,8 @@ begin
   x := round(2*FCanvasScale);
   y := round((FMenuButton.Top+FMenuButton.Height+1)*FCanvasScale);
   w := Bitmap.Width-(VolatileScrollBarSize+1)-x;
-  aw := DoScaleX(round(FPaletteAlphaWidth*FCanvasScale), OriginalDPI);
-  h := DoScaleY(round(FPaletteItemHeight*FCanvasScale), OriginalDPI);
+  aw := round(FPaletteAlphaWidth*FCanvasScale);
+  h := round(FPaletteItemHeight*FCanvasScale);
   if h < 3 then h := 3;
   availHeight := Bitmap.Height - 2 - y - 1;
   minItemHeight:= h-1;
