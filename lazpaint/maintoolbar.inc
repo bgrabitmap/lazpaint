@@ -639,6 +639,7 @@ begin
       il.GetBitmap(img,ToolBmp);
       ToolBGRA := TBGRABitmap.Create(ToolBmp);
       FreeAndNil(ToolBmp);
+      if Config.GetDarkTheme then LightenBlackIcon(ToolBGRA);
 
       IconBGRA.PutImage((IconBGRA.Width-ToolBGRA.Width) div 2, (IconBGRA.Height-ToolBGRA.Height) div 2,ToolBGRA,dmSet);
       Blur := IconBGRA.FilterBlurRadial(3,rbNormal) as TBGRABitmap;

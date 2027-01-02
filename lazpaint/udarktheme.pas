@@ -9,7 +9,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, ComCtrls, StdCtrls, Controls, ExtCtrls, Graphics,
-  LazPaintType, BCButton, BCComboBox, BCTrackbarUpdown, LCVectorialFillControl;
+  BGRABitmap, LazPaintType, BCButton, BCComboBox, BCTrackbarUpdown, LCVectorialFillControl;
 
 type
 
@@ -53,13 +53,17 @@ type
     function GetColorHighlightText(ADarkTheme: boolean): TColor;
   end;
 
+{ If the icon is entirely drawn in black or dark gray, makes it light so that it
+  can be seen on a dark background. Otherwise returns false and leaves it as is. }
+function LightenBlackIcon(AIcon: TBGRABitmap): boolean;
+
 var
   DarkThemeInstance: TDarkTheme;
 
 implementation
 
 uses
-  BCTypes, BGRABitmap, BGRABitmapTypes, GraphType, BGRACustomDrawn, LCScaleDPI
+  Math, ImgList, BCTypes, BGRABitmapTypes, GraphType, BGRACustomDrawn, LCScaleDPI
   {$IFDEF DARWIN_DARK_THEME}, CocoaAll, CocoaUtils{$ENDIF}
   {$IFDEF WINDOWS}, Win32Proc, Registry{$ENDIF};
 
@@ -245,6 +249,123 @@ begin
   ToolbarPaint(Sender, true);
 end;
 
+function LightenBlackIcon(AIcon: TBGRABitmap): boolean;
+const
+  MaxDarkValue = 95;
+  MaxColorDifference = 32;
+  MinDarkProportion = 0.9;
+  LightValue = $e0; // very light gray, softer than white
+var
+  p: PBGRAPixel;
+  i, highest, lowest: integer;
+  total, dark: int64;
+begin
+  total := 0;
+  dark := 0;
+  p := AIcon.Data;
+  for i := 0 to AIcon.NbPixels-1 do
+  begin
+    if p^.alpha >= 32 then
+    begin
+      highest := max(p^.red, max(p^.green, p^.blue));
+      lowest := min(p^.red, min(p^.green, p^.blue));
+      inc(total, p^.alpha);
+      if (highest <= MaxDarkValue) and (highest - lowest <= MaxColorDifference) then
+        inc(dark, p^.alpha);
+    end;
+    inc(p);
+  end;
+  result := (total > 0) and (dark >= total * MinDarkProportion);
+  if not result then exit;
+
+  p := AIcon.Data;
+  for i := 0 to AIcon.NbPixels-1 do
+  begin
+    if p^.alpha > 0 then
+    begin
+      p^.red := LightValue - min(p^.red, LightValue);
+      p^.green := LightValue - min(p^.green, LightValue);
+      p^.blue := LightValue - min(p^.blue, LightValue);
+    end;
+    inc(p);
+  end;
+  AIcon.InvalidateBitmap;
+end;
+
+type
+  TIconDarkness = (idUnknown, idNormal, idBlack);
+
+  { Remembers which icons of an image list are black. It is owned by the image
+    list, so it is freed with it. }
+  TIconDarknessCache = class(TComponent)
+  private
+    FItems: array of TIconDarkness;
+    function GetItem(AIndex: integer): TIconDarkness;
+    procedure SetItem(AIndex: integer; AValue: TIconDarkness);
+  public
+    class function Get(AImages: TCustomImageList): TIconDarknessCache;
+    property Items[AIndex: integer]: TIconDarkness read GetItem write SetItem; default;
+  end;
+
+function TIconDarknessCache.GetItem(AIndex: integer): TIconDarkness;
+begin
+  if AIndex < length(FItems) then
+    result := FItems[AIndex]
+  else
+    result := idUnknown;
+end;
+
+procedure TIconDarknessCache.SetItem(AIndex: integer; AValue: TIconDarkness);
+begin
+  // new items are set to zero, which is idUnknown
+  if AIndex >= length(FItems) then setlength(FItems, AIndex+1);
+  FItems[AIndex] := AValue;
+end;
+
+class function TIconDarknessCache.Get(AImages: TCustomImageList): TIconDarknessCache;
+var
+  i: integer;
+begin
+  for i := 0 to AImages.ComponentCount-1 do
+    if AImages.Components[i] is TIconDarknessCache then
+      exit(TIconDarknessCache(AImages.Components[i]));
+  result := TIconDarknessCache.Create(AImages);
+end;
+
+{ Draws the icon with light colors if it would not be visible on a dark
+  background. Returns false if it needs to be drawn normally. }
+function DrawLightenedIcon(ACanvas: TCanvas; X, Y: integer; AImages: TCustomImageList;
+  AIndex: integer; APixelsPerInch: integer; AScaleFactor: double; AEnabled: boolean): boolean;
+var
+  cache: TIconDarknessCache;
+  res: TScaledImageListResolution;
+  bmp: TBitmap;
+  icon: TBGRABitmap;
+begin
+  result := false;
+  if (AIndex < 0) or (AIndex >= AImages.Count) then exit;
+  cache := TIconDarknessCache.Get(AImages);
+  if cache[AIndex] = idNormal then exit;
+  res := AImages.ResolutionForPPI[0, APixelsPerInch, AScaleFactor];
+  bmp := TBitmap.Create;
+  icon := nil;
+  try
+    res.GetBitmap(AIndex, bmp);
+    icon := TBGRABitmap.Create(bmp);
+    if LightenBlackIcon(icon) then
+    begin
+      cache[AIndex] := idBlack;
+      if not AEnabled then icon.ApplyGlobalOpacity(96);
+      icon.Draw(ACanvas, RectWithSize(X, Y, AImages.Width, AImages.Height), false);
+      result := true;
+    end else
+      cache[AIndex] := idNormal;
+  finally
+    icon.Free;
+    bmp.Free;
+  end;
+end;
+
 procedure TDarkTheme.ToolBarPaintButton(Sender: TToolButton; State: integer;
   ADarkTheme: boolean);
 var
@@ -342,6 +463,10 @@ begin
       else
         imgS := gdeDisabled;
 
+      if not ADarkTheme or not DrawLightenedIcon(Sender.Canvas,
+        (Sender.Width - imgW) div 2, (Sender.Height - imgH) div 2,
+        T.Images, Sender.ImageIndex, T.Font.PixelsPerInch,
+        T.GetCanvasScaleFactor, Sender.Enabled) then
       T.Images.Draw(Sender.Canvas, (Sender.Width - imgW) div 2, (Sender.Height - imgH) div
         2, Sender.ImageIndex, imgS);
     end;

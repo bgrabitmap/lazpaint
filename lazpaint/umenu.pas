@@ -109,10 +109,13 @@ end;
 
 procedure TMainFormMenu.AddMenus(AMenu: TMenuItem; AActionList: TActionList;
   AActionsCommaText: string; AIndex: integer);
+const
+  IconSizes: array[0..10] of integer = (16, 20, 24, 32, 40, 48, 64, 80, 96, 128, 144);
 var actions: TStringList;
   foundAction: TBasicAction;
   item: TMenuItem;
   i,j: NativeInt;
+  iconSize: integer;
 
   procedure AddSubItem(ACaption: string; AOnClick: TNotifyEvent; ATag: integer);
   var
@@ -189,12 +192,9 @@ begin
         begin
           item.Caption := rsIconSize;
           item.OnClick:=@IconSizeMenuClick;
-          AddSubItem('16px', @IconSizeItemClick, 16);
-          AddSubItem('20px', @IconSizeItemClick, 20);
-          AddSubItem('24px', @IconSizeItemClick, 24);
-          AddSubItem('32px', @IconSizeItemClick, 32);
-          AddSubItem('40px', @IconSizeItemClick, 40);
-          AddSubItem('48px', @IconSizeItemClick, 48);
+          for iconSize in IconSizes do
+            if iconSize <= FInstance.Config.MaxIconSize then
+              AddSubItem(IntToStr(iconSize)+'px', @IconSizeItemClick, iconSize);
           AddSubItem(rsAutodetect, @IconSizeItemClick, 0);
           AMenu.Add(item);
           item := nil;

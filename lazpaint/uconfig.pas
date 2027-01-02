@@ -113,6 +113,7 @@ type
     function DefaultCheckScriptsSecure: boolean;
     procedure SetDefaultCheckScriptsSecure(value: boolean);
 
+    class function MaxIconSize: integer; // depends on the screen resolution
     function DefaultIconSize(defaultValue: integer): integer;
     procedure SetDefaultIconSize(value: integer);
     function GetDarkTheme: boolean;
@@ -375,7 +376,8 @@ var
 
 implementation
 
-uses uparse, LCLProc, BGRAUTF8, LazFileUtils, UFileSystem, UDarkTheme;
+uses uparse, LCLProc, BGRAUTF8, LazFileUtils, UFileSystem, UDarkTheme, LCScaleDPI,
+  LazPaintType;
 
 const maxRecentFiles = 10;
       maxRecentDirectories = 10;
@@ -1794,10 +1796,15 @@ begin
   iniOptions.WriteBool('General', 'CheckScriptsSecure', value);
 end;
 
+class function TLazPaintConfig.MaxIconSize: integer;
+begin
+  result := DoScaleX(48, OriginalDPI);
+end;
+
 function TLazPaintConfig.DefaultIconSize(defaultValue: integer): integer;
 begin
   result := iniOptions.ReadInteger('General','DefaultIconSize',0);
-  if result > 48 then result := 48;
+  if result > MaxIconSize then result := MaxIconSize;
   if result = 0 then result := defaultValue;
 end;
 
